@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PiVPN · WireGuard Self-Hosted — SUJIT.CLOUD</title>
+<meta name="description" content="A self-hosted WireGuard VPN endpoint on a Raspberry Pi, sub-100 lines of config, paired with home-network AdGuard for filtered DNS.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div id="cursor"></div><div id="cursor-dot"></div>
+<canvas id="matrix-canvas"></canvas>
+<nav>
+  <a href="../index" class="nav-logo">SUJIT<span>.CLOUD</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="../index">HOME</a></li>
+    <li><a href="../about">ABOUT</a></li>
+    <li><a href="../projects">PROJECTS</a></li>
+    <li><a href="../skills">SKILLS</a></li>
+    <li><a href="../labs">LABS</a></li>
+    <li><a href="../live">LIVE</a></li>
+    <li><a href="../blog" class="active">BLOG</a></li>
+    <li><a href="../creative">CREATIVE</a></li>
+    <li><a href="../contact">CONTACT</a></li>
+  </ul>
+  <button class="nav-mobile-btn" id="nav-mobile-btn">[ MENU ]</button>
+</nav>
+
+<article class="article-page">
+  <a href="../blog" class="article-back">← // BACK TO LOGS</a>
+  <div class="article-meta">
+    <span class="am-cat p">NETWORK</span>
+    <span class="am-date">2025 · Q1</span>
+    <span class="am-read">7 MIN READ</span>
+    <span class="am-author">// SUJIT</span>
+  </div>
+  <h1 class="article-title">PiVPN: Why I Don't Use Commercial VPNs</h1>
+  <p class="article-lede">WireGuard on a Pi 4 in 80 lines of config. Encrypted tunnel home, AdGuard at the other end, LAN access from anywhere — without trusting a third party.</p>
+    <svg viewBox="0 0 760 280" style="width:100%;height:auto;border:1px solid var(--border);background:#02040c;margin-bottom:3rem">
+    <defs><linearGradient id="hgp1" x1="0" x2="1"><stop offset="0" stop-color="#a04dff"/><stop offset="1" stop-color="#00ff88"/></linearGradient></defs>
+    <text x="380" y="32" fill="url(#hgp1)" font-size="22" font-family="Orbitron" font-weight="900" text-anchor="middle" letter-spacing="3">PI · VPN · WIREGUARD</text>
+    <text x="380" y="52" fill="#4a6080" font-size="9" font-family="Share Tech Mono" text-anchor="middle" letter-spacing="2">SELF-HOSTED · &lt;100 LINES OF CONFIG</text>
+    <g font-family="Share Tech Mono" font-size="9" text-anchor="middle">
+      <rect x="40" y="100" width="140" height="120" fill="rgba(255,45,110,0.04)" stroke="#ff2d6e"/>
+      <text x="110" y="125" fill="#ff2d6e" font-weight="700">PHONE / LAPTOP</text>
+      <text x="110" y="148" fill="#b8ccec" font-size="8">on cafe wifi</text>
+      <text x="110" y="162" fill="#b8ccec" font-size="8">wg-quick up</text>
+      <text x="110" y="178" fill="#b8ccec" font-size="8">10.6.0.2</text>
+      <rect x="220" y="100" width="160" height="120" fill="rgba(255,138,0,0.06)" stroke="#ff8a00"/>
+      <text x="300" y="125" fill="#ff8a00" font-weight="700">INTERNET</text>
+      <text x="300" y="148" fill="#b8ccec" font-size="8">UDP/51820</text>
+      <text x="300" y="162" fill="#b8ccec" font-size="8">curve25519</text>
+      <text x="300" y="178" fill="#b8ccec" font-size="8">chacha20-poly1305</text>
+      <rect x="420" y="100" width="160" height="120" fill="rgba(160,77,255,0.06)" stroke="#a04dff"/>
+      <text x="500" y="125" fill="#a04dff" font-weight="700">PI · WG SERVER</text>
+      <text x="500" y="148" fill="#b8ccec" font-size="8">10.6.0.1</text>
+      <text x="500" y="162" fill="#b8ccec" font-size="8">+ AdGuard DNS</text>
+      <text x="500" y="178" fill="#b8ccec" font-size="8">+ NAT to LAN</text>
+      <rect x="620" y="100" width="100" height="120" fill="rgba(0,255,136,0.05)" stroke="#00ff88"/>
+      <text x="670" y="125" fill="#00ff88" font-weight="700">HOME LAN</text>
+      <text x="670" y="148" fill="#b8ccec" font-size="8">192.168.1.0/24</text>
+      <text x="670" y="162" fill="#b8ccec" font-size="8">SFTP · Samba</text>
+      <text x="670" y="178" fill="#b8ccec" font-size="8">media · iot</text>
+    </g>
+    <g stroke="#00eeff" stroke-width=".8" fill="none">
+      <line x1="180" y1="160" x2="220" y2="160"/>
+      <line x1="380" y1="160" x2="420" y2="160"/>
+      <line x1="580" y1="160" x2="620" y2="160" stroke="#00ff88"/>
+    </g>
+    <text x="380" y="265" fill="#4a6080" font-size="9" font-family="Share Tech Mono" text-anchor="middle">ENCRYPTED TUNNEL OUT · DNS-FILTERED · LAN-REACHABLE FROM ANYWHERE</text>
+  </svg>
+  <div class="article-body">
+  <p>I don't use commercial VPNs. The threat model they advertise — protecting you from your ISP — is real, but the threat model they introduce — trusting some third-party VPN provider with all your traffic — is worse. Self-hosted is the only honest answer. WireGuard is the only honest implementation.</p>
+
+  <div class="stats-grid">
+    <div class="stat-card p"><div class="stat-num">WG</div><div class="stat-label">WIREGUARD · UDP/51820</div></div>
+    <div class="stat-card g"><div class="stat-num">~80</div><div class="stat-label">LINES OF CONFIG</div></div>
+    <div class="stat-card"><div class="stat-num">~5 MS</div><div class="stat-label">HANDSHAKE</div></div>
+    <div class="stat-card y"><div class="stat-num">PI 4</div><div class="stat-label">SAME PI AS ADGUARD</div></div>
+  </div>
+
+  <h2>Why WireGuard, not OpenVPN</h2>
+
+  <p>OpenVPN works. It's also a TLS-based protocol with all the complexity that implies, ~70k lines of code in the reference implementation, and a configuration surface that has historically been a footgun for self-hosters. WireGuard is ~4k lines, lives in the kernel on Linux, and the entire config for a working server is shorter than this paragraph.</p>
+
+  <pre><code><span class="c"># /etc/wireguard/wg0.conf — server</span>
+[Interface]
+PrivateKey  = &lt;server priv key&gt;
+Address     = 10.6.0.1/24
+ListenPort  = 51820
+PostUp      = iptables -A FORWARD -i wg0 -j ACCEPT; iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+PostDown    = iptables -D FORWARD -i wg0 -j ACCEPT; iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE
+
+[Peer]              <span class="c"># my phone</span>
+PublicKey   = &lt;phone pub key&gt;
+AllowedIPs  = 10.6.0.2/32
+
+[Peer]              <span class="c"># my laptop</span>
+PublicKey   = &lt;laptop pub key&gt;
+AllowedIPs  = 10.6.0.3/32
+</code></pre>
+
+  <p>That's the whole server. The client config is similarly tiny. <code>pivpn add</code> generates the QR code for the phone. Scan, connect, done.</p>
+
+  <h2>What I actually use it for</h2>
+
+  <p>Three things, in order of frequency:</p>
+
+  <pre class="ascii-header p">
+[ DAILY USE ]
+  1. on coffee shop wifi    → tunnel everything home, AdGuard-filter
+  2. accessing home SFTP    → SFTP server only listens on LAN; VPN is the LAN
+  3. checking on home iot   → camera feed, light controllers, etc.
+  </pre>
+
+  <p>Note what isn't on the list: streaming geo-restricted content. That's what people associate with VPNs. I run mine for the network-security and home-LAN-access reasons; my UK exit IP doesn't help me with US Netflix.</p>
+
+  <h2>The DNS leak fix</h2>
+
+  <p>Default WireGuard configs leak DNS. The tunnel routes traffic via the home server, but the OS keeps using the cafe Wi-Fi's DNS resolver. Cafe owner sees every domain you query, even though the actual fetches go through the tunnel. Fix:</p>
+
+  <pre><code><span class="c"># client config — DNS = the home AdGuard</span>
+[Interface]
+PrivateKey  = &lt;client priv key&gt;
+Address     = 10.6.0.2/32
+DNS         = 10.6.0.1                  <span class="c"># &lt;-- this is the fix</span>
+
+[Peer]
+PublicKey   = &lt;server pub key&gt;
+Endpoint    = home.example.com:51820
+AllowedIPs  = 0.0.0.0/0
+PersistentKeepalive = 25
+</code></pre>
+
+  <div class="callout tip">
+    <div class="callout-label">stack the wins</div>
+    <p>Routing DNS through the home AdGuard means my phone gets the same blocklist applied while I'm off-network. Free win — no extra config beyond the line above.</p>
+  </div>
+
+  <h2>Dynamic DNS for the home endpoint</h2>
+
+  <p>Most home ISPs hand out dynamic IPs. I use Cloudflare DNS with a small cron-driven updater script that pushes the current public IP to a subdomain every 5 minutes. The WireGuard client config points to <code>home.example.com:51820</code> instead of a hardcoded IP. When the IP changes, the resolver catches up before the next handshake.</p>
+
+  <h2>Performance</h2>
+
+  <p>The Pi 4 handles WireGuard at hundreds of megabits with the kernel module. The bottleneck on my home connection is upload bandwidth (40 Mbps), not the Pi. Battery impact on phones is negligible — WireGuard idle is genuinely idle, no constant tunnel keepalives.</p>
+
+  <blockquote>Self-hosted VPN went from "weekend project I should do someday" to "thing I would notice in five minutes if it broke." That's the test for whether a homelab project is real.</blockquote>
+  </div>
+  <hr class="hr">
+  <h3 style="font-family:var(--font-display);font-size:.8rem;letter-spacing:3px;color:var(--cyan);margin-bottom:1rem">// RELATED LOGS</h3>
+  <div class="related-grid">
+    <a href="adguard" class="related-card"><div class="rc-cat">NETWORK</div><div class="rc-title">AdGuard Home: Network-Wide DNS Filter</div></a>
+    <a href="sftp-server" class="related-card"><div class="rc-cat">NETWORK</div><div class="rc-title">SFTP Server with Zero Public Ports</div></a>
+    <a href="openwrt-travel-router" class="related-card"><div class="rc-cat">HARDWARE</div><div class="rc-title">OpenWRT Pi Travel Router</div></a>
+  </div>
+</article>
+
+<footer>
+  <a href="../index" class="footer-logo">SUJIT.CLOUD</a>
+  <ul class="footer-links">
+    <li><a href="mailto:rayaprolusujit10@gmail.com"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg><span>EMAIL</span></a></li>
+    <li><a href="https://github.com/HardwareArchitect" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.34-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.97 10.97 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56C20.21 21.39 23.5 17.07 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg><span>GITHUB</span></a></li>
+    <li><a href="https://www.instagram.com/sujit.sharma_10/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>INSTAGRAM</span></a></li>
+    <li><a href="http://www.youtube.com/@Thenightowl1107" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M23 7.6c-.27-1-1.07-1.8-2.07-2.07C19.1 5 12 5 12 5s-7.1 0-8.93.53C2.07 5.8 1.27 6.6 1 7.6.5 9.43.5 12 .5 12s0 2.57.5 4.4c.27 1 1.07 1.8 2.07 2.07C4.9 19 12 19 12 19s7.1 0 8.93-.53c1-.27 1.8-1.07 2.07-2.07.5-1.83.5-4.4.5-4.4s0-2.57-.5-4.4zM9.5 15.5v-7l6 3.5-6 3.5z"/></svg><span>YOUTUBE</span></a></li>
+  </ul>
+  <div class="footer-copy">© SUJIT.CLOUD · BUILT WITH NO FRAMEWORKS</div>
+</footer>
+<script src="../main.js"></script>
+</body>
+</html>

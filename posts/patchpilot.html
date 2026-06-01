@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PatchPilot · Multi-Agent AI for Vuln Remediation — SUJIT.CLOUD</title>
+<meta name="description" content="A multi-agent AI cybersecurity platform that scans, classifies, and patches vulnerabilities across web apps and Android APKs.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div id="cursor"></div><div id="cursor-dot"></div>
+<canvas id="matrix-canvas"></canvas>
+<nav>
+  <a href="../index" class="nav-logo">SUJIT<span>.CLOUD</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="../index">HOME</a></li>
+    <li><a href="../about">ABOUT</a></li>
+    <li><a href="../projects">PROJECTS</a></li>
+    <li><a href="../skills">SKILLS</a></li>
+    <li><a href="../labs">LABS</a></li>
+    <li><a href="../live">LIVE</a></li>
+    <li><a href="../blog" class="active">BLOG</a></li>
+    <li><a href="../creative">CREATIVE</a></li>
+    <li><a href="../contact">CONTACT</a></li>
+  </ul>
+  <button class="nav-mobile-btn" id="nav-mobile-btn">[ MENU ]</button>
+</nav>
+
+<article class="article-page">
+  <a href="../blog" class="article-back">← // BACK TO LOGS</a>
+  <div class="article-meta">
+    <span class="am-cat g">AI · AGENTS</span>
+    <span class="am-date">2025 · Q4</span>
+    <span class="am-read">14 MIN READ</span>
+    <span class="am-author">// SUJIT</span>
+  </div>
+  <h1 class="article-title">PatchPilot: Six AI Agents Walk Into a Repo</h1>
+  <p class="article-lede">A multi-agent pipeline that decodes, scans, classifies, retrieves, patches, and validates — with a local LLM in the loop for the parts where pattern matching alone falls flat.</p>
+
+  <svg viewBox="0 0 760 280" style="width:100%;height:auto;border:1px solid var(--border);background:#02040c;margin-bottom:3rem">
+    <defs><linearGradient id="hg2" x1="0" x2="1"><stop offset="0" stop-color="#00ff88"/><stop offset="1" stop-color="#00eeff"/></linearGradient></defs>
+    <text x="380" y="32" fill="url(#hg2)" font-size="22" font-family="Orbitron" font-weight="900" text-anchor="middle" letter-spacing="3">PATCH · PILOT</text>
+    <text x="380" y="52" fill="#4a6080" font-size="9" font-family="Share Tech Mono" text-anchor="middle" letter-spacing="2">SIX-STAGE AGENT PIPELINE · v2</text>
+    <g font-family="Share Tech Mono" font-size="9" text-anchor="middle">
+      <circle cx="80" cy="160" r="28" fill="rgba(0,238,255,0.06)" stroke="#00eeff"/><text x="80" y="158" fill="#00eeff" font-weight="700">01</text><text x="80" y="172" fill="#4a6080" font-size="7">DECODE</text>
+      <circle cx="190" cy="160" r="28" fill="rgba(0,255,136,0.06)" stroke="#00ff88"/><text x="190" y="158" fill="#00ff88" font-weight="700">02</text><text x="190" y="172" fill="#4a6080" font-size="7">SCAN</text>
+      <circle cx="300" cy="160" r="28" fill="rgba(255,230,0,0.06)" stroke="#ffe600"/><text x="300" y="158" fill="#ffe600" font-weight="700">03</text><text x="300" y="172" fill="#4a6080" font-size="7">CLASSIFY</text>
+      <circle cx="410" cy="160" r="28" fill="rgba(160,77,255,0.06)" stroke="#a04dff"/><text x="410" y="158" fill="#a04dff" font-weight="700">04</text><text x="410" y="172" fill="#4a6080" font-size="7">RAG</text>
+      <circle cx="520" cy="160" r="28" fill="rgba(255,45,110,0.06)" stroke="#ff2d6e"/><text x="520" y="158" fill="#ff2d6e" font-weight="700">05</text><text x="520" y="172" fill="#4a6080" font-size="7">PATCH</text>
+      <circle cx="630" cy="160" r="28" fill="rgba(255,138,0,0.06)" stroke="#ff8a00"/><text x="630" y="158" fill="#ff8a00" font-weight="700">06</text><text x="630" y="172" fill="#4a6080" font-size="7">VALIDATE</text>
+      <text x="700" y="164" fill="#00ff88" font-weight="700" font-size="14">→</text>
+    </g>
+    <g stroke="#00eeff" stroke-width=".7" fill="none">
+      <line x1="108" y1="160" x2="162" y2="160" stroke-dasharray="3 3"/>
+      <line x1="218" y1="160" x2="272" y2="160" stroke-dasharray="3 3"/>
+      <line x1="328" y1="160" x2="382" y2="160" stroke-dasharray="3 3"/>
+      <line x1="438" y1="160" x2="492" y2="160" stroke-dasharray="3 3"/>
+      <line x1="548" y1="160" x2="602" y2="160" stroke-dasharray="3 3"/>
+    </g>
+    <text x="380" y="240" fill="#4a6080" font-size="9" font-family="Share Tech Mono" text-anchor="middle">FASTAPI BACKEND · LOCAL OLLAMA · CWE/OWASP RAG · WEB & APK INPUTS</text>
+    <line x1="40" y1="260" x2="720" y2="260" stroke="#00ff88" stroke-width=".3" stroke-dasharray="2 4"/>
+  </svg>
+
+  <div class="article-body">
+
+  <p>Every "AI security tool" demo I've seen does the same dance: paste a vulnerable function in, watch GPT-4 explain that <code>strcpy</code> is unsafe, applaud. Real codebases don't work like that. They have hundreds of files, weird build systems, dead code paths, and vulnerabilities that only matter in context. <strong>PatchPilot</strong> is my attempt at building something that actually survives contact with a real repo.</p>
+
+  <p>The architecture is six specialized agents, not one general one. Each is small, opinionated, and easy to debug — and the LLM only shows up where pattern matching genuinely can't go.</p>
+
+  <div class="stats-grid">
+    <div class="stat-card g"><div class="stat-num">6</div><div class="stat-label">AGENT STAGES</div></div>
+    <div class="stat-card"><div class="stat-num">8</div><div class="stat-label">VULN CATEGORIES</div></div>
+    <div class="stat-card m"><div class="stat-num">RAG</div><div class="stat-label">CWE / OWASP</div></div>
+    <div class="stat-card p"><div class="stat-num">100%</div><div class="stat-label">SELF-HOSTED</div></div>
+  </div>
+
+  <h2>Why six agents instead of one big LLM call</h2>
+
+  <p>The dirty secret of single-prompt LLM tools is that they hallucinate fixes. They invent functions that don't exist, miss imports, and patch the symptom instead of the cause. Splitting the workflow forces each step to <em>commit</em> to a structured output that the next step can verify.</p>
+
+  <pre class="ascii-header g">
+[01 DECODE]   apk → smali / web → ast       # parse, normalize
+[02 SCAN]    regex + taint flow             # 8 vuln categories
+[03 CLASSIFY] CWE id + severity + context   # is this real or noise?
+[04 RAG]     vector lookup → CWE / OWASP    # ground the LLM
+[05 PATCH]   LLM + retrieved context        # propose unified diff
+[06 VALIDATE] re-scan patched output        # did we actually fix it?
+  </pre>
+
+  <p>If the patch agent hallucinates a fix, the validate agent catches it on re-scan. If the classify agent flags a false positive, the RAG agent retrieves no relevant CVE and the pipeline aborts with a "low confidence" verdict instead of generating noise.</p>
+
+  <h2>Decode: APKs are the hard part</h2>
+
+  <p>Web apps are easy — Python, JavaScript, PHP all parse cleanly. Android APKs are not. They're zipped, the bytecode is dex, the resources are binary XML, and the obfuscators have a vested interest in making it all look like garbage.</p>
+
+  <p>The decoder uses APKTool to crack the APK back to smali, then walks the smali looking for the dangerous Android API surface — <code>WebView.loadUrl</code> with user input, <code>Cipher.getInstance("DES")</code>, exported activities with no permission gate, hardcoded API keys in strings.xml, the usual horror show.</p>
+
+  <pre><code><span class="k">def</span> <span class="n">decode_apk</span>(path):
+    out = <span class="s">f"/tmp/decoded/{uuid4()}"</span>
+    subprocess.run([<span class="s">"apktool"</span>, <span class="s">"d"</span>, path, <span class="s">"-o"</span>, out, <span class="s">"-f"</span>], check=<span class="v">True</span>)
+    <span class="k">return</span> {
+        <span class="s">"smali"</span>:    glob(<span class="s">f"{out}/smali*/**/*.smali"</span>, recursive=<span class="v">True</span>),
+        <span class="s">"manifest"</span>: parse_manifest(<span class="s">f"{out}/AndroidManifest.xml"</span>),
+        <span class="s">"strings"</span>:  extract_strings(<span class="s">f"{out}/res/values/strings.xml"</span>),
+        <span class="s">"libs"</span>:     glob(<span class="s">f"{out}/lib/**/*.so"</span>, recursive=<span class="v">True</span>)
+    }
+</code></pre>
+
+  <h2>RAG: what the LLM sees before it patches</h2>
+
+  <p>Naive prompting was the first version — "here's a vulnerable function, fix it." The model would happily invent fixes. Adding RAG was the unlock. Before the patch agent runs, the RAG agent retrieves the three most similar CWE descriptions, the canonical fix pattern from OWASP, and any prior patches in the repo's git history that touched similar code.</p>
+
+  <svg viewBox="0 0 720 220" class="diagram" style="width:100%;height:auto;border:1px solid var(--border);background:#02040c;margin:2rem 0">
+    <text x="360" y="22" fill="#a04dff" font-size="11" font-family="Orbitron" text-anchor="middle" letter-spacing="2" font-weight="700">RAG GROUNDING LOOP</text>
+    <g font-family="Share Tech Mono" font-size="9" text-anchor="middle">
+      <rect x="40" y="60" width="130" height="60" fill="rgba(255,230,0,0.06)" stroke="#ffe600"/><text x="105" y="85" fill="#ffe600" font-weight="700">VULN CONTEXT</text><text x="105" y="100" fill="#4a6080" font-size="8">snippet + CWE guess</text>
+      <rect x="220" y="40" width="130" height="50" fill="rgba(160,77,255,0.06)" stroke="#a04dff"/><text x="285" y="62" fill="#a04dff" font-weight="700">CWE CORPUS</text><text x="285" y="78" fill="#4a6080" font-size="8">~1400 entries</text>
+      <rect x="220" y="100" width="130" height="50" fill="rgba(160,77,255,0.06)" stroke="#a04dff"/><text x="285" y="122" fill="#a04dff" font-weight="700">OWASP FIXES</text><text x="285" y="138" fill="#4a6080" font-size="8">canonical patterns</text>
+      <rect x="400" y="60" width="130" height="60" fill="rgba(0,238,255,0.06)" stroke="#00eeff"/><text x="465" y="85" fill="#00eeff" font-weight="700">TOP-K RETRIEVED</text><text x="465" y="100" fill="#4a6080" font-size="8">k=3 · cos similarity</text>
+      <rect x="580" y="60" width="120" height="60" fill="rgba(0,255,136,0.06)" stroke="#00ff88"/><text x="640" y="85" fill="#00ff88" font-weight="700">PATCH AGENT</text><text x="640" y="100" fill="#4a6080" font-size="8">grounded LLM</text>
+    </g>
+    <g stroke="#a04dff" stroke-width=".7" fill="none">
+      <line x1="170" y1="80" x2="220" y2="65"/>
+      <line x1="170" y1="100" x2="220" y2="125"/>
+      <line x1="350" y1="65" x2="400" y2="80"/>
+      <line x1="350" y1="125" x2="400" y2="100"/>
+      <line x1="530" y1="90" x2="580" y2="90"/>
+    </g>
+    <text x="360" y="180" fill="#4a6080" font-size="9" font-family="Share Tech Mono" text-anchor="middle">EMBEDDINGS · sentence-transformers · all-MiniLM-L6-v2</text>
+    <line x1="40" y1="200" x2="680" y2="200" stroke="#a04dff" stroke-width=".3" stroke-dasharray="2 4"/>
+  </svg>
+
+  <div class="callout info">
+    <div class="callout-label">why local LLM</div>
+    <p>I run Mistral 7B locally via Ollama. It's not as smart as GPT-4, but I never have to send my client's source code to OpenAI, the cost is zero, and the latency is predictable. Grounding it with RAG closes most of the capability gap.</p>
+  </div>
+
+  <h2>Validate: the agent that audits the agent</h2>
+
+  <p>Every patch goes through the original scanner again before being marked successful. If the same regex still triggers on the patched output, the patch is rejected. If new vulnerabilities appear, the patch is rejected. If the patch fails to apply (line offsets shifted, syntax error), it's rejected.</p>
+
+  <p>This sounds obvious in retrospect, but the first version didn't have it. About 1 in 5 LLM-generated patches in my early tests <em>introduced</em> new vulnerabilities while fixing the original. Validate-by-re-scan eliminated that class of failure entirely.</p>
+
+  <blockquote>The lesson kept being the same one — never trust the LLM to grade its own homework. Every assertion the model makes has to be independently verifiable by something dumber and more deterministic.</blockquote>
+
+  <h2>The 8 vulnerability categories</h2>
+
+  <table class="spec-table">
+    <tr><td>SQL injection</td><td>string concat to query, taint flow</td></tr>
+    <tr><td>Command injection</td><td>shell=True, exec/system with input</td></tr>
+    <tr><td>XSS (reflected/stored)</td><td>unescaped output, innerHTML sinks</td></tr>
+    <tr><td>Path traversal</td><td>user input → file open without canonicalization</td></tr>
+    <tr><td>Hardcoded secrets</td><td>entropy + format heuristics on strings</td></tr>
+    <tr><td>Weak crypto</td><td>MD5/SHA1/DES/ECB mode</td></tr>
+    <tr><td>SSRF</td><td>user-controlled URL in HTTP client</td></tr>
+    <tr><td>Insecure deserialization</td><td>pickle.loads, ObjectInputStream, etc.</td></tr>
+  </table>
+
+  <h2>What's next</h2>
+
+  <p>The big missing piece is dataflow analysis across files. Right now each agent works on one file at a time. A real SQL injection might originate in a request handler, flow through three service classes, and only become exploitable in a database utility. I want to bolt on a lightweight tree-sitter-based call graph and let taint flow chase it across the repo.</p>
+
+  <p>Also: hooking it into <a href="realtimedefender">RealTimeDefender</a> for closed-loop detect-and-patch in homelab environments. The attack hits, the IDS tells PatchPilot what kind, PatchPilot scans the candidate code paths and ships a fix to staging.</p>
+
+  </div>
+
+  <hr class="hr">
+  <h3 style="font-family:var(--font-display);font-size:.8rem;letter-spacing:3px;color:var(--cyan);margin-bottom:1rem">// RELATED LOGS</h3>
+  <div class="related-grid">
+    <a href="realtimedefender" class="related-card"><div class="rc-cat">AI · IDS</div><div class="rc-title">RealTimeDefender: Hybrid Detection at the Edge</div></a>
+    <a href="docker-lab" class="related-card"><div class="rc-cat">LAB</div><div class="rc-title">The Docker Cybersec Lab I Test Against</div></a>
+    <a href="airguard" class="related-card"><div class="rc-cat">AI · DRONE</div><div class="rc-title">AirGuard: Vehicle Classification From the Sky</div></a>
+  </div>
+</article>
+
+<footer>
+  <a href="../index" class="footer-logo">SUJIT.CLOUD</a>
+  <ul class="footer-links">
+    <li><a href="mailto:rayaprolusujit10@gmail.com"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg><span>EMAIL</span></a></li>
+    <li><a href="https://github.com/HardwareArchitect" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.34-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.97 10.97 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56C20.21 21.39 23.5 17.07 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg><span>GITHUB</span></a></li>
+    <li><a href="https://www.instagram.com/sujit.sharma_10/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>INSTAGRAM</span></a></li>
+    <li><a href="http://www.youtube.com/@Thenightowl1107" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M23 7.6c-.27-1-1.07-1.8-2.07-2.07C19.1 5 12 5 12 5s-7.1 0-8.93.53C2.07 5.8 1.27 6.6 1 7.6.5 9.43.5 12 .5 12s0 2.57.5 4.4c.27 1 1.07 1.8 2.07 2.07C4.9 19 12 19 12 19s7.1 0 8.93-.53c1-.27 1.8-1.07 2.07-2.07.5-1.83.5-4.4.5-4.4s0-2.57-.5-4.4zM9.5 15.5v-7l6 3.5-6 3.5z"/></svg><span>YOUTUBE</span></a></li>
+  </ul>
+  <div class="footer-copy">© SUJIT.CLOUD · BUILT WITH NO FRAMEWORKS</div>
+</footer>
+<script src="../main.js"></script>
+</body>
+</html>

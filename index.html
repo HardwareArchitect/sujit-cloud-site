@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sujit · Cybersecurity Builder — SUJIT.CLOUD</title>
+<meta name="description" content="Cybersecurity researcher, MSc student, builder. Hands-on offensive security & embedded systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-dot"></div>
+<canvas id="matrix-canvas"></canvas>
+<nav>
+  <a href="index" class="nav-logo">SUJIT<span>.CLOUD</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index" class="active">HOME</a></li>
+    <li><a href="about" class="">ABOUT</a></li>
+    <li><a href="projects" class="">PROJECTS</a></li>
+    <li><a href="skills" class="">SKILLS</a></li>
+    <li><a href="labs" class="">LABS</a></li>
+    <li><a href="live">LIVE</a></li>
+    <li><a href="blog" class="">BLOG</a></li>
+    <li><a href="creative" class="">CREATIVE</a></li>
+    <li><a href="contact" class="">CONTACT</a></li>
+  </ul>
+  <button class="nav-mobile-btn" id="nav-mobile-btn">[ MENU ]</button>
+</nav>
+<main class="page">
+
+<section class="section" style="min-height:calc(100vh - 64px);display:flex;flex-direction:column;justify-content:center;position:relative;padding-top:3rem">
+  <div class="grid-bg"></div>
+  <div class="orb orb-c" style="width:480px;height:480px;top:-180px;right:-180px"></div>
+  <div class="orb orb-m" style="width:320px;height:320px;bottom:-100px;left:-100px"></div>
+
+  <!-- HEX DECO -->
+  <div class="hero-hex-deco" style="position:absolute;top:30%;right:6vw;width:320px;height:320px;display:flex;align-items:center;justify-content:center;pointer-events:none">
+    <svg viewBox="0 0 200 200" style="position:absolute;width:100%;height:100%;animation:spin-slow 60s linear infinite;opacity:.5">
+      <polygon points="100,15 175,57.5 175,142.5 100,185 25,142.5 25,57.5" fill="none" stroke="#00eeff" stroke-width=".5" stroke-dasharray="2 4"/>
+    </svg>
+    <svg viewBox="0 0 200 200" style="position:absolute;width:75%;height:75%;animation:spin-slow 40s linear infinite reverse;opacity:.6">
+      <polygon points="100,15 175,57.5 175,142.5 100,185 25,142.5 25,57.5" fill="none" stroke="#00ff88" stroke-width=".7"/>
+    </svg>
+    <svg viewBox="0 0 200 200" style="position:absolute;width:50%;height:50%;animation:spin-slow 25s linear infinite;opacity:.8">
+      <polygon points="100,15 175,57.5 175,142.5 100,185 25,142.5 25,57.5" fill="none" stroke="#ff2d6e" stroke-width="1"/>
+      <text x="100" y="105" fill="#ff2d6e" text-anchor="middle" font-family="Orbitron" font-size="14" font-weight="900">SUJIT</text>
+    </svg>
+  </div>
+
+  <div style="position:relative;z-index:5;max-width:880px">
+    <div class="section-label">[ NODE_01 // INITIALIZED ]</div>
+    <h1 class="section-title" style="font-size:clamp(2.6rem,7vw,5.5rem);margin-bottom:2rem">
+      <span style="color:#fff">I&apos;M </span><span class="accent">SUJIT</span><br>
+      <span style="font-size:.55em;color:var(--text)">A SECURITY <span class="accent-g">BUILDER</span></span>
+    </h1>
+    <div style="font-family:var(--font-mono);font-size:1rem;color:var(--text-dim);margin-bottom:.5rem;letter-spacing:1px">
+      <span style="color:var(--green)">$</span> <span id="typewriter"></span><span style="animation:blink 1s steps(1) infinite;color:var(--cyan)">▌</span>
+    </div>
+    <p style="max-width:560px;color:var(--text);font-size:1rem;line-height:1.8;margin:2rem 0 3rem;font-family:var(--font-body)">
+      MSc Cybersecurity student in London. I build production-grade security tools — AI-powered IDS, multi-agent vulnerability scanners, embedded recon hardware — and write deep build logs for every one of them.
+    </p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap">
+      <a class="btn" href="projects"><span>// EXPLORE PROJECTS</span></a>
+      <a class="btn btn-g" href="live"><span>// LIVE APPS</span></a>
+      <a class="btn btn-m" href="contact"><span>// CONTACT</span></a>
+    </div>
+  </div>
+
+  <!-- HERO STATS -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1.5rem;margin-top:5rem;max-width:760px;position:relative;z-index:5">
+    <div class="stat-card"><div class="stat-num">12</div><div class="stat-label">Projects Shipped</div></div>
+    <div class="stat-card g"><div class="stat-num">20+</div><div class="stat-label">Tools Mastered</div></div>
+    <div class="stat-card m"><div class="stat-num">3</div><div class="stat-label">Years Building</div></div>
+    <div class="stat-card p"><div class="stat-num">12</div><div class="stat-label">Build Logs</div></div>
+  </div>
+</section>
+
+<!-- FEATURED PROJECTS -->
+<section class="section" style="background:linear-gradient(180deg,transparent,var(--bg2))">
+  <div class="reveal">
+    <div class="section-label">[ FEATURED // PROJECTS ]</div>
+    <h2 class="section-title">SELECTED <span class="accent">WORK</span></h2>
+    <p class="section-sub">Six of twelve. The full archive lives on the projects page — each one shipped, each one logged.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.5rem">
+    <a href="projects#patchpilot" class="card green reveal" style="text-decoration:none;color:inherit">
+      <span class="pill g">AI / RESEARCH</span>
+      <h3 style="font-family:var(--font-display);color:#fff;margin:1rem 0 .6rem;font-size:1.05rem;letter-spacing:1px">PatchPilot</h3>
+      <p style="font-size:.78rem;color:var(--text-dim);line-height:1.7;margin-bottom:1rem">Multi-agent AI platform — automated vuln detection &amp; remediation across web/Android.</p>
+      <div style="display:flex;gap:.4rem;flex-wrap:wrap"><span class="pill">FastAPI</span><span class="pill">RAG</span></div>
+    </a>
+    <a href="projects#realtimedefender" class="card reveal" style="text-decoration:none;color:inherit">
+      <span class="pill">AI / RESEARCH</span>
+      <h3 style="font-family:var(--font-display);color:#fff;margin:1rem 0 .6rem;font-size:1.05rem;letter-spacing:1px">RealTimeDefender</h3>
+      <p style="font-size:.78rem;color:var(--text-dim);line-height:1.7;margin-bottom:1rem">Hybrid AI-driven real-time cyberattack detection framework. Pi-deployable.</p>
+      <div style="display:flex;gap:.4rem;flex-wrap:wrap"><span class="pill g">Python</span><span class="pill g">ML</span></div>
+    </a>
+    <a href="projects#airguard" class="card mag reveal" style="text-decoration:none;color:inherit">
+      <span class="pill m">AI / RESEARCH</span>
+      <h3 style="font-family:var(--font-display);color:#fff;margin:1rem 0 .6rem;font-size:1.05rem;letter-spacing:1px">Project AirGuard</h3>
+      <p style="font-size:.78rem;color:var(--text-dim);line-height:1.7;margin-bottom:1rem">Drone with vehicle classification AI for pollution monitoring. Edge inference on Pi.</p>
+      <div style="display:flex;gap:.4rem;flex-wrap:wrap"><span class="pill m">Drone</span><span class="pill m">CV</span></div>
+    </a>
+    <a href="projects#esp32-marauder" class="card purple reveal" style="text-decoration:none;color:inherit">
+      <span class="pill p">HARDWARE</span>
+      <h3 style="font-family:var(--font-display);color:#fff;margin:1rem 0 .6rem;font-size:1.05rem;letter-spacing:1px">ESP32 Marauder + GPS</h3>
+      <p style="font-size:.78rem;color:var(--text-dim);line-height:1.7;margin-bottom:1rem">Custom Wi-Fi/BLE recon tool with GPS module &amp; modified firmware.</p>
+      <div style="display:flex;gap:.4rem;flex-wrap:wrap"><span class="pill p">ESP32</span><span class="pill p">GPS</span></div>
+    </a>
+    <a href="projects#hackers-backpack" class="card reveal" style="text-decoration:none;color:inherit">
+      <span class="pill">HARDWARE</span>
+      <h3 style="font-family:var(--font-display);color:#fff;margin:1rem 0 .6rem;font-size:1.05rem;letter-spacing:1px">Hacker's Backpack Kit</h3>
+      <p style="font-size:.78rem;color:var(--text-dim);line-height:1.7;margin-bottom:1rem">Pi 4 + Pi Zero 2 W + ESP32 Marauder + NRF + PN532 + AC600. Portable.</p>
+      <div style="display:flex;gap:.4rem;flex-wrap:wrap"><span class="pill">Kali</span><span class="pill">RPi</span></div>
+    </a>
+    <a href="projects#sftp-server" class="card green reveal" style="text-decoration:none;color:inherit">
+      <span class="pill g">NETWORK</span>
+      <h3 style="font-family:var(--font-display);color:#fff;margin:1rem 0 .6rem;font-size:1.05rem;letter-spacing:1px">Secure SFTP Server</h3>
+      <p style="font-size:.78rem;color:var(--text-dim);line-height:1.7;margin-bottom:1rem">Samba + Pi + ZeroTier mesh. Layered auth. No public ports.</p>
+      <div style="display:flex;gap:.4rem;flex-wrap:wrap"><span class="pill g">ZeroTier</span><span class="pill g">Samba</span></div>
+    </a>
+  </div>
+  <div style="text-align:center;margin-top:3rem"><a class="btn btn-g" href="projects"><span>// VIEW ALL 12 PROJECTS</span></a></div>
+</section>
+
+<!-- LATEST POSTS -->
+<section class="section">
+  <div class="reveal">
+    <div class="section-label">[ STREAM // LATEST_LOGS ]</div>
+    <h2 class="section-title">LATEST <span class="accent-g">BUILD LOGS</span></h2>
+    <p class="section-sub">Every project gets a deep-dive build log — architecture, code, what broke, what worked.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem">
+    <a href="posts/patchpilot" class="card green reveal" style="text-decoration:none;color:inherit">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><span class="pill g">AI / AGENTS</span><span style="font-size:.55rem;color:var(--text-dim);letter-spacing:2px">14 MIN</span></div>
+      <h3 style="font-family:var(--font-display);color:#fff;font-size:1rem;margin-bottom:.6rem;letter-spacing:1px">PatchPilot — Six Agents That Fix Your Code</h3>
+      <p style="font-size:.78rem;color:var(--text-dim);line-height:1.7">Decoder → Scanner → Classifier → RAG → Patcher → Validator. The whole pipeline, dissected.</p>
+    </a>
+    <a href="posts/realtimedefender" class="card reveal" style="text-decoration:none;color:inherit">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><span class="pill">RESEARCH</span><span style="font-size:.55rem;color:var(--text-dim);letter-spacing:2px">12 MIN</span></div>
+      <h3 style="font-family:var(--font-display);color:#fff;font-size:1rem;margin-bottom:.6rem;letter-spacing:1px">Building a Hybrid AI IDS on a Raspberry Pi</h3>
+      <p style="font-size:.78rem;color:var(--text-dim);line-height:1.7">How I trained a Random Forest + LSTM stack to flag novel intrusions in real-time on edge hardware.</p>
+    </a>
+    <a href="posts/esp32-marauder" class="card purple reveal" style="text-decoration:none;color:inherit">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><span class="pill p">HARDWARE</span><span style="font-size:.55rem;color:var(--text-dim);letter-spacing:2px">9 MIN</span></div>
+      <h3 style="font-family:var(--font-display);color:#fff;font-size:1rem;margin-bottom:.6rem;letter-spacing:1px">Soldering GPS Onto an ESP32 Marauder</h3>
+      <p style="font-size:.78rem;color:var(--text-dim);line-height:1.7">Wiring the GY-GPS6MV2, patching firmware, and the display tweak that fixed everything.</p>
+    </a>
+  </div>
+  <div style="text-align:center;margin-top:3rem"><a class="btn" href="blog"><span>// READ ALL 12 LOGS</span></a></div>
+</section>
+
+</main>
+<footer>
+  <a href="index" class="footer-logo">SUJIT.CLOUD</a>
+  <ul class="footer-links">
+    <li><a href="mailto:rayaprolusujit10@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg><span>EMAIL</span></a></li>
+    <li><a href="https://github.com/HardwareArchitect" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.34-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.97 10.97 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56C20.21 21.39 23.5 17.07 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg><span>GITHUB</span></a></li>
+    <li><a href="https://www.instagram.com/sujit.sharma_10/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>INSTAGRAM</span></a></li>
+    <li><a href="http://www.youtube.com/@Thenightowl1107" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.6c-.27-1-1.07-1.8-2.07-2.07C19.1 5 12 5 12 5s-7.1 0-8.93.53C2.07 5.8 1.27 6.6 1 7.6.5 9.43.5 12 .5 12s0 2.57.5 4.4c.27 1 1.07 1.8 2.07 2.07C4.9 19 12 19 12 19s7.1 0 8.93-.53c1-.27 1.8-1.07 2.07-2.07.5-1.83.5-4.4.5-4.4s0-2.57-.5-4.4zM9.5 15.5v-7l6 3.5-6 3.5z"/></svg><span>YOUTUBE</span></a></li>
+  </ul>
+  <div class="footer-copy">© SUJIT.CLOUD · BUILT WITH NO FRAMEWORKS</div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

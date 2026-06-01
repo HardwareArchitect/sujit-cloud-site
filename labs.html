@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Labs — Sujit — SUJIT.CLOUD</title>
+<meta name="description" content="Cybersecurity researcher, MSc student, builder. Hands-on offensive security & embedded systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-dot"></div>
+<canvas id="matrix-canvas"></canvas>
+<nav>
+  <a href="index" class="nav-logo">SUJIT<span>.CLOUD</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index" class="">HOME</a></li>
+    <li><a href="about" class="">ABOUT</a></li>
+    <li><a href="projects" class="">PROJECTS</a></li>
+    <li><a href="skills" class="">SKILLS</a></li>
+    <li><a href="labs" class="active">LABS</a></li>
+    <li><a href="live">LIVE</a></li>
+    <li><a href="blog" class="">BLOG</a></li>
+    <li><a href="creative" class="">CREATIVE</a></li>
+    <li><a href="contact" class="">CONTACT</a></li>
+  </ul>
+  <button class="nav-mobile-btn" id="nav-mobile-btn">[ MENU ]</button>
+</nav>
+<main class="page">
+
+<section class="section" style="position:relative">
+  <div class="grid-bg"></div>
+  <div class="orb orb-m" style="width:360px;height:360px;top:0%;right:-100px"></div>
+
+  <div class="reveal" style="position:relative;z-index:2">
+    <div class="section-label">[ NODE_05 // LAB_ENVIRONMENTS ]</div>
+    <h1 class="section-title">THE <span class="accent-m">LAB</span></h1>
+    <p class="section-sub">Methodology over deliverables. This is where I run experiments, practice attack patterns, and study defenses — all against my own controlled gear.</p>
+  </div>
+
+  <div class="callout warn" style="margin-top:2rem;max-width:820px">
+    <div class="callout-label">LEGAL DISCLAIMER</div>
+    <p style="font-size:.9rem;line-height:1.7">Every offensive technique demonstrated here is performed exclusively against hardware, networks, and accounts that I personally own and control, or in dedicated containerised lab environments. Nothing on this page condones, encourages, or facilitates unauthorised access to systems you do not own. <strong>Always test on your own infrastructure or with explicit written permission.</strong></p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:2rem;margin-top:4rem">
+
+    <!-- WIFI LAB -->
+    <div class="card mag reveal">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem">
+        <span class="pill m">LAB / 01</span>
+        <span style="font-family:var(--font-mono);font-size:.55rem;color:var(--green);letter-spacing:2px">● ACTIVE</span>
+      </div>
+      <h3 style="font-family:var(--font-display);color:#fff;font-size:1.05rem;letter-spacing:1px;margin-bottom:.8rem">Wi-Fi Pen-Test Lab</h3>
+      <p style="font-size:.82rem;line-height:1.7;color:var(--text-dim);margin-bottom:1.2rem">A dedicated wireless attack/defense rig running against my own access points. Aircrack-ng, Reaver, Fluxion — used to study WPA2/WPA3 weaknesses, deauth flood patterns, and evil-twin detection signatures.</p>
+      <div style="font-family:var(--font-mono);font-size:.65rem;color:var(--text-dim);line-height:1.8;border-top:1px solid var(--border);padding-top:1rem">
+        <div><span style="color:var(--mag)">▸</span> Captured 4-way handshakes (own AP)</div>
+        <div><span style="color:var(--mag)">▸</span> WPS PIN brute-force timing analysis</div>
+        <div><span style="color:var(--mag)">▸</span> Deauth packet detection rules</div>
+        <div><span style="color:var(--mag)">▸</span> Evil-twin captive portal forensics</div>
+      </div>
+      <a href="posts/wifi-lab" class="btn btn-m" style="margin-top:1.5rem;font-size:.55rem;padding:.6rem 1.2rem"><span>// READ FULL LOG</span></a>
+    </div>
+
+    <!-- NFC / RFID -->
+    <div class="card purple reveal">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem">
+        <span class="pill p">LAB / 02</span>
+        <span style="font-family:var(--font-mono);font-size:.55rem;color:var(--green);letter-spacing:2px">● ACTIVE</span>
+      </div>
+      <h3 style="font-family:var(--font-display);color:#fff;font-size:1.05rem;letter-spacing:1px;margin-bottom:.8rem">NFC / RFID Research</h3>
+      <p style="font-size:.82rem;line-height:1.7;color:var(--text-dim);margin-bottom:1.2rem">PN532 module + Pi for short-range RF protocol study. Reading my own access cards, analyzing MIFARE Classic protections, dumping &amp; cloning blank tags for educational demos.</p>
+      <div style="font-family:var(--font-mono);font-size:.65rem;color:var(--text-dim);line-height:1.8;border-top:1px solid var(--border);padding-top:1rem">
+        <div><span style="color:var(--purple)">▸</span> MIFARE Classic key recovery (own cards)</div>
+        <div><span style="color:var(--purple)">▸</span> NDEF tag programming workflows</div>
+        <div><span style="color:var(--purple)">▸</span> 13.56 MHz reader range testing</div>
+        <div><span style="color:var(--purple)">▸</span> Anti-cloning detection ideas</div>
+      </div>
+      <a href="posts/pi-mini-projects" class="btn" style="margin-top:1.5rem;font-size:.55rem;padding:.6rem 1.2rem;border-color:var(--purple);color:var(--purple)"><span>// READ FULL LOG</span></a>
+    </div>
+
+    <!-- BLUETOOTH -->
+    <div class="card reveal">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem">
+        <span class="pill">LAB / 03</span>
+        <span style="font-family:var(--font-mono);font-size:.55rem;color:var(--green);letter-spacing:2px">● ACTIVE</span>
+      </div>
+      <h3 style="font-family:var(--font-display);color:#fff;font-size:1.05rem;letter-spacing:1px;margin-bottom:.8rem">Bluetooth / BLE Recon</h3>
+      <p style="font-size:.82rem;line-height:1.7;color:var(--text-dim);margin-bottom:1.2rem">ESP32 Marauder + bettercap for BLE scanning, advertisement parsing, and proximity-based device fingerprinting. Studying how BLE beacons leak position and identity data in everyday environments.</p>
+      <div style="font-family:var(--font-mono);font-size:.65rem;color:var(--text-dim);line-height:1.8;border-top:1px solid var(--border);padding-top:1rem">
+        <div><span style="color:var(--cyan)">▸</span> Passive BLE advertisement collection</div>
+        <div><span style="color:var(--cyan)">▸</span> MAC randomization effectiveness study</div>
+        <div><span style="color:var(--cyan)">▸</span> GATT service enumeration</div>
+        <div><span style="color:var(--cyan)">▸</span> Tracking-resistant device design notes</div>
+      </div>
+      <a href="posts/esp32-marauder" class="btn" style="margin-top:1.5rem;font-size:.55rem;padding:.6rem 1.2rem"><span>// READ FULL LOG</span></a>
+    </div>
+
+    <!-- DOCKER LAB -->
+    <div class="card green reveal">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem">
+        <span class="pill g">LAB / 04</span>
+        <span style="font-family:var(--font-mono);font-size:.55rem;color:var(--green);letter-spacing:2px">● ACTIVE</span>
+      </div>
+      <h3 style="font-family:var(--font-display);color:#fff;font-size:1.05rem;letter-spacing:1px;margin-bottom:.8rem">Docker Cybersec Lab</h3>
+      <p style="font-size:.82rem;line-height:1.7;color:var(--text-dim);margin-bottom:1.2rem">A reproducible containerised practice environment — Kali, DVWA, Juice Shop, Pi-hole, plus a custom victim VM. <code style="background:rgba(0,255,136,.06);color:var(--green);padding:.1rem .3rem;font-size:.85em">docker compose up</code> and the entire range is running in 90 seconds.</p>
+      <div style="font-family:var(--font-mono);font-size:.65rem;color:var(--text-dim);line-height:1.8;border-top:1px solid var(--border);padding-top:1rem">
+        <div><span style="color:var(--green)">▸</span> OWASP Top 10 walkthroughs (DVWA)</div>
+        <div><span style="color:var(--green)">▸</span> Modern app exploitation (Juice Shop)</div>
+        <div><span style="color:var(--green)">▸</span> Bridge-network packet inspection</div>
+        <div><span style="color:var(--green)">▸</span> Container escape research</div>
+      </div>
+      <a href="posts/docker-lab" class="btn btn-g" style="margin-top:1.5rem;font-size:.55rem;padding:.6rem 1.2rem"><span>// READ FULL LOG</span></a>
+    </div>
+
+  </div>
+</section>
+
+<!-- LAB STATS -->
+<section class="section-sm">
+  <div class="reveal">
+    <div class="section-label">[ TELEMETRY // LAB_METRICS ]</div>
+    <h2 class="section-title" style="font-size:clamp(1.4rem,3.5vw,2.2rem)">CURRENT <span class="accent-g">UPTIME</span></h2>
+  </div>
+  <div class="stats-grid" style="margin-top:2rem">
+    <div class="stat-card"><div class="stat-num">4</div><div class="stat-label">Active Labs</div></div>
+    <div class="stat-card g"><div class="stat-num">850+</div><div class="stat-label">Hours Logged</div></div>
+    <div class="stat-card m"><div class="stat-num">12</div><div class="stat-label">Tools In Rotation</div></div>
+    <div class="stat-card p"><div class="stat-num">6</div><div class="stat-label">Devices Deployed</div></div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <a href="index" class="footer-logo">SUJIT.CLOUD</a>
+  <ul class="footer-links">
+    <li><a href="mailto:rayaprolusujit10@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg><span>EMAIL</span></a></li>
+    <li><a href="https://github.com/HardwareArchitect" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.34-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.97 10.97 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56C20.21 21.39 23.5 17.07 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg><span>GITHUB</span></a></li>
+    <li><a href="https://www.instagram.com/sujit.sharma_10/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>INSTAGRAM</span></a></li>
+    <li><a href="http://www.youtube.com/@Thenightowl1107" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.6c-.27-1-1.07-1.8-2.07-2.07C19.1 5 12 5 12 5s-7.1 0-8.93.53C2.07 5.8 1.27 6.6 1 7.6.5 9.43.5 12 .5 12s0 2.57.5 4.4c.27 1 1.07 1.8 2.07 2.07C4.9 19 12 19 12 19s7.1 0 8.93-.53c1-.27 1.8-1.07 2.07-2.07.5-1.83.5-4.4.5-4.4s0-2.57-.5-4.4zM9.5 15.5v-7l6 3.5-6 3.5z"/></svg><span>YOUTUBE</span></a></li>
+  </ul>
+  <div class="footer-copy">© SUJIT.CLOUD · BUILT WITH NO FRAMEWORKS</div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

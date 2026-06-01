@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinkGuard · AI Phishing Detection — SUJIT.CLOUD</title>
+<meta name="description" content="LinkGuard — three-layer AI-powered URL phishing detector. XGBoost + PyTorch CNN ensemble. AUC 0.9926. Live, deployed on a Raspberry Pi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div id="cursor"></div><div id="cursor-dot"></div>
+<canvas id="matrix-canvas"></canvas>
+<nav>
+  <a href="../index" class="nav-logo">SUJIT<span>.CLOUD</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="../index">HOME</a></li>
+    <li><a href="../about">ABOUT</a></li>
+    <li><a href="../projects">PROJECTS</a></li>
+    <li><a href="../skills">SKILLS</a></li>
+    <li><a href="../labs">LABS</a></li>
+    <li><a href="../live" class="active">LIVE</a></li>
+    <li><a href="../blog">BLOG</a></li>
+    <li><a href="../creative">CREATIVE</a></li>
+    <li><a href="../cinema">CINEMA</a></li>
+    <li><a href="../frames">FRAMES</a></li>
+    <li><a href="../contact">CONTACT</a></li>
+  </ul>
+  <button class="nav-mobile-btn" id="nav-mobile-btn">[ MENU ]</button>
+</nav>
+
+<main class="page">
+
+<!-- HERO -->
+<section class="section" style="position:relative;padding-bottom:3rem">
+  <div class="grid-bg"></div>
+  <div class="orb orb-m" style="width:380px;height:380px;top:5%;right:-100px"></div>
+  <div class="orb orb-c" style="width:280px;height:280px;bottom:10%;left:-60px"></div>
+
+  <a href="../live" class="article-back" style="position:relative;z-index:2">← // BACK TO LIVE APPS</a>
+
+  <div class="reveal" style="position:relative;z-index:2;margin-top:1.5rem">
+    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:.8rem;flex-wrap:wrap">
+      <div class="section-label" style="margin-bottom:0">[ APP // LINKGUARD.AI ]</div>
+      <div style="display:inline-flex;align-items:center;gap:.5rem;padding:.3rem .8rem;border:1px solid var(--mag);background:rgba(255,45,110,0.05);font-family:var(--font-mono);font-size:.55rem;color:var(--mag);letter-spacing:2px;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)">
+        <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mag);box-shadow:0 0 8px var(--mag);animation:glow-pulse 2s ease-in-out infinite"></span>LIVE
+      </div>
+    </div>
+    <h1 class="section-title">LINK<span class="accent-m">GUARD</span></h1>
+    <p style="font-family:var(--font-body);font-size:1.2rem;color:var(--text);max-width:780px;margin-top:1rem;line-height:1.7">A three-layer AI phishing detector. Heuristics, Google Safe Browsing, and an XGBoost + PyTorch CNN ensemble running on a Raspberry Pi — public HTTPS over Cloudflare Tunnel, sub-200ms scans.</p>
+  </div>
+
+  <!-- META + LAUNCH -->
+  <div class="reveal" style="margin-top:2.5rem;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center;flex-wrap:wrap">
+    <div style="display:flex;flex-wrap:wrap;gap:.4rem">
+      <span class="pill m">NEXT.JS 14</span>
+      <span class="pill m">TYPESCRIPT</span>
+      <span class="pill g">FASTAPI</span>
+      <span class="pill g">XGBOOST</span>
+      <span class="pill g">PYTORCH</span>
+      <span class="pill">GSB API</span>
+      <span class="pill p">RPI 4 · ARM64</span>
+      <span class="pill p">CF TUNNEL</span>
+    </div>
+    <a href="https://linkguard.sujitverse.io" target="_blank" rel="noopener" class="btn btn-m" style="white-space:nowrap">
+      <span>↗ LAUNCH APP</span>
+    </a>
+  </div>
+</section>
+
+<!-- METRICS BAR -->
+<section class="section" style="padding-top:0;padding-bottom:3rem">
+  <div class="reveal">
+    <div style="font-family:var(--font-mono);font-size:.65rem;letter-spacing:3px;color:var(--mag);margin-bottom:1rem">// MODEL METRICS · TEST-SET</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem">
+      <div class="stat-card m"><div class="stat-num">0.9926</div><div class="stat-label">AUC</div></div>
+      <div class="stat-card g"><div class="stat-num">0.95</div><div class="stat-label">PRECISION</div></div>
+      <div class="stat-card"><div class="stat-num">0.91</div><div class="stat-label">RECALL</div></div>
+      <div class="stat-card p"><div class="stat-num">1.4%</div><div class="stat-label">FALSE POSITIVE</div></div>
+      <div class="stat-card y"><div class="stat-num">&lt;200</div><div class="stat-label">MS PER SCAN</div></div>
+      <div class="stat-card m"><div class="stat-num">76K</div><div class="stat-label">URLS TESTED</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE EMBED -->
+<section class="section" style="padding-top:1rem;padding-bottom:4rem">
+  <div class="reveal">
+    <div style="font-family:var(--font-mono);font-size:.65rem;letter-spacing:3px;color:var(--mag);margin-bottom:.6rem">// LIVE EMBED</div>
+    <h2 style="font-family:var(--font-display);font-size:1.4rem;color:#fff;letter-spacing:1px;margin-bottom:.5rem">Try it from this page</h2>
+    <p style="font-family:var(--font-body);font-size:1rem;color:var(--text-dim);margin-bottom:1.5rem;max-width:720px">The actual scanner, embedded below. Paste any URL and watch the three layers report verdicts. If the embed feels cramped on mobile, the launch button up top opens it full-screen.</p>
+
+    <div style="border:1px solid var(--border);background:var(--bg2);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));overflow:hidden">
+      <div style="display:flex;align-items:center;gap:.8rem;padding:.7rem 1rem;background:#02070d;border-bottom:1px solid var(--border)">
+        <div style="display:flex;gap:.4rem">
+          <span style="width:10px;height:10px;border-radius:50%;background:#ff5f56"></span>
+          <span style="width:10px;height:10px;border-radius:50%;background:#ffbd2e"></span>
+          <span style="width:10px;height:10px;border-radius:50%;background:#27c93f"></span>
+        </div>
+        <div style="flex:1;font-family:var(--font-mono);font-size:.65rem;color:var(--mag);letter-spacing:2px;text-align:center;padding:.3rem .8rem;background:rgba(255,45,110,0.04);border:1px solid rgba(255,45,110,0.15);border-radius:2px"><span style="color:var(--text-dim)">https://</span>linkguard.sujitverse.io</div>
+        <a href="https://linkguard.sujitverse.io" target="_blank" rel="noopener" style="font-family:var(--font-mono);font-size:.6rem;letter-spacing:2px;color:var(--mag);text-decoration:none;padding:.3rem .7rem;border:1px solid var(--mag)" title="Open in new tab">↗ OPEN</a>
+      </div>
+      <iframe
+        src="https://linkguard.sujitverse.io"
+        title="LinkGuard live phishing scanner"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox"
+        style="width:100%;height:780px;border:0;display:block;background:#02040c"></iframe>
+    </div>
+
+    <p style="font-family:var(--font-mono);font-size:.6rem;color:var(--text-dim);letter-spacing:1.5px;margin-top:.8rem">EMBEDDED OVER CLOUDFLARE TUNNEL · IF YOU SEE A 5XX, THE PI IS REBOOTING — TRY AGAIN IN A FEW MINUTES.</p>
+  </div>
+</section>
+
+<!-- THREE-LAYER ARCHITECTURE -->
+<section class="section" style="background:var(--bg2);padding-top:5rem;padding-bottom:5rem">
+  <div class="reveal">
+    <div class="section-label">[ // ARCHITECTURE ]</div>
+    <h2 class="section-title">THREE <span class="accent-m">DETECTION</span> LAYERS</h2>
+    <p style="font-family:var(--font-body);font-size:1rem;color:var(--text-dim);max-width:720px;margin-top:1rem">Each layer reports independently. A URL gets all three verdicts in parallel — the system trusts the most confident signal, with the ML ensemble as the tiebreaker.</p>
+  </div>
+
+  <svg viewBox="0 0 760 320" style="width:100%;height:auto;max-width:980px;margin:2.5rem auto 0;display:block;border:1px solid var(--border);background:#02040c">
+    <defs>
+      <linearGradient id="lgg1" x1="0" x2="1"><stop offset="0" stop-color="#ff2d6e"/><stop offset="1" stop-color="#a04dff"/></linearGradient>
+    </defs>
+    <text x="380" y="28" fill="url(#lgg1)" font-size="13" font-family="Orbitron" font-weight="900" text-anchor="middle" letter-spacing="3">LINKGUARD · DETECTION PIPELINE</text>
+    <text x="380" y="46" fill="#4a6080" font-size="9" font-family="Share Tech Mono" text-anchor="middle" letter-spacing="2">USER URL → 3 LAYERS IN PARALLEL → VERDICT</text>
+
+    <!-- Input -->
+    <rect x="40" y="130" width="100" height="60" fill="rgba(0,238,255,0.06)" stroke="#00eeff"/>
+    <text x="90" y="155" fill="#00eeff" font-family="Share Tech Mono" font-size="10" font-weight="700" text-anchor="middle">URL INPUT</text>
+    <text x="90" y="172" fill="#4a6080" font-family="Share Tech Mono" font-size="8" text-anchor="middle">Next.js UI</text>
+
+    <!-- Layer 1: Heuristics -->
+    <rect x="200" y="70" width="160" height="60" fill="rgba(255,230,0,0.06)" stroke="#ffe600"/>
+    <text x="280" y="92" fill="#ffe600" font-family="Share Tech Mono" font-size="10" font-weight="700" text-anchor="middle">L1 · HEURISTICS</text>
+    <text x="280" y="108" fill="#4a6080" font-family="Share Tech Mono" font-size="8" text-anchor="middle">TS rules engine</text>
+    <text x="280" y="120" fill="#4a6080" font-family="Share Tech Mono" font-size="8" text-anchor="middle">brand spoofing · TLDs</text>
+
+    <!-- Layer 2: GSB -->
+    <rect x="200" y="150" width="160" height="60" fill="rgba(0,238,255,0.06)" stroke="#00eeff"/>
+    <text x="280" y="172" fill="#00eeff" font-family="Share Tech Mono" font-size="10" font-weight="700" text-anchor="middle">L2 · SAFE BROWSING</text>
+    <text x="280" y="188" fill="#4a6080" font-family="Share Tech Mono" font-size="8" text-anchor="middle">Google API v4</text>
+    <text x="280" y="200" fill="#4a6080" font-family="Share Tech Mono" font-size="8" text-anchor="middle">threat reputation</text>
+
+    <!-- Layer 3: ML -->
+    <rect x="200" y="230" width="160" height="60" fill="rgba(255,45,110,0.06)" stroke="#ff2d6e"/>
+    <text x="280" y="252" fill="#ff2d6e" font-family="Share Tech Mono" font-size="10" font-weight="700" text-anchor="middle">L3 · ML ENSEMBLE</text>
+    <text x="280" y="268" fill="#4a6080" font-family="Share Tech Mono" font-size="8" text-anchor="middle">XGBoost + CNN</text>
+    <text x="280" y="280" fill="#4a6080" font-family="Share Tech Mono" font-size="8" text-anchor="middle">FastAPI :8000</text>
+
+    <!-- Convergence -->
+    <rect x="420" y="150" width="140" height="60" fill="rgba(160,77,255,0.06)" stroke="#a04dff"/>
+    <text x="490" y="172" fill="#a04dff" font-family="Share Tech Mono" font-size="10" font-weight="700" text-anchor="middle">ORCHESTRATOR</text>
+    <text x="490" y="188" fill="#4a6080" font-family="Share Tech Mono" font-size="8" text-anchor="middle">Node.js · API route</text>
+    <text x="490" y="200" fill="#4a6080" font-family="Share Tech Mono" font-size="8" text-anchor="middle">parallel · merge</text>
+
+    <!-- Output -->
+    <rect x="620" y="130" width="100" height="60" fill="rgba(0,255,136,0.06)" stroke="#00ff88"/>
+    <text x="670" y="155" fill="#00ff88" font-family="Share Tech Mono" font-size="10" font-weight="700" text-anchor="middle">VERDICT</text>
+    <text x="670" y="172" fill="#4a6080" font-family="Share Tech Mono" font-size="8" text-anchor="middle">SAFE / RISK</text>
+    <text x="670" y="184" fill="#4a6080" font-family="Share Tech Mono" font-size="8" text-anchor="middle">+ confidence</text>
+
+    <!-- Arrows in -->
+    <g stroke="#00eeff" stroke-width=".7" fill="none" stroke-dasharray="3 3">
+      <line x1="140" y1="155" x2="200" y2="100"/>
+      <line x1="140" y1="160" x2="200" y2="180"/>
+      <line x1="140" y1="165" x2="200" y2="260"/>
+    </g>
+    <!-- Arrows out -->
+    <g stroke="#a04dff" stroke-width=".7" fill="none" stroke-dasharray="3 3">
+      <line x1="360" y1="100" x2="420" y2="170"/>
+      <line x1="360" y1="180" x2="420" y2="180"/>
+      <line x1="360" y1="260" x2="420" y2="190"/>
+    </g>
+    <line x1="560" y1="180" x2="620" y2="160" stroke="#00ff88" stroke-width=".7" stroke-dasharray="3 3"/>
+
+    <text x="380" y="318" fill="#4a6080" font-size="8" font-family="Share Tech Mono" text-anchor="middle">END-TO-END LATENCY UNDER 200MS · ALL THREE LAYERS QUERIED IN PARALLEL</text>
+  </svg>
+
+  <!-- LAYER CARDS -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-top:3rem">
+    <div class="card reveal" style="border-color:rgba(255,230,0,0.15);padding:1.6rem">
+      <div style="font-family:var(--font-display);font-size:.65rem;color:var(--yellow);letter-spacing:3px;margin-bottom:.6rem">LAYER · 01</div>
+      <h3 style="font-family:var(--font-display);color:#fff;letter-spacing:1px;font-size:1rem;margin-bottom:.8rem">HEURISTIC ENGINE</h3>
+      <p style="font-size:.82rem;line-height:1.7;color:var(--text-dim);margin-bottom:1rem">TypeScript rule set running in the Next.js API route. Brand-in-subdomain detection, abused TLD list, homoglyph attacks (look-alike Cyrillic chars), suspicious patterns. Zero network calls — pure pattern matching, instant verdict.</p>
+      <div style="font-family:var(--font-mono);font-size:.55rem;color:var(--yellow);letter-spacing:2px">~5MS · OFFLINE</div>
+    </div>
+    <div class="card reveal" style="padding:1.6rem">
+      <div style="font-family:var(--font-display);font-size:.65rem;color:var(--cyan);letter-spacing:3px;margin-bottom:.6rem">LAYER · 02</div>
+      <h3 style="font-family:var(--font-display);color:#fff;letter-spacing:1px;font-size:1rem;margin-bottom:.8rem">GOOGLE SAFE BROWSING</h3>
+      <p style="font-size:.82rem;line-height:1.7;color:var(--text-dim);margin-bottom:1rem">Authoritative threat reputation via the official v4 API. Catches known malware, social engineering, unwanted software, and harmful binaries. Updated continuously by Google&apos;s crawlers — billions of URLs in their backing dataset.</p>
+      <div style="font-family:var(--font-mono);font-size:.55rem;color:var(--cyan);letter-spacing:2px">~50MS · NETWORK</div>
+    </div>
+    <div class="card mag reveal" style="padding:1.6rem">
+      <div style="font-family:var(--font-display);font-size:.65rem;color:var(--mag);letter-spacing:3px;margin-bottom:.6rem">LAYER · 03</div>
+      <h3 style="font-family:var(--font-display);color:#fff;letter-spacing:1px;font-size:1rem;margin-bottom:.8rem">ML ENSEMBLE</h3>
+      <p style="font-size:.82rem;line-height:1.7;color:var(--text-dim);margin-bottom:1rem">The interesting one. <strong style="color:var(--mag)">XGBoost</strong> classifier on 43 engineered URL features, <strong style="color:var(--mag)">PyTorch char-level CNN</strong> (27K params) reading the URL as a sequence. Both trained on 549K labelled URLs. Their probabilities are averaged with calibrated thresholds.</p>
+      <div style="font-family:var(--font-mono);font-size:.55rem;color:var(--mag);letter-spacing:2px">~100MS · LOCAL INFERENCE</div>
+    </div>
+  </div>
+</section>
+
+<!-- THE ML DEEP DIVE -->
+<section class="section" style="padding-top:5rem;padding-bottom:5rem">
+  <div class="reveal">
+    <div class="section-label">[ // THE ML ]</div>
+    <h2 class="section-title">TWO MODELS, <span class="accent">ONE ENSEMBLE</span></h2>
+    <p style="font-family:var(--font-body);font-size:1rem;color:var(--text);max-width:720px;margin-top:1rem;line-height:1.75">Different models catch different attack patterns. XGBoost is fantastic at structural anomalies — weird subdomain depth, unusual port numbers, suspicious character ratios. The CNN catches typographical attacks that the feature pipeline can&apos;t express — character-level patterns like "paypa1.com" or unicode homoglyphs that look identical to humans but are different bytes.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:2.5rem">
+    <div class="card green reveal" style="padding:1.6rem">
+      <div style="font-family:var(--font-mono);font-size:.6rem;color:var(--green);letter-spacing:3px;margin-bottom:.8rem">MODEL A · STRUCTURAL</div>
+      <h3 style="font-family:var(--font-display);color:#fff;letter-spacing:1px;font-size:1rem;margin-bottom:1rem">XGBoost 2.x</h3>
+      <table class="spec-table">
+        <tr><td>Features</td><td>43 engineered</td></tr>
+        <tr><td>Boosting</td><td>Gradient-boosted trees</td></tr>
+        <tr><td>Training</td><td>549K labelled URLs</td></tr>
+        <tr><td>Strengths</td><td>structural anomalies, TLDs, length stats</td></tr>
+      </table>
+    </div>
+    <div class="card mag reveal" style="padding:1.6rem">
+      <div style="font-family:var(--font-mono);font-size:.6rem;color:var(--mag);letter-spacing:3px;margin-bottom:.8rem">MODEL B · CHARACTER-LEVEL</div>
+      <h3 style="font-family:var(--font-display);color:#fff;letter-spacing:1px;font-size:1rem;margin-bottom:1rem">PyTorch CNN</h3>
+      <table class="spec-table">
+        <tr><td>Parameters</td><td>27K (~5MB)</td></tr>
+        <tr><td>Architecture</td><td>Char-level conv → pool → FC</td></tr>
+        <tr><td>Input</td><td>URL as character sequence</td></tr>
+        <tr><td>Strengths</td><td>typosquats, homoglyphs, lexical patterns</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="callout info" style="margin-top:2.5rem;max-width:780px">
+    <div class="callout-label">why an ensemble</div>
+    <p>Single-model phishing detectors plateau around AUC 0.97 because each architecture has blind spots. Averaging the calibrated probabilities of two complementary models is the cheapest path to AUC 0.99. The lift cost me nothing — both models already needed to exist for ablation testing.</p>
+  </div>
+</section>
+
+<!-- INFRASTRUCTURE -->
+<section class="section" style="background:var(--bg2);padding-top:5rem;padding-bottom:5rem">
+  <div class="reveal">
+    <div class="section-label">[ // INFRA ]</div>
+    <h2 class="section-title">RUNNING ON A <span class="accent-m">RASPBERRY PI</span></h2>
+    <p style="font-family:var(--font-body);font-size:1rem;color:var(--text);max-width:720px;margin-top:1rem;line-height:1.75">Three independent systemd services coordinated on one box. No port forwarding, no public IP. Cloudflare Tunnel terminates HTTPS at the edge and proxies traffic back through an outbound-only connection.</p>
+  </div>
+
+  <pre class="ascii-header m" style="margin-top:2.5rem">
+[ SYSTEMD UNITS ON RPI (ARM64) ]
+  ├── linkguard.service              # Next.js · port 3000
+  ├── linkguard-ml.service           # FastAPI inference · port 8000
+  └── cloudflared-linkguard.service  # public HTTPS tunnel
+
+[ TRAFFIC PATH ]
+  user → cloudflare edge → CF tunnel → Pi:3000 (Next.js)
+                                          ↓
+                                     Pi:8000 (FastAPI ML)
+                                          ↓
+                                     XGBoost + PyTorch CNN
+  </pre>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:2.5rem">
+    <div class="card" style="padding:1.3rem">
+      <div style="font-family:var(--font-mono);font-size:.55rem;color:var(--cyan);letter-spacing:2px;margin-bottom:.4rem">FRONTEND</div>
+      <h4 style="font-family:var(--font-display);color:#fff;font-size:.85rem;letter-spacing:1px">Next.js 14</h4>
+      <p style="font-size:.75rem;color:var(--text-dim);line-height:1.6;margin-top:.5rem">App Router · React 18 · TS · Tailwind</p>
+    </div>
+    <div class="card green" style="padding:1.3rem">
+      <div style="font-family:var(--font-mono);font-size:.55rem;color:var(--green);letter-spacing:2px;margin-bottom:.4rem">ML BACKEND</div>
+      <h4 style="font-family:var(--font-display);color:#fff;font-size:.85rem;letter-spacing:1px">FastAPI + Uvicorn</h4>
+      <p style="font-size:.75rem;color:var(--text-dim);line-height:1.6;margin-top:.5rem">Pydantic · XGBoost · PyTorch · sklearn</p>
+    </div>
+    <div class="card purple" style="padding:1.3rem">
+      <div style="font-family:var(--font-mono);font-size:.55rem;color:var(--purple);letter-spacing:2px;margin-bottom:.4rem">HOST</div>
+      <h4 style="font-family:var(--font-display);color:#fff;font-size:.85rem;letter-spacing:1px">RPi · Debian Trixie</h4>
+      <p style="font-size:.75rem;color:var(--text-dim);line-height:1.6;margin-top:.5rem">ARM64 · systemd · on my desk</p>
+    </div>
+    <div class="card mag" style="padding:1.3rem">
+      <div style="font-family:var(--font-mono);font-size:.55rem;color:var(--mag);letter-spacing:2px;margin-bottom:.4rem">EDGE</div>
+      <h4 style="font-family:var(--font-display);color:#fff;font-size:.85rem;letter-spacing:1px">Cloudflare Tunnel</h4>
+      <p style="font-size:.75rem;color:var(--text-dim);line-height:1.6;margin-top:.5rem">HTTPS · zero open ports · CF-managed cert</p>
+    </div>
+  </div>
+
+  <div class="callout tip" style="margin-top:2.5rem;max-width:780px">
+    <div class="callout-label">// dataset</div>
+    <p>Training data: Kaggle&apos;s <code>taruntiwarihp/phishing-site-urls</code> — 549,346 labelled URLs. Split 80/10/10 (train/val/test). The held-out 76K test set is what produced the AUC 0.9926 and 1.4% false positive numbers above.</p>
+  </div>
+</section>
+
+<!-- WHY IT MATTERS -->
+<section class="section" style="padding-top:5rem;padding-bottom:5rem">
+  <div class="reveal" style="max-width:780px">
+    <div class="section-label">[ // WHY IT MATTERS ]</div>
+    <h2 class="section-title">A FULL-STACK <span class="accent-m">PROJECT</span></h2>
+    <p style="font-family:var(--font-body);font-size:1.1rem;color:var(--text);margin-top:1rem;line-height:1.8">Three independent detection layers. Two ML models in ensemble. Three coordinated systemd services on one Pi. Public over Cloudflare. Frontend, backend, ML, infrastructure, deployment — all of it actually working under a real public URL anyone can scan against right now.</p>
+
+    <blockquote style="margin:2.5rem 0;padding:1.8rem 2rem;border-left:3px solid var(--mag);background:linear-gradient(90deg,rgba(255,45,110,0.05),transparent);font-family:var(--font-display);font-size:1.05rem;line-height:1.6;color:#fff;letter-spacing:1px;font-weight:500;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));position:relative">
+      <span style="position:absolute;top:.6rem;right:1rem;font-family:var(--font-mono);font-size:.55rem;letter-spacing:3px;color:var(--mag);opacity:.6">// AUC 0.9926</span>
+      The lift from single-model to ensemble was the cheapest 0.02 AUC I&apos;ve ever bought.
+    </blockquote>
+
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem">
+      <a class="btn btn-m" href="https://linkguard.sujitverse.io" target="_blank" rel="noopener"><span>↗ TRY IT LIVE</span></a>
+      <a class="btn" href="../live"><span>// ALL LIVE APPS</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <a href="../index" class="footer-logo">SUJIT.CLOUD</a>
+  <ul class="footer-links">
+    <li><a href="mailto:rayaprolusujit10@gmail.com"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg><span>EMAIL</span></a></li>
+    <li><a href="https://github.com/HardwareArchitect" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.34-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.97 10.97 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56C20.21 21.39 23.5 17.07 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg><span>GITHUB</span></a></li>
+    <li><a href="https://www.instagram.com/sujit.sharma_10/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>INSTAGRAM</span></a></li>
+    <li><a href="http://www.youtube.com/@Thenightowl1107" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M23 7.6c-.27-1-1.07-1.8-2.07-2.07C19.1 5 12 5 12 5s-7.1 0-8.93.53C2.07 5.8 1.27 6.6 1 7.6.5 9.43.5 12 .5 12s0 2.57.5 4.4c.27 1 1.07 1.8 2.07 2.07C4.9 19 12 19 12 19s7.1 0 8.93-.53c1-.27 1.8-1.07 2.07-2.07.5-1.83.5-4.4.5-4.4s0-2.57-.5-4.4zM9.5 15.5v-7l6 3.5-6 3.5z"/></svg><span>YOUTUBE</span></a></li>
+  </ul>
+  <div class="footer-copy">© SUJIT.CLOUD · BUILT WITH NO FRAMEWORKS</div>
+</footer>
+<script src="../main.js"></script>
+</body>
+</html>

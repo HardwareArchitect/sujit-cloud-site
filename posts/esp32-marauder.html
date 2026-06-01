@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESP32 Marauder + GPS Build — SUJIT.CLOUD</title>
+<meta name="description" content="A custom ESP32 Marauder build with GY-GPS6MV2 module, ST7789 display, and firmware modifications for geotagged Wi-Fi/BLE wardriving.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div id="cursor"></div><div id="cursor-dot"></div>
+<canvas id="matrix-canvas"></canvas>
+<nav>
+  <a href="../index" class="nav-logo">SUJIT<span>.CLOUD</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="../index">HOME</a></li>
+    <li><a href="../about">ABOUT</a></li>
+    <li><a href="../projects">PROJECTS</a></li>
+    <li><a href="../skills">SKILLS</a></li>
+    <li><a href="../labs">LABS</a></li>
+    <li><a href="../live">LIVE</a></li>
+    <li><a href="../blog" class="active">BLOG</a></li>
+    <li><a href="../creative">CREATIVE</a></li>
+    <li><a href="../contact">CONTACT</a></li>
+  </ul>
+  <button class="nav-mobile-btn" id="nav-mobile-btn">[ MENU ]</button>
+</nav>
+
+<article class="article-page">
+  <a href="../blog" class="article-back">← // BACK TO LOGS</a>
+  <div class="article-meta">
+    <span class="am-cat">HARDWARE</span>
+    <span class="am-date">2025 · Q2</span>
+    <span class="am-read">8 MIN READ</span>
+    <span class="am-author">// SUJIT</span>
+  </div>
+  <h1 class="article-title">ESP32 Marauder, GPS-Modded for Real Wardriving</h1>
+  <p class="article-lede">A custom Marauder build with GY-GPS6MV2, ST7789 display, FreeRTOS task pinning, and geotagged pcap output. Built for the field, not the desk.</p>
+    <svg viewBox="0 0 760 280" style="width:100%;height:auto;border:1px solid var(--border);background:#02040c;margin-bottom:3rem">
+    <defs><linearGradient id="hg5" x1="0" x2="1"><stop offset="0" stop-color="#ffe600"/><stop offset="1" stop-color="#ff8a00"/></linearGradient></defs>
+    <text x="380" y="32" fill="url(#hg5)" font-size="22" font-family="Orbitron" font-weight="900" text-anchor="middle" letter-spacing="3">ESP32 · MARAUDER · GPS</text>
+    <text x="380" y="52" fill="#4a6080" font-size="9" font-family="Share Tech Mono" text-anchor="middle" letter-spacing="2">CUSTOM WIFI / BLE RECON · GEO-LOCKED</text>
+    <!-- ESP32 board glyph -->
+    <g transform="translate(380 160)">
+      <rect x="-90" y="-50" width="180" height="100" fill="rgba(255,230,0,0.05)" stroke="#ffe600" stroke-width="1.2"/>
+      <rect x="-30" y="-30" width="60" height="40" fill="rgba(255,138,0,0.1)" stroke="#ff8a00"/>
+      <text x="0" y="-8" fill="#ff8a00" font-family="Share Tech Mono" font-size="7" text-anchor="middle">ESP32</text>
+      <text x="0" y="3" fill="#ff8a00" font-family="Share Tech Mono" font-size="7" text-anchor="middle">WROOM-32</text>
+      <!-- TFT display -->
+      <rect x="-80" y="-40" width="40" height="30" fill="rgba(0,255,136,0.1)" stroke="#00ff88"/>
+      <text x="-60" y="-22" fill="#00ff88" font-family="Share Tech Mono" font-size="6" text-anchor="middle">TFT</text>
+      <!-- GPS module -->
+      <rect x="40" y="-40" width="44" height="30" fill="rgba(0,238,255,0.1)" stroke="#00eeff"/>
+      <text x="62" y="-22" fill="#00eeff" font-family="Share Tech Mono" font-size="6" text-anchor="middle">GY-GPS</text>
+      <text x="62" y="-12" fill="#00eeff" font-family="Share Tech Mono" font-size="6" text-anchor="middle">6MV2</text>
+      <!-- antenna -->
+      <line x1="-95" y1="-30" x2="-115" y2="-30" stroke="#ffe600"/>
+      <circle cx="-115" cy="-30" r="3" fill="none" stroke="#ffe600"/>
+    </g>
+    <text x="380" y="240" fill="#4a6080" font-size="9" font-family="Share Tech Mono" text-anchor="middle">802.11 RECON · BLE SCAN · GPS WARDRIVING · 2.4 GHz ATTACKS</text>
+  </svg>
+  <div class="article-body">
+  <p>The ESP32 Marauder firmware turns a $10 microcontroller into a credible Wi-Fi and BLE reconnaissance tool. The stock builds are great if you're scanning at a desk. They're worse if you want to walk around with one and have everything geotagged. I added a GPS module, did some firmware surgery, and ended up with something I actually use in the field.</p>
+
+  <div class="stats-grid">
+    <div class="stat-card y"><div class="stat-num">ESP32</div><div class="stat-label">WROOM · 240 MHZ</div></div>
+    <div class="stat-card"><div class="stat-num">GPS</div><div class="stat-label">GY-GPS6MV2 · u-blox</div></div>
+    <div class="stat-card g"><div class="stat-num">SD</div><div class="stat-label">CAPTURE LOG</div></div>
+    <div class="stat-card m"><div class="stat-num">2.4G</div><div class="stat-label">WIFI · BLE · ZIGBEE</div></div>
+  </div>
+
+  <h2>What's actually on the board</h2>
+
+  <table class="spec-table">
+    <tr><td>MCU</td><td>ESP32-WROOM-32 · 240 MHz dual-core · 520 KB SRAM</td></tr>
+    <tr><td>Display</td><td>1.9" TFT ST7789 · SPI · 320×170</td></tr>
+    <tr><td>GPS</td><td>GY-GPS6MV2 (u-blox NEO-6M) · UART · 9600 baud</td></tr>
+    <tr><td>SD card</td><td>SPI · pcap export + log files</td></tr>
+    <tr><td>Power</td><td>18650 cell · TP4056 charge IC</td></tr>
+    <tr><td>Antenna</td><td>U.FL connector for external 2.4GHz</td></tr>
+  </table>
+
+  <h2>The GPS hack</h2>
+
+  <p>The Marauder firmware has a NMEA parser stub but no real GPS feature in the stock build. Wiring up the GY-GPS6MV2 was straightforward — UART2 on pins 16/17. The firmware change was less so. The packet capture loop runs hot. Reading from the GPS UART inside the same loop introduced jitter that dropped frames. I moved GPS reads to the second core via FreeRTOS task pinning.</p>
+
+  <pre><code><span class="c">// pin GPS reader to core 0, leave radio loop on core 1</span>
+xTaskCreatePinnedToCore(
+    gps_task,           <span class="c">// task fn</span>
+    <span class="s">"gps"</span>,              <span class="c">// name</span>
+    <span class="v">4096</span>,               <span class="c">// stack</span>
+    <span class="v">NULL</span>, <span class="v">1</span>,            <span class="c">// param, prio</span>
+    &gps_handle,
+    <span class="v">0</span>                   <span class="c">// CORE 0</span>
+);
+</code></pre>
+
+  <p>With GPS on core 0 and packet capture on core 1, frame drop went from 18% to under 2% even at full BLE scan rate. The lat/lon gets stamped into the pcap header per packet via a custom comment block.</p>
+
+  <h2>Display tweaks</h2>
+
+  <p>The stock UI uses a different display. Porting to the ST7789 was mostly font and orientation fixes plus rewriting the touch input layer for a five-button breakout I ended up using. I also added a status row at the top that shows GPS lock state, satellites, battery, and current task — because the most useful diagnostic when nothing's working in the field is "do I even have a GPS fix yet."</p>
+
+  <div class="callout tip">
+    <div class="callout-label">use it legally</div>
+    <p>I run this against my own networks and BLE devices, in my own lab. The legal lines are clear: monitoring radio you don't own is fine in most jurisdictions, but injecting deauth or any active attack is not. The Marauder ships with active features for a reason — they exist for testing your <em>own</em> infrastructure.</p>
+  </div>
+
+  <h2>Wardriving output</h2>
+
+  <p>Output is a CSV log on the SD card with columns for SSID, BSSID, channel, RSSI, encryption, lat, lon, timestamp. Drop it into <a href="https://wigle.net" target="_blank" rel="noopener">WiGLE</a>-compatible format and you can visualise the walk afterwards. I mostly use it to map signal coverage of my own access points and check for rogue APs spoofing my SSIDs in the area.</p>
+
+  <blockquote>The thing that made it useful wasn't the firmware mods, it was the discipline of writing every reading to disk with a timestamp. Live displays are theatre — the log is the actual deliverable.</blockquote>
+
+  <h2>What I'd do differently</h2>
+
+  <p>Drop the TFT for a smaller OLED. The display draws more current than the radio half the time, and I rarely look at it during a walk — I review the log later. An e-ink would be even better for the high-level status row.</p>
+  </div>
+  <hr class="hr">
+  <h3 style="font-family:var(--font-display);font-size:.8rem;letter-spacing:3px;color:var(--cyan);margin-bottom:1rem">// RELATED LOGS</h3>
+  <div class="related-grid">
+    <a href="hackers-backpack" class="related-card"><div class="rc-cat">HARDWARE</div><div class="rc-title">The Hacker's Backpack Kit</div></a>
+    <a href="pi-mini-projects" class="related-card"><div class="rc-cat">HARDWARE</div><div class="rc-title">Pi Mini Projects · BLE / NFC / WiFi</div></a>
+    <a href="wifi-lab" class="related-card"><div class="rc-cat">LAB</div><div class="rc-title">My Wi-Fi Pen-Test Methodology</div></a>
+  </div>
+</article>
+
+<footer>
+  <a href="../index" class="footer-logo">SUJIT.CLOUD</a>
+  <ul class="footer-links">
+    <li><a href="mailto:rayaprolusujit10@gmail.com"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg><span>EMAIL</span></a></li>
+    <li><a href="https://github.com/HardwareArchitect" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.34-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.97 10.97 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56C20.21 21.39 23.5 17.07 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg><span>GITHUB</span></a></li>
+    <li><a href="https://www.instagram.com/sujit.sharma_10/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>INSTAGRAM</span></a></li>
+    <li><a href="http://www.youtube.com/@Thenightowl1107" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M23 7.6c-.27-1-1.07-1.8-2.07-2.07C19.1 5 12 5 12 5s-7.1 0-8.93.53C2.07 5.8 1.27 6.6 1 7.6.5 9.43.5 12 .5 12s0 2.57.5 4.4c.27 1 1.07 1.8 2.07 2.07C4.9 19 12 19 12 19s7.1 0 8.93-.53c1-.27 1.8-1.07 2.07-2.07.5-1.83.5-4.4.5-4.4s0-2.57-.5-4.4zM9.5 15.5v-7l6 3.5-6 3.5z"/></svg><span>YOUTUBE</span></a></li>
+  </ul>
+  <div class="footer-copy">© SUJIT.CLOUD · BUILT WITH NO FRAMEWORKS</div>
+</footer>
+<script src="../main.js"></script>
+</body>
+</html>

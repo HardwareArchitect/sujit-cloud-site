@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PatchPilot · Live App — SUJIT.CLOUD</title>
+<meta name="description" content="PatchPilot v2 — multi-agent AI security analysis platform. Live, deployed, running on a Raspberry Pi via Cloudflare Tunnel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div id="cursor"></div><div id="cursor-dot"></div>
+<canvas id="matrix-canvas"></canvas>
+<nav>
+  <a href="../index" class="nav-logo">SUJIT<span>.CLOUD</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="../index">HOME</a></li>
+    <li><a href="../about">ABOUT</a></li>
+    <li><a href="../projects">PROJECTS</a></li>
+    <li><a href="../skills">SKILLS</a></li>
+    <li><a href="../labs">LABS</a></li>
+    <li><a href="../live" class="active">LIVE</a></li>
+    <li><a href="../blog">BLOG</a></li>
+    <li><a href="../creative">CREATIVE</a></li>
+    <li><a href="../contact">CONTACT</a></li>
+  </ul>
+  <button class="nav-mobile-btn" id="nav-mobile-btn">[ MENU ]</button>
+</nav>
+
+<main class="page">
+
+<!-- HERO -->
+<section class="section" style="position:relative;padding-bottom:3rem">
+  <div class="grid-bg"></div>
+  <div class="orb orb-g" style="width:380px;height:380px;top:5%;right:-100px"></div>
+
+  <a href="../live" class="article-back" style="position:relative;z-index:2">← // BACK TO LIVE APPS</a>
+
+  <div class="reveal" style="position:relative;z-index:2;margin-top:1.5rem">
+    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:.8rem;flex-wrap:wrap">
+      <div class="section-label" style="margin-bottom:0">[ APP // PATCHPILOT.V2 ]</div>
+      <div style="display:inline-flex;align-items:center;gap:.5rem;padding:.3rem .8rem;border:1px solid var(--green);background:rgba(0,255,136,0.05);font-family:var(--font-mono);font-size:.55rem;color:var(--green);letter-spacing:2px;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)">
+        <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:glow-pulse 2s ease-in-out infinite"></span>LIVE
+      </div>
+    </div>
+    <h1 class="section-title">PATCH<span class="accent-g">PILOT</span></h1>
+    <p style="font-family:var(--font-body);font-size:1.2rem;color:var(--text);max-width:720px;margin-top:1rem;line-height:1.7">A multi-agent AI cybersecurity platform that decodes, scans, classifies, retrieves, patches, and validates — running production-grade out of my homelab.</p>
+  </div>
+
+  <!-- META + LAUNCH -->
+  <div class="reveal" style="margin-top:2.5rem;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center;flex-wrap:wrap" id="hero-meta">
+    <div style="display:flex;flex-wrap:wrap;gap:.4rem">
+      <span class="pill g">FASTAPI</span>
+      <span class="pill g">OLLAMA / MISTRAL</span>
+      <span class="pill g">RAG / EMBEDDINGS</span>
+      <span class="pill">PYTHON</span>
+      <span class="pill">APKTOOL</span>
+      <span class="pill p">RPI 4</span>
+      <span class="pill p">CLOUDFLARE TUNNEL</span>
+    </div>
+    <a href="https://patchpilot.sujitverse.io" target="_blank" rel="noopener" class="btn btn-g" style="white-space:nowrap">
+      <span>↗ LAUNCH APP</span>
+    </a>
+  </div>
+</section>
+
+<!-- LIVE EMBED -->
+<section class="section" style="padding-top:0;padding-bottom:4rem;position:relative">
+  <div class="reveal">
+    <div style="font-family:var(--font-mono);font-size:.65rem;letter-spacing:3px;color:var(--green);margin-bottom:.6rem">// LIVE EMBED</div>
+    <h2 style="font-family:var(--font-display);font-size:1.4rem;color:#fff;letter-spacing:1px;margin-bottom:.5rem">Run it from this page</h2>
+    <p style="font-family:var(--font-body);font-size:1rem;color:var(--text-dim);margin-bottom:1.5rem;max-width:720px">The actual platform, embedded below. Drop in a code snippet or APK — the six-stage pipeline runs against it in real time. If the embed feels cramped on mobile, the launch button up top opens it full-screen in a new tab.</p>
+
+    <!-- BROWSER FRAME -->
+    <div style="border:1px solid var(--border);background:var(--bg2);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));overflow:hidden">
+      <!-- titlebar -->
+      <div style="display:flex;align-items:center;gap:.8rem;padding:.7rem 1rem;background:#02070d;border-bottom:1px solid var(--border)">
+        <div style="display:flex;gap:.4rem">
+          <span style="width:10px;height:10px;border-radius:50%;background:#ff5f56"></span>
+          <span style="width:10px;height:10px;border-radius:50%;background:#ffbd2e"></span>
+          <span style="width:10px;height:10px;border-radius:50%;background:#27c93f"></span>
+        </div>
+        <div style="flex:1;font-family:var(--font-mono);font-size:.65rem;color:var(--green);letter-spacing:2px;text-align:center;padding:.3rem .8rem;background:rgba(0,255,136,0.04);border:1px solid rgba(0,255,136,0.15);border-radius:2px"><span style="color:var(--text-dim)">https://</span>patchpilot.sujitverse.io</div>
+        <a href="https://patchpilot.sujitverse.io" target="_blank" rel="noopener" style="font-family:var(--font-mono);font-size:.6rem;letter-spacing:2px;color:var(--green);text-decoration:none;padding:.3rem .7rem;border:1px solid var(--green)" title="Open in new tab">↗ OPEN</a>
+      </div>
+      <!-- iframe -->
+      <iframe
+        src="https://patchpilot.sujitverse.io"
+        title="PatchPilot live app"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox"
+        style="width:100%;height:780px;border:0;display:block;background:#02040c"></iframe>
+    </div>
+
+    <p style="font-family:var(--font-mono);font-size:.6rem;color:var(--text-dim);letter-spacing:1.5px;margin-top:.8rem">EMBEDDED OVER CLOUDFLARE TUNNEL · IF YOU SEE A 5XX, THE PI IS REBOOTING — TRY AGAIN IN A FEW MINUTES.</p>
+  </div>
+</section>
+
+<!-- WHAT IT DOES -->
+<section class="section" style="background:var(--bg2);padding-top:5rem;padding-bottom:5rem">
+  <div class="reveal">
+    <div class="section-label">[ // WHAT IT DOES ]</div>
+    <h2 class="section-title">SIX <span class="accent-g">AGENTS</span> · ONE PIPELINE</h2>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:2.5rem">
+    <div class="card green reveal" style="padding:1.4rem">
+      <div style="font-family:var(--font-display);font-size:1.4rem;color:var(--green);font-weight:900;margin-bottom:.6rem">01</div>
+      <h4 style="font-family:var(--font-display);color:#fff;letter-spacing:1px;font-size:.85rem;margin-bottom:.6rem">DECODE</h4>
+      <p style="font-size:.78rem;line-height:1.7;color:var(--text-dim)">Parse the input — APK to smali, web app to AST, normalize for the pipeline.</p>
+    </div>
+    <div class="card green reveal" style="padding:1.4rem">
+      <div style="font-family:var(--font-display);font-size:1.4rem;color:var(--green);font-weight:900;margin-bottom:.6rem">02</div>
+      <h4 style="font-family:var(--font-display);color:#fff;letter-spacing:1px;font-size:.85rem;margin-bottom:.6rem">SCAN</h4>
+      <p style="font-size:.78rem;line-height:1.7;color:var(--text-dim)">Regex + taint-flow analysis across 8 vulnerability categories.</p>
+    </div>
+    <div class="card green reveal" style="padding:1.4rem">
+      <div style="font-family:var(--font-display);font-size:1.4rem;color:var(--green);font-weight:900;margin-bottom:.6rem">03</div>
+      <h4 style="font-family:var(--font-display);color:#fff;letter-spacing:1px;font-size:.85rem;margin-bottom:.6rem">CLASSIFY</h4>
+      <p style="font-size:.78rem;line-height:1.7;color:var(--text-dim)">CWE ID + severity + context. Catches false positives before the LLM stage.</p>
+    </div>
+    <div class="card green reveal" style="padding:1.4rem">
+      <div style="font-family:var(--font-display);font-size:1.4rem;color:var(--green);font-weight:900;margin-bottom:.6rem">04</div>
+      <h4 style="font-family:var(--font-display);color:#fff;letter-spacing:1px;font-size:.85rem;margin-bottom:.6rem">RAG</h4>
+      <p style="font-size:.78rem;line-height:1.7;color:var(--text-dim)">Vector retrieval across CWE / OWASP. Grounds the LLM in real reference patches.</p>
+    </div>
+    <div class="card green reveal" style="padding:1.4rem">
+      <div style="font-family:var(--font-display);font-size:1.4rem;color:var(--green);font-weight:900;margin-bottom:.6rem">05</div>
+      <h4 style="font-family:var(--font-display);color:#fff;letter-spacing:1px;font-size:.85rem;margin-bottom:.6rem">PATCH</h4>
+      <p style="font-size:.78rem;line-height:1.7;color:var(--text-dim)">Local LLM proposes a unified diff using retrieved context. Deterministic structure.</p>
+    </div>
+    <div class="card green reveal" style="padding:1.4rem">
+      <div style="font-family:var(--font-display);font-size:1.4rem;color:var(--green);font-weight:900;margin-bottom:.6rem">06</div>
+      <h4 style="font-family:var(--font-display);color:#fff;letter-spacing:1px;font-size:.85rem;margin-bottom:.6rem">VALIDATE</h4>
+      <p style="font-size:.78rem;line-height:1.7;color:var(--text-dim)">Re-scan the patched output. If new issues appear or the original isn&apos;t fixed, reject.</p>
+    </div>
+  </div>
+
+  <div class="callout info" style="margin-top:2.5rem;max-width:780px">
+    <div class="callout-label">why local LLM</div>
+    <p>Mistral 7B on Ollama. Source code never leaves the box. Cost is zero, latency is predictable, and the RAG step closes most of the capability gap with frontier models.</p>
+  </div>
+</section>
+
+<!-- DEEP DIVE LINK -->
+<section class="section" style="padding-top:4rem;padding-bottom:5rem">
+  <div class="reveal">
+    <div class="section-label">[ // BUILD LOG ]</div>
+    <h2 class="section-title">READ THE <span class="accent">DEEP DIVE</span></h2>
+    <p style="font-family:var(--font-body);font-size:1rem;color:var(--text);max-width:720px;margin-top:1rem;margin-bottom:2rem">14-min build log on why six agents instead of one big LLM call, how the RAG grounding loop works, and what the validate-by-re-scan step caught that single-prompt approaches miss.</p>
+    <a href="../posts/patchpilot" class="btn btn-g"><span>READ THE BUILD LOG →</span></a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <a href="../index" class="footer-logo">SUJIT.CLOUD</a>
+  <ul class="footer-links">
+    <li><a href="mailto:rayaprolusujit10@gmail.com"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg><span>EMAIL</span></a></li>
+    <li><a href="https://github.com/HardwareArchitect" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.34-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.97 10.97 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56C20.21 21.39 23.5 17.07 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg><span>GITHUB</span></a></li>
+    <li><a href="https://www.instagram.com/sujit.sharma_10/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>INSTAGRAM</span></a></li>
+    <li><a href="http://www.youtube.com/@Thenightowl1107" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M23 7.6c-.27-1-1.07-1.8-2.07-2.07C19.1 5 12 5 12 5s-7.1 0-8.93.53C2.07 5.8 1.27 6.6 1 7.6.5 9.43.5 12 .5 12s0 2.57.5 4.4c.27 1 1.07 1.8 2.07 2.07C4.9 19 12 19 12 19s7.1 0 8.93-.53c1-.27 1.8-1.07 2.07-2.07.5-1.83.5-4.4.5-4.4s0-2.57-.5-4.4zM9.5 15.5v-7l6 3.5-6 3.5z"/></svg><span>YOUTUBE</span></a></li>
+  </ul>
+  <div class="footer-copy">© SUJIT.CLOUD · BUILT WITH NO FRAMEWORKS</div>
+</footer>
+<script src="../main.js"></script>
+</body>
+</html>

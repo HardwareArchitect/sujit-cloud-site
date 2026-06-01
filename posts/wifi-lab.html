@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wi-Fi Pen-Test Lab Methodology — SUJIT.CLOUD</title>
+<meta name="description" content="A legal, hands-on Wi-Fi pen-testing methodology covering aircrack-ng, reaver, pixie-dust, fluxion, and PMKID capture — all run on my own gear.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div id="cursor"></div><div id="cursor-dot"></div>
+<canvas id="matrix-canvas"></canvas>
+<nav>
+  <a href="../index" class="nav-logo">SUJIT<span>.CLOUD</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="../index">HOME</a></li>
+    <li><a href="../about">ABOUT</a></li>
+    <li><a href="../projects">PROJECTS</a></li>
+    <li><a href="../skills">SKILLS</a></li>
+    <li><a href="../labs">LABS</a></li>
+    <li><a href="../live">LIVE</a></li>
+    <li><a href="../blog" class="active">BLOG</a></li>
+    <li><a href="../creative">CREATIVE</a></li>
+    <li><a href="../contact">CONTACT</a></li>
+  </ul>
+  <button class="nav-mobile-btn" id="nav-mobile-btn">[ MENU ]</button>
+</nav>
+
+<article class="article-page">
+  <a href="../blog" class="article-back">← // BACK TO LOGS</a>
+  <div class="article-meta">
+    <span class="am-cat">LAB</span>
+    <span class="am-date">2025 · ongoing</span>
+    <span class="am-read">13 MIN READ</span>
+    <span class="am-author">// SUJIT</span>
+  </div>
+  <h1 class="article-title">My Wi-Fi Pen-Test Lab: Five Attack Families vs The Defences That Stop Them</h1>
+  <p class="article-lede">aircrack-ng, reaver/pixie-dust, fluxion, deauth, PMKID — each attack run against my own AP, each paired with the configuration that defeats it.</p>
+    <svg viewBox="0 0 760 280" style="width:100%;height:auto;border:1px solid var(--border);background:#02040c;margin-bottom:3rem">
+    <defs><linearGradient id="hgw1" x1="0" x2="1"><stop offset="0" stop-color="#ffe600"/><stop offset="1" stop-color="#00eeff"/></linearGradient></defs>
+    <text x="380" y="32" fill="url(#hgw1)" font-size="22" font-family="Orbitron" font-weight="900" text-anchor="middle" letter-spacing="3">WI-FI · PEN-TEST · LAB</text>
+    <text x="380" y="52" fill="#4a6080" font-size="9" font-family="Share Tech Mono" text-anchor="middle" letter-spacing="2">LEGAL LAB · MY GEAR · MY NETWORKS</text>
+    <g font-family="Share Tech Mono" font-size="8" text-anchor="middle">
+      <rect x="40" y="80" width="160" height="50" fill="rgba(255,230,0,0.05)" stroke="#ffe600"/><text x="120" y="103" fill="#ffe600" font-weight="700">WPA2-PSK</text><text x="120" y="120" fill="#4a6080">aircrack-ng · handshake</text>
+      <rect x="40" y="140" width="160" height="50" fill="rgba(255,230,0,0.05)" stroke="#ffe600"/><text x="120" y="163" fill="#ffe600" font-weight="700">WPS PIN</text><text x="120" y="180" fill="#4a6080">reaver · pixie-dust</text>
+      <rect x="40" y="200" width="160" height="50" fill="rgba(255,230,0,0.05)" stroke="#ffe600"/><text x="120" y="223" fill="#ffe600" font-weight="700">EVIL TWIN / KARMA</text><text x="120" y="240" fill="#4a6080">fluxion · captive portal</text>
+
+      <rect x="220" y="80" width="160" height="50" fill="rgba(255,45,110,0.05)" stroke="#ff2d6e"/><text x="300" y="103" fill="#ff2d6e" font-weight="700">DEAUTH FLOOD</text><text x="300" y="120" fill="#4a6080">aireplay · 802.11w test</text>
+      <rect x="220" y="140" width="160" height="50" fill="rgba(255,45,110,0.05)" stroke="#ff2d6e"/><text x="300" y="163" fill="#ff2d6e" font-weight="700">PMKID CAPTURE</text><text x="300" y="180" fill="#4a6080">hashcat · clientless</text>
+      <rect x="220" y="200" width="160" height="50" fill="rgba(255,45,110,0.05)" stroke="#ff2d6e"/><text x="300" y="223" fill="#ff2d6e" font-weight="700">WPA3 / SAE</text><text x="300" y="240" fill="#4a6080">harder · only DoS in scope</text>
+
+      <rect x="400" y="80" width="160" height="50" fill="rgba(0,255,136,0.05)" stroke="#00ff88"/><text x="480" y="103" fill="#00ff88" font-weight="700">DEFENCE: STRONG PSK</text><text x="480" y="120" fill="#4a6080">wpa3-personal · disable WPS</text>
+      <rect x="400" y="140" width="160" height="50" fill="rgba(0,255,136,0.05)" stroke="#00ff88"/><text x="480" y="163" fill="#00ff88" font-weight="700">DEFENCE: PMF</text><text x="480" y="180" fill="#4a6080">802.11w required</text>
+      <rect x="400" y="200" width="160" height="50" fill="rgba(0,255,136,0.05)" stroke="#00ff88"/><text x="480" y="223" fill="#00ff88" font-weight="700">DEFENCE: GUEST VLAN</text><text x="480" y="240" fill="#4a6080">isolate IoT</text>
+
+      <rect x="580" y="80" width="140" height="170" fill="rgba(0,238,255,0.04)" stroke="#00eeff"/>
+      <text x="650" y="105" fill="#00eeff" font-weight="700">TOOLING</text>
+      <text x="650" y="128" fill="#b8ccec">aircrack-ng</text>
+      <text x="650" y="146" fill="#b8ccec">reaver / pixiewps</text>
+      <text x="650" y="164" fill="#b8ccec">fluxion</text>
+      <text x="650" y="182" fill="#b8ccec">hashcat</text>
+      <text x="650" y="200" fill="#b8ccec">wifite</text>
+      <text x="650" y="218" fill="#b8ccec">bettercap</text>
+      <text x="650" y="236" fill="#b8ccec">tshark</text>
+    </g>
+    <text x="380" y="270" fill="#4a6080" font-size="9" font-family="Share Tech Mono" text-anchor="middle">ATTACK MATRIX VS REAL DEFENSE — TESTED ON MY OWN APs ONLY</text>
+  </svg>
+  <div class="article-body">
+  <div class="callout warn">
+    <div class="callout-label">scope</div>
+    <p>Everything in this writeup happened on my own access points, in my own home, against my own client devices, on a network nobody else is connected to. Running these techniques against networks you don't own is illegal in essentially every jurisdiction. Don't do it.</p>
+  </div>
+
+  <p>The Wi-Fi pen-test lab is the longest-running thing in my homelab. It's not a project — it's a methodology. I've set up a private SSID I treat as the target, configured it differently each time (WPA2-PSK with a weak passphrase, WPA2 with WPS enabled, WPA3-only, etc.) and worked through the attack chain that applies. Each pass teaches me both halves: how the attack actually executes, and what defence stops it cold.</p>
+
+  <div class="stats-grid">
+    <div class="stat-card y"><div class="stat-num">5</div><div class="stat-label">ATTACK FAMILIES</div></div>
+    <div class="stat-card g"><div class="stat-num">3</div><div class="stat-label">DEFENCES VALIDATED</div></div>
+    <div class="stat-card"><div class="stat-num">AC600</div><div class="stat-label">MONITOR + INJECT NIC</div></div>
+    <div class="stat-card m"><div class="stat-num">100%</div><div class="stat-label">OWN HARDWARE</div></div>
+  </div>
+
+  <h2>The lab setup</h2>
+
+  <p>One spare TP-Link AP I configure to whatever I'm testing against. One Pi 4 with the AC600 USB Wi-Fi adapter (Realtek 8811AU chipset, monitor mode + injection). One target client — usually an old Android phone I've factory-reset and only joined to this network. The whole thing is wireless-isolated from the rest of my home Wi-Fi via channel separation and a different SSID/BSSID.</p>
+
+  <h2>WPA2 handshake → hashcat</h2>
+
+  <p>The classic attack. Capture a 4-way handshake, dictionary-attack the PSK offline. The handshake is short; capturing it requires either patience (wait for a client to roam back) or a deauth nudge (force a reconnect).</p>
+
+  <pre><code><span class="c"># 1. monitor mode</span>
+sudo airmon-ng start wlan1
+
+<span class="c"># 2. find the target</span>
+sudo airodump-ng wlan1mon --bssid AA:BB:CC:DD:EE:FF -c 6 -w lab_capture
+
+<span class="c"># 3. nudge a client to reconnect (against my own client)</span>
+sudo aireplay-ng --deauth 5 -a AA:BB:CC:DD:EE:FF wlan1mon
+
+<span class="c"># 4. crack offline</span>
+hashcat -m 22000 lab_capture.hc22000 rockyou.txt
+</code></pre>
+
+  <p>A weak passphrase (anything in rockyou.txt) falls in seconds. A strong passphrase — 16+ characters, mixed alphabet, not derived from a dictionary — is computationally infeasible. The attack is not against WPA2 the protocol; it's against weak human passwords. <strong>Defence: a strong passphrase, end of conversation.</strong></p>
+
+  <h2>WPS PIN → reaver / pixie-dust</h2>
+
+  <p>WPS is the "press a button to connect" feature. The PIN is 8 digits, but a flaw in the protocol means you only have to brute-force 4 digits + 3 digits separately, which makes the keyspace ~11,000 attempts. Some routers respond to a single offline computation (pixie-dust) and reveal the PIN in under a minute.</p>
+
+  <pre class="ascii-header">
+[ PIXIE-DUST WORKFLOW ]
+  reaver -i wlan1mon -b &lt;BSSID&gt; -c &lt;CH&gt; -K 1 -vv
+        └── if vulnerable → PIN recovered offline in seconds
+  </pre>
+
+  <p>If the router has WPS enabled and a vulnerable chipset (most consumer routers from a certain vintage), the PIN drops out, the WPA2 PSK is recovered, and the strong-passphrase defence is irrelevant. <strong>Defence: turn WPS off. Always. There is no good reason to have it on.</strong></p>
+
+  <h2>Evil twin / fluxion</h2>
+
+  <p>Different category of attack: don't crack the network, just impersonate it. Fluxion sets up an AP with the same SSID, deauths clients off the real one, and serves a fake captive portal asking for the password "to reconnect." Many users will type it.</p>
+
+  <div class="callout">
+    <div class="callout-label">user-layer attacks</div>
+    <p>The evil twin doesn't care how strong your passphrase is. It's a social engineering attack pretending to be a network problem. The defence is partly user education and partly client-side: modern OSes warn when an SSID with the same name has a different security profile.</p>
+  </div>
+
+  <h2>Deauth and 802.11w (PMF)</h2>
+
+  <p>Standard 802.11 management frames are unauthenticated. Anyone within radio range can spoof a deauth and disconnect any client from any AP. Annoying for users, useful for forcing a reconnection that exposes a handshake. <strong>Defence: enable 802.11w (PMF — Protected Management Frames).</strong> WPA3 requires it; WPA2 supports it as optional.</p>
+
+  <h2>PMKID — clientless capture</h2>
+
+  <p>The 2018 surprise that broke the "wait for a handshake" assumption. Some routers leak the PMKID (a key derived from the PSK) in the very first packet of a connection attempt — no client needed. <code>hcxdumptool</code> harvests it, hashcat cracks it the same way as a 4-way handshake. <strong>Defence: same as the handshake attack — strong PSK. The keyspace search is identical.</strong></p>
+
+  <blockquote>The lab taught me that "Wi-Fi security" is misnamed. The protocol is fine. Almost every successful attack is against a configuration mistake (WPS on, weak PSK, no PMF) or against the user (evil twin). The defences are not exotic — they're hygiene.</blockquote>
+
+  <h2>WPA3 / SAE — much harder</h2>
+
+  <p>WPA3 replaces the 4-way handshake with SAE (simultaneous authentication of equals), which is a zero-knowledge proof that doesn't expose anything crackable offline. Online attacks (one guess at a time, rate-limited by the AP) are still possible but slow. PMKID-style leaks are designed out. The Dragonblood attacks against early WPA3 implementations have largely been patched. The realistic in-scope attacks against WPA3 in the lab are denial of service, not key recovery.</p>
+  </div>
+  <hr class="hr">
+  <h3 style="font-family:var(--font-display);font-size:.8rem;letter-spacing:3px;color:var(--cyan);margin-bottom:1rem">// RELATED LOGS</h3>
+  <div class="related-grid">
+    <a href="docker-lab" class="related-card"><div class="rc-cat">LAB</div><div class="rc-title">The Docker Cybersec Lab in 30 Seconds</div></a>
+    <a href="esp32-marauder" class="related-card"><div class="rc-cat">HARDWARE</div><div class="rc-title">ESP32 Marauder + GPS Build</div></a>
+    <a href="hackers-backpack" class="related-card"><div class="rc-cat">HARDWARE</div><div class="rc-title">The Hacker's Backpack Kit</div></a>
+  </div>
+</article>
+
+<footer>
+  <a href="../index" class="footer-logo">SUJIT.CLOUD</a>
+  <ul class="footer-links">
+    <li><a href="mailto:rayaprolusujit10@gmail.com"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg><span>EMAIL</span></a></li>
+    <li><a href="https://github.com/HardwareArchitect" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.34-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.97 10.97 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56C20.21 21.39 23.5 17.07 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg><span>GITHUB</span></a></li>
+    <li><a href="https://www.instagram.com/sujit.sharma_10/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>INSTAGRAM</span></a></li>
+    <li><a href="http://www.youtube.com/@Thenightowl1107" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M23 7.6c-.27-1-1.07-1.8-2.07-2.07C19.1 5 12 5 12 5s-7.1 0-8.93.53C2.07 5.8 1.27 6.6 1 7.6.5 9.43.5 12 .5 12s0 2.57.5 4.4c.27 1 1.07 1.8 2.07 2.07C4.9 19 12 19 12 19s7.1 0 8.93-.53c1-.27 1.8-1.07 2.07-2.07.5-1.83.5-4.4.5-4.4s0-2.57-.5-4.4zM9.5 15.5v-7l6 3.5-6 3.5z"/></svg><span>YOUTUBE</span></a></li>
+  </ul>
+  <div class="footer-copy">© SUJIT.CLOUD · BUILT WITH NO FRAMEWORKS</div>
+</footer>
+<script src="../main.js"></script>
+</body>
+</html>

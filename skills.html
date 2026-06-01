@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills — Sujit — SUJIT.CLOUD</title>
+<meta name="description" content="Cybersecurity researcher, MSc student, builder. Hands-on offensive security & embedded systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-dot"></div>
+<canvas id="matrix-canvas"></canvas>
+<nav>
+  <a href="index" class="nav-logo">SUJIT<span>.CLOUD</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index" class="">HOME</a></li>
+    <li><a href="about" class="">ABOUT</a></li>
+    <li><a href="projects" class="">PROJECTS</a></li>
+    <li><a href="skills" class="active">SKILLS</a></li>
+    <li><a href="labs" class="">LABS</a></li>
+    <li><a href="live">LIVE</a></li>
+    <li><a href="blog" class="">BLOG</a></li>
+    <li><a href="creative" class="">CREATIVE</a></li>
+    <li><a href="contact" class="">CONTACT</a></li>
+  </ul>
+  <button class="nav-mobile-btn" id="nav-mobile-btn">[ MENU ]</button>
+</nav>
+<main class="page">
+
+<section class="section" style="position:relative">
+  <div class="grid-bg"></div>
+  <div class="orb orb-c" style="width:380px;height:380px;top:5%;right:-100px"></div>
+  <div class="orb orb-m" style="width:320px;height:320px;bottom:10%;left:-80px"></div>
+
+  <div class="reveal" style="position:relative;z-index:2">
+    <div class="section-label">[ NODE_04 // SKILL_MATRIX.LOAD ]</div>
+    <h1 class="section-title">THE <span class="accent">STACK</span></h1>
+    <p class="section-sub">Self-rated competency levels across the seven domains I work in. Numbers reflect real shipped projects, not theoretical familiarity.</p>
+  </div>
+
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem;padding:1rem;border:1px solid var(--border);background:var(--bg2);font-family:var(--font-mono);font-size:.6rem;letter-spacing:2px;color:var(--text-dim)">
+    <span><span style="color:var(--cyan)">●</span> 90+ EXPERT</span>
+    <span><span style="color:var(--green)">●</span> 75-89 PROFICIENT</span>
+    <span><span style="color:var(--purple)">●</span> 60-74 COMPETENT</span>
+    <span><span style="color:var(--yellow)">●</span> 45-59 LEARNING</span>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:2rem;margin-top:3rem">
+    <div class="card skill-cat reveal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border)">
+        <h3 style="font-family:var(--font-display);font-size:.78rem;letter-spacing:2px;color:#00eeff;font-weight:700">CYBERSEC TOOLS</h3>
+        <span style="font-family:var(--font-mono);font-size:.55rem;letter-spacing:2px;color:var(--text-dim)">11 ITEMS</span>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Nmap</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="92"></div></div>
+          <div class="skill-percent">92</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Wireshark</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="88"></div></div>
+          <div class="skill-percent">88</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Burp Suite</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="80"></div></div>
+          <div class="skill-percent">80</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Metasploit</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="78"></div></div>
+          <div class="skill-percent">78</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Aircrack-ng</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="90"></div></div>
+          <div class="skill-percent">90</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Reaver / Fluxion</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="78"></div></div>
+          <div class="skill-percent">78</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Hydra / John</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="75"></div></div>
+          <div class="skill-percent">75</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Hashcat</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="72"></div></div>
+          <div class="skill-percent">72</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Nikto / SQLMap</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="76"></div></div>
+          <div class="skill-percent">76</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Bettercap</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="74"></div></div>
+          <div class="skill-percent">74</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Kali Linux</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="95"></div></div>
+          <div class="skill-percent">95</div>
+        </div>
+      </div>
+    </div>
+    <div class="card green skill-cat green reveal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border)">
+        <h3 style="font-family:var(--font-display);font-size:.78rem;letter-spacing:2px;color:#00ff88;font-weight:700">NETWORKING</h3>
+        <span style="font-family:var(--font-mono);font-size:.55rem;letter-spacing:2px;color:var(--text-dim)">9 ITEMS</span>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">TCP/IP Stack</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="90"></div></div>
+          <div class="skill-percent">90</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">OpenWRT</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="85"></div></div>
+          <div class="skill-percent">85</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">WireGuard</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="88"></div></div>
+          <div class="skill-percent">88</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">ZeroTier</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="90"></div></div>
+          <div class="skill-percent">90</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">VLAN / Subnetting</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="82"></div></div>
+          <div class="skill-percent">82</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">DNS / DoH</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="78"></div></div>
+          <div class="skill-percent">78</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">iptables / nftables</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="80"></div></div>
+          <div class="skill-percent">80</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">802.11 / WiFi Sec</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="88"></div></div>
+          <div class="skill-percent">88</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">MQTT</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="85"></div></div>
+          <div class="skill-percent">85</div>
+        </div>
+      </div>
+    </div>
+    <div class="card mag skill-cat mag reveal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border)">
+        <h3 style="font-family:var(--font-display);font-size:.78rem;letter-spacing:2px;color:#ff2d6e;font-weight:700">AI / MACHINE LEARNING</h3>
+        <span style="font-family:var(--font-mono);font-size:.55rem;letter-spacing:2px;color:var(--text-dim)">8 ITEMS</span>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Python ML Stack</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="85"></div></div>
+          <div class="skill-percent">85</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Scikit-learn</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="84"></div></div>
+          <div class="skill-percent">84</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">TensorFlow / PyTorch</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="70"></div></div>
+          <div class="skill-percent">70</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Random Forest</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="88"></div></div>
+          <div class="skill-percent">88</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">LSTM / RNNs</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="75"></div></div>
+          <div class="skill-percent">75</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">RAG / Embeddings</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="80"></div></div>
+          <div class="skill-percent">80</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">LLM Integration (Ollama)</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="82"></div></div>
+          <div class="skill-percent">82</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Multi-Agent Systems</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="78"></div></div>
+          <div class="skill-percent">78</div>
+        </div>
+      </div>
+    </div>
+    <div class="card purple skill-cat purple reveal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border)">
+        <h3 style="font-family:var(--font-display);font-size:.78rem;letter-spacing:2px;color:#a04dff;font-weight:700">PROGRAMMING</h3>
+        <span style="font-family:var(--font-mono);font-size:.55rem;letter-spacing:2px;color:var(--text-dim)">7 ITEMS</span>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Python</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="92"></div></div>
+          <div class="skill-percent">92</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">C / C++</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="70"></div></div>
+          <div class="skill-percent">70</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">JavaScript / TS</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="75"></div></div>
+          <div class="skill-percent">75</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Bash / Shell</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="88"></div></div>
+          <div class="skill-percent">88</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Arduino / ESP-IDF</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="78"></div></div>
+          <div class="skill-percent">78</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">SQL</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="72"></div></div>
+          <div class="skill-percent">72</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Rust (learning)</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="45"></div></div>
+          <div class="skill-percent">45</div>
+        </div>
+      </div>
+    </div>
+    <div class="card yellow skill-cat yellow reveal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border)">
+        <h3 style="font-family:var(--font-display);font-size:.78rem;letter-spacing:2px;color:#ffe600;font-weight:700">EMBEDDED & HARDWARE</h3>
+        <span style="font-family:var(--font-mono);font-size:.55rem;letter-spacing:2px;color:var(--text-dim)">7 ITEMS</span>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Raspberry Pi</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="95"></div></div>
+          <div class="skill-percent">95</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">ESP32 / ESP8266</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="88"></div></div>
+          <div class="skill-percent">88</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Arduino</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="82"></div></div>
+          <div class="skill-percent">82</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Soldering / PCB</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="78"></div></div>
+          <div class="skill-percent">78</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">GPIO / I2C / SPI</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="80"></div></div>
+          <div class="skill-percent">80</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">NRF24 / PN532 NFC</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="75"></div></div>
+          <div class="skill-percent">75</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Sensor Integration</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="82"></div></div>
+          <div class="skill-percent">82</div>
+        </div>
+      </div>
+    </div>
+    <div class="card skill-cat reveal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border)">
+        <h3 style="font-family:var(--font-display);font-size:.78rem;letter-spacing:2px;color:#00eeff;font-weight:700">FRAMEWORKS</h3>
+        <span style="font-family:var(--font-mono);font-size:.55rem;letter-spacing:2px;color:var(--text-dim)">7 ITEMS</span>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">FastAPI</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="86"></div></div>
+          <div class="skill-percent">86</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Flask</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="80"></div></div>
+          <div class="skill-percent">80</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Docker</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="88"></div></div>
+          <div class="skill-percent">88</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Nginx</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="75"></div></div>
+          <div class="skill-percent">75</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Cloudflare Tunnel</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="84"></div></div>
+          <div class="skill-percent">84</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Systemd</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="82"></div></div>
+          <div class="skill-percent">82</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Redis Streams</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="70"></div></div>
+          <div class="skill-percent">70</div>
+        </div>
+      </div>
+    </div>
+    <div class="card orange skill-cat orange reveal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border)">
+        <h3 style="font-family:var(--font-display);font-size:.78rem;letter-spacing:2px;color:#ff8a00;font-weight:700">OS & PLATFORMS</h3>
+        <span style="font-family:var(--font-mono);font-size:.55rem;letter-spacing:2px;color:var(--text-dim)">6 ITEMS</span>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Linux (Debian/Arch)</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="92"></div></div>
+          <div class="skill-percent">92</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">OpenWRT</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="85"></div></div>
+          <div class="skill-percent">85</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Kali</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="92"></div></div>
+          <div class="skill-percent">92</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Android (APK analysis)</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="76"></div></div>
+          <div class="skill-percent">76</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Windows Internals</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="65"></div></div>
+          <div class="skill-percent">65</div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Self-hosting</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="skill-bar-wrap"><div class="skill-bar" data-fill="90"></div></div>
+          <div class="skill-percent">90</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <a href="index" class="footer-logo">SUJIT.CLOUD</a>
+  <ul class="footer-links">
+    <li><a href="mailto:rayaprolusujit10@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg><span>EMAIL</span></a></li>
+    <li><a href="https://github.com/HardwareArchitect" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.34-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.97 10.97 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56C20.21 21.39 23.5 17.07 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg><span>GITHUB</span></a></li>
+    <li><a href="https://www.instagram.com/sujit.sharma_10/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>INSTAGRAM</span></a></li>
+    <li><a href="http://www.youtube.com/@Thenightowl1107" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.6c-.27-1-1.07-1.8-2.07-2.07C19.1 5 12 5 12 5s-7.1 0-8.93.53C2.07 5.8 1.27 6.6 1 7.6.5 9.43.5 12 .5 12s0 2.57.5 4.4c.27 1 1.07 1.8 2.07 2.07C4.9 19 12 19 12 19s7.1 0 8.93-.53c1-.27 1.8-1.07 2.07-2.07.5-1.83.5-4.4.5-4.4s0-2.57-.5-4.4zM9.5 15.5v-7l6 3.5-6 3.5z"/></svg><span>YOUTUBE</span></a></li>
+  </ul>
+  <div class="footer-copy">© SUJIT.CLOUD · BUILT WITH NO FRAMEWORKS</div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

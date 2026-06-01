@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pi Mini Projects · Wi-Fi / BLE / NFC — SUJIT.CLOUD</title>
+<meta name="description" content="Three small Raspberry Pi builds for going deep on Wi-Fi, BLE, and NFC protocols — the kind of experiments where you actually learn the layer below.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div id="cursor"></div><div id="cursor-dot"></div>
+<canvas id="matrix-canvas"></canvas>
+<nav>
+  <a href="../index" class="nav-logo">SUJIT<span>.CLOUD</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="../index">HOME</a></li>
+    <li><a href="../about">ABOUT</a></li>
+    <li><a href="../projects">PROJECTS</a></li>
+    <li><a href="../skills">SKILLS</a></li>
+    <li><a href="../labs">LABS</a></li>
+    <li><a href="../live">LIVE</a></li>
+    <li><a href="../blog" class="active">BLOG</a></li>
+    <li><a href="../creative">CREATIVE</a></li>
+    <li><a href="../contact">CONTACT</a></li>
+  </ul>
+  <button class="nav-mobile-btn" id="nav-mobile-btn">[ MENU ]</button>
+</nav>
+
+<article class="article-page">
+  <a href="../blog" class="article-back">← // BACK TO LOGS</a>
+  <div class="article-meta">
+    <span class="am-cat">HARDWARE</span>
+    <span class="am-date">2024 · Q4</span>
+    <span class="am-read">11 MIN READ</span>
+    <span class="am-author">// SUJIT</span>
+  </div>
+  <h1 class="article-title">Three Pi Builds, Three Radio Protocols</h1>
+  <p class="article-lede">Wi-Fi scanner with scapy, BLE advertisement parser with bluez, PN532 NFC toolkit. Small builds where I forced myself to learn the protocol below the abstraction.</p>
+    <svg viewBox="0 0 760 280" style="width:100%;height:auto;border:1px solid var(--border);background:#02040c;margin-bottom:3rem">
+    <defs><linearGradient id="hg7" x1="0" x2="1"><stop offset="0" stop-color="#00eeff"/><stop offset=".5" stop-color="#a04dff"/><stop offset="1" stop-color="#ff2d6e"/></linearGradient></defs>
+    <text x="380" y="32" fill="url(#hg7)" font-size="22" font-family="Orbitron" font-weight="900" text-anchor="middle" letter-spacing="3">PI · MINI · PROJECTS</text>
+    <text x="380" y="52" fill="#4a6080" font-size="9" font-family="Share Tech Mono" text-anchor="middle" letter-spacing="2">3 BUILDS · WIFI · BLE · NFC</text>
+    <g font-family="Share Tech Mono" font-size="9" text-anchor="middle">
+      <rect x="60" y="100" width="180" height="140" fill="rgba(0,238,255,0.05)" stroke="#00eeff"/>
+      <text x="150" y="125" fill="#00eeff" font-weight="700">WIFI SCANNER</text>
+      <text x="150" y="148" fill="#b8ccec" font-size="8">scapy · monitor mode</text>
+      <text x="150" y="162" fill="#b8ccec" font-size="8">SSID / BSSID / RSSI</text>
+      <text x="150" y="178" fill="#b8ccec" font-size="8">channel hop</text>
+      <text x="150" y="200" fill="#4a6080" font-size="7">pi 4 + AC600</text>
+      <rect x="290" y="100" width="180" height="140" fill="rgba(160,77,255,0.05)" stroke="#a04dff"/>
+      <text x="380" y="125" fill="#a04dff" font-weight="700">BLE SNIFFER</text>
+      <text x="380" y="148" fill="#b8ccec" font-size="8">bluez · btmon</text>
+      <text x="380" y="162" fill="#b8ccec" font-size="8">advertisement parser</text>
+      <text x="380" y="178" fill="#b8ccec" font-size="8">device fingerprint</text>
+      <text x="380" y="200" fill="#4a6080" font-size="7">pi zero 2 w</text>
+      <rect x="520" y="100" width="180" height="140" fill="rgba(255,45,110,0.05)" stroke="#ff2d6e"/>
+      <text x="610" y="125" fill="#ff2d6e" font-weight="700">NFC TOOLKIT</text>
+      <text x="610" y="148" fill="#b8ccec" font-size="8">PN532 · I2C</text>
+      <text x="610" y="162" fill="#b8ccec" font-size="8">read / clone / emulate</text>
+      <text x="610" y="178" fill="#b8ccec" font-size="8">MIFARE CLASSIC</text>
+      <text x="610" y="200" fill="#4a6080" font-size="7">pi 4 + shield</text>
+    </g>
+    <text x="380" y="265" fill="#4a6080" font-size="9" font-family="Share Tech Mono" text-anchor="middle">EACH BUILT TO LEARN ONE PROTOCOL DEEP</text>
+  </svg>
+  <div class="article-body">
+  <p>Three small Pi builds that each go deep on a single radio protocol. Not products, not portfolio polish — these are the experiments where I forced myself to actually understand the layer below the abstraction. The Wi-Fi scanner taught me 802.11 frame internals; the BLE sniffer demystified GATT and advertisements; the NFC toolkit broke the spell of "tap-to-pay magic."</p>
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">BUILDS</div></div>
+    <div class="stat-card g"><div class="stat-num">802.11</div><div class="stat-label">WIFI</div></div>
+    <div class="stat-card p"><div class="stat-num">BLE 4.x</div><div class="stat-label">BLUETOOTH</div></div>
+    <div class="stat-card m"><div class="stat-num">13.56</div><div class="stat-label">MHZ NFC</div></div>
+  </div>
+
+  <h2>Build 1 · Wi-Fi scanner</h2>
+
+  <p>A Pi 4 with the TP-Link AC600 in monitor mode, running a 60-line scapy script that channel-hops 1→13 every 250ms and logs every beacon, probe request, and association frame it sees. Output is a live-updating terminal table sorted by RSSI.</p>
+
+  <pre><code><span class="k">from</span> scapy.all <span class="k">import</span> sniff, Dot11Beacon, Dot11Elt
+
+<span class="k">def</span> <span class="n">handle</span>(pkt):
+    <span class="k">if</span> pkt.haslayer(Dot11Beacon):
+        ssid    = pkt[Dot11Elt].info.decode(errors=<span class="s">"ignore"</span>)
+        bssid   = pkt.addr2
+        rssi    = pkt.dBm_AntSignal
+        channel = ord(pkt[Dot11Elt:<span class="v">3</span>].info)
+        log(ssid, bssid, rssi, channel)
+
+sniff(iface=<span class="s">"wlan1mon"</span>, prn=handle, store=<span class="v">0</span>)
+</code></pre>
+
+  <p>The lesson was that beacons are noisy and probes are interesting. Devices broadcast the SSIDs they're looking for in probe requests — often including networks they've previously joined. Walk through a coffee shop with a sniffer and you can map who's been to whose house.</p>
+
+  <h2>Build 2 · BLE sniffer</h2>
+
+  <p>The BLE build runs on a Pi Zero 2 W using <code>bluez</code> and a custom Python script around <code>btmon</code>. The goal was to parse advertisement packets and identify device types — fitness trackers, AirPods, cheap IoT — by their advertisement structure, not just their MAC.</p>
+
+  <pre class="ascii-header p">
+[ BLE ADVERTISEMENT ]
+  ┌──────┬──────┬──────────────────┬────────┐
+  │ TYPE │ LEN  │ MANUF DATA       │ FLAGS  │
+  ├──────┼──────┼──────────────────┼────────┤
+  │ 0xFF │ 0x1A │ Apple · 0x004C   │ 0x0A   │  → AirPods
+  │ 0xFF │ 0x0F │ Samsung · 0x0075 │ 0x06   │  → Galaxy Buds
+  │ 0x16 │ 0x09 │ Service · Fitbit │ 0x06   │  → Fitbit Charge
+  └──────┴──────┴──────────────────┴────────┘
+  </pre>
+
+  <p>The MAC address rotates on most modern devices. The advertisement data does not. Apple's manufacturer-specific format alone tells you whether the device is an iPhone, MacBook, AirPod, or AirTag — useful for inventory, awkward for privacy.</p>
+
+  <h2>Build 3 · NFC / RFID toolkit</h2>
+
+  <p>The PN532 connected to a Pi 4 over I2C, running <code>libnfc</code> and <code>mfoc</code> for MIFARE Classic auth recovery. This was the most legally sensitive build of the three — anything you can do here that isn't against your own cards is a problem. So everything I've done with it has been on cards I own: hotel keys handed to me, bus passes from countries I've left, gym fobs after I've cancelled.</p>
+
+  <div class="callout warn">
+    <div class="callout-label">legal note</div>
+    <p>Reading NFC tags you own is fine. Cloning them onto a different fob to avoid paying for a service is fraud. Cloning a card you do not own is theft. The toolkit exists to understand the protocol — that's where it stops in this writeup.</p>
+  </div>
+
+  <p>What I learned from owning the actual chip: MIFARE Classic uses a 1994-vintage proprietary cipher (CRYPTO1) that has been broken for over a decade. Despite this it is <em>still</em> in widespread use for door access in offices and hotels worldwide. The toolkit takes about 90 seconds to recover all keys on a default-keyed card and dump the contents.</p>
+
+  <blockquote>Three small builds, three months. The depth I got from each one is the kind you can't shortcut by reading. You have to wire the chip up, get the wrong byte order, fix it, and watch the first packet decode cleanly.</blockquote>
+  </div>
+  <hr class="hr">
+  <h3 style="font-family:var(--font-display);font-size:.8rem;letter-spacing:3px;color:var(--cyan);margin-bottom:1rem">// RELATED LOGS</h3>
+  <div class="related-grid">
+    <a href="esp32-marauder" class="related-card"><div class="rc-cat">HARDWARE</div><div class="rc-title">ESP32 Marauder + GPS Build</div></a>
+    <a href="hackers-backpack" class="related-card"><div class="rc-cat">HARDWARE</div><div class="rc-title">The Hacker's Backpack Kit</div></a>
+    <a href="wifi-lab" class="related-card"><div class="rc-cat">LAB</div><div class="rc-title">My Wi-Fi Pen-Test Methodology</div></a>
+  </div>
+</article>
+
+<footer>
+  <a href="../index" class="footer-logo">SUJIT.CLOUD</a>
+  <ul class="footer-links">
+    <li><a href="mailto:rayaprolusujit10@gmail.com"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg><span>EMAIL</span></a></li>
+    <li><a href="https://github.com/HardwareArchitect" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.34-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.97 10.97 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56C20.21 21.39 23.5 17.07 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg><span>GITHUB</span></a></li>
+    <li><a href="https://www.instagram.com/sujit.sharma_10/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>INSTAGRAM</span></a></li>
+    <li><a href="http://www.youtube.com/@Thenightowl1107" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M23 7.6c-.27-1-1.07-1.8-2.07-2.07C19.1 5 12 5 12 5s-7.1 0-8.93.53C2.07 5.8 1.27 6.6 1 7.6.5 9.43.5 12 .5 12s0 2.57.5 4.4c.27 1 1.07 1.8 2.07 2.07C4.9 19 12 19 12 19s7.1 0 8.93-.53c1-.27 1.8-1.07 2.07-2.07.5-1.83.5-4.4.5-4.4s0-2.57-.5-4.4zM9.5 15.5v-7l6 3.5-6 3.5z"/></svg><span>YOUTUBE</span></a></li>
+  </ul>
+  <div class="footer-copy">© SUJIT.CLOUD · BUILT WITH NO FRAMEWORKS</div>
+</footer>
+<script src="../main.js"></script>
+</body>
+</html>

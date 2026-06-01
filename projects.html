@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects · SUJIT.CLOUD</title>
+<meta name="description" content="Twelve hands-on cybersecurity & embedded systems projects — AI defense, hardware recon tools, self-hosted infra, and home labs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-dot"></div>
+<canvas id="matrix-canvas"></canvas>
+<nav>
+  <a href="index" class="nav-logo">SUJIT<span>.CLOUD</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index">HOME</a></li>
+    <li><a href="about">ABOUT</a></li>
+    <li><a href="projects" class="active">PROJECTS</a></li>
+    <li><a href="skills">SKILLS</a></li>
+    <li><a href="labs">LABS</a></li>
+    <li><a href="live">LIVE</a></li>
+    <li><a href="blog">BLOG</a></li>
+    <li><a href="creative">CREATIVE</a></li>
+    <li><a href="contact">CONTACT</a></li>
+  </ul>
+  <button class="nav-mobile-btn" id="nav-mobile-btn">[ MENU ]</button>
+</nav>
+<main class="page">
+
+<section class="section" style="padding-top:6rem;padding-bottom:2rem;position:relative">
+  <div class="grid-bg"></div>
+  <div class="orb orb-c" style="width:400px;height:400px;top:-100px;right:-100px"></div>
+  <div class="orb orb-g" style="width:300px;height:300px;bottom:-50px;left:-50px"></div>
+  <div style="max-width:1100px;margin:0 auto;position:relative;z-index:2">
+    <div class="section-label reveal">// 03 / PROJECTS</div>
+    <h1 class="section-title reveal">Twelve <span class="accent">builds</span>. <br>One <span class="accent-g">workshop</span>.</h1>
+    <p class="reveal" style="font-family:var(--font-body);font-size:1.15rem;color:var(--text);max-width:680px;line-height:1.7;margin-top:1rem">Each project starts with a question I couldn't answer by reading. Hardware on the desk, packets on the wire, code in version control — proof that the idea actually works.</p>
+  </div>
+</section>
+
+<!-- FILTER -->
+<section class="section-sm" style="padding-top:1rem;padding-bottom:1rem">
+  <div style="max-width:1100px;margin:0 auto;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
+    <span style="font-size:.6rem;letter-spacing:3px;color:var(--text-dim);margin-right:.5rem">[ FILTER ]</span>
+    <button class="filter-btn active" data-filter="all">ALL · 12</button>
+    <button class="filter-btn" data-filter="ai">AI / RESEARCH · 3</button>
+    <button class="filter-btn" data-filter="hw">HARDWARE · 4</button>
+    <button class="filter-btn" data-filter="net">NETWORK · 3</button>
+    <button class="filter-btn" data-filter="lab">LABS · 2</button>
+  </div>
+</section>
+
+<!-- GRID -->
+<section class="section" style="padding-top:1rem">
+<div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:1.5rem" id="proj-grid">
+
+<!-- 01 RealTimeDefender -->
+<a href="posts/realtimedefender" class="card proj-card reveal" data-cat="ai" style="text-decoration:none;color:inherit;display:flex;flex-direction:column">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><span class="pill">AI · RESEARCH</span><span style="font-size:.55rem;color:var(--green);letter-spacing:2px">● ACTIVE</span></div>
+  <svg viewBox="0 0 320 130" style="width:100%;height:auto;margin-bottom:1.2rem;border:1px solid var(--border);background:#02040c">
+    <defs><linearGradient id="rd1" x1="0" x2="1"><stop offset="0" stop-color="#00eeff"/><stop offset="1" stop-color="#00ff88"/></linearGradient></defs>
+    <rect x="10" y="20" width="60" height="40" fill="none" stroke="#4a6080" stroke-width=".7"/><text x="40" y="44" fill="#4a6080" font-size="7" font-family="Share Tech Mono" text-anchor="middle">PACKETS</text>
+    <rect x="90" y="20" width="60" height="40" fill="none" stroke="#00eeff" stroke-width=".7"/><text x="120" y="40" fill="#00eeff" font-size="7" font-family="Share Tech Mono" text-anchor="middle">FEATURE</text><text x="120" y="50" fill="#00eeff" font-size="7" font-family="Share Tech Mono" text-anchor="middle">EXTRACT</text>
+    <rect x="170" y="10" width="60" height="22" fill="none" stroke="#00ff88" stroke-width=".7"/><text x="200" y="24" fill="#00ff88" font-size="6" font-family="Share Tech Mono" text-anchor="middle">RANDOM FOREST</text>
+    <rect x="170" y="48" width="60" height="22" fill="none" stroke="#a04dff" stroke-width=".7"/><text x="200" y="62" fill="#a04dff" font-size="6" font-family="Share Tech Mono" text-anchor="middle">LSTM ATTN</text>
+    <rect x="250" y="20" width="60" height="40" fill="none" stroke="#ff2d6e" stroke-width="1"/><text x="280" y="40" fill="#ff2d6e" font-size="7" font-family="Share Tech Mono" text-anchor="middle">VERDICT</text><text x="280" y="50" fill="#ff2d6e" font-size="7" font-family="Share Tech Mono" text-anchor="middle">{0,1}</text>
+    <line x1="70" y1="40" x2="90" y2="40" stroke="url(#rd1)" stroke-width=".7" marker-end="url(#a1)"/>
+    <line x1="150" y1="32" x2="170" y2="22" stroke="url(#rd1)" stroke-width=".7"/><line x1="150" y1="48" x2="170" y2="58" stroke="url(#rd1)" stroke-width=".7"/>
+    <line x1="230" y1="22" x2="250" y2="32" stroke="#ff2d6e" stroke-width=".7"/><line x1="230" y1="58" x2="250" y2="48" stroke="#ff2d6e" stroke-width=".7"/>
+    <text x="160" y="105" fill="#4a6080" font-size="6" font-family="Share Tech Mono" text-anchor="middle">HYBRID DETECTION PIPELINE · STREAMS @ 10K PPS</text>
+    <line x1="20" y1="115" x2="300" y2="115" stroke="#00eeff" stroke-width=".3" stroke-dasharray="1 2"/>
+  </svg>
+  <h3 style="font-family:var(--font-display);color:#fff;font-size:1rem;margin-bottom:.5rem;letter-spacing:1px">RealTimeDefender</h3>
+  <p style="font-size:.78rem;color:var(--text-dim);line-height:1.7;flex:1">Hybrid AI-driven cyberattack detection — combines Random Forest with bidirectional LSTM, edge-deployable on a Raspberry Pi.</p>
+  <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem"><span class="pill">PYTHON</span><span class="pill g">ML</span><span class="pill m">SCAPY</span></div>
+</a>
+
+<!-- 02 PatchPilot -->
+<a href="posts/patchpilot" class="card green proj-card reveal" data-cat="ai" style="text-decoration:none;color:inherit;display:flex;flex-direction:column">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><span class="pill g">AI · AGENTS</span><span style="font-size:.55rem;color:var(--green);letter-spacing:2px">● V2 SHIPPED</span></div>
+  <svg viewBox="0 0 320 130" style="width:100%;height:auto;margin-bottom:1.2rem;border:1px solid var(--border);background:#02040c">
+    <text x="160" y="14" fill="#4a6080" font-size="6" font-family="Share Tech Mono" text-anchor="middle">SIX-STAGE AGENT PIPELINE</text>
+    <g font-family="Share Tech Mono" font-size="6.5" text-anchor="middle">
+      <rect x="8" y="30" width="46" height="34" fill="none" stroke="#00ff88"/><text x="31" y="45" fill="#00ff88">DECODE</text><text x="31" y="55" fill="#4a6080">.apk</text>
+      <rect x="60" y="30" width="46" height="34" fill="none" stroke="#00eeff"/><text x="83" y="45" fill="#00eeff">SCAN</text><text x="83" y="55" fill="#4a6080">regex</text>
+      <rect x="112" y="30" width="46" height="34" fill="none" stroke="#a04dff"/><text x="135" y="45" fill="#a04dff">CLASS</text><text x="135" y="55" fill="#4a6080">CWE</text>
+      <rect x="164" y="30" width="46" height="34" fill="none" stroke="#ffe600"/><text x="187" y="45" fill="#ffe600">RAG</text><text x="187" y="55" fill="#4a6080">embed</text>
+      <rect x="216" y="30" width="46" height="34" fill="none" stroke="#ff8a00"/><text x="239" y="45" fill="#ff8a00">PATCH</text><text x="239" y="55" fill="#4a6080">LLM</text>
+      <rect x="268" y="30" width="46" height="34" fill="none" stroke="#ff2d6e"/><text x="291" y="45" fill="#ff2d6e">VALID</text><text x="291" y="55" fill="#4a6080">ast</text>
+    </g>
+    <line x1="54" y1="47" x2="60" y2="47" stroke="#00ff88" stroke-width=".7"/>
+    <line x1="106" y1="47" x2="112" y2="47" stroke="#00eeff" stroke-width=".7"/>
+    <line x1="158" y1="47" x2="164" y2="47" stroke="#a04dff" stroke-width=".7"/>
+    <line x1="210" y1="47" x2="216" y2="47" stroke="#ffe600" stroke-width=".7"/>
+    <line x1="262" y1="47" x2="268" y2="47" stroke="#ff8a00" stroke-width=".7"/>
+    <text x="160" y="85" fill="#00ff88" font-size="7" font-family="Share Tech Mono" text-anchor="middle" font-weight="700">FastAPI · Ollama/Mistral · CWE-mapped</text>
+    <rect x="10" y="100" width="300" height="14" fill="none" stroke="#00ff88" stroke-width=".4" stroke-dasharray="2 2"/>
+    <text x="160" y="110" fill="#4a6080" font-size="6" font-family="Share Tech Mono" text-anchor="middle">8 vuln categories · OWASP Top 10 · local-only</text>
+  </svg>
+  <h3 style="font-family:var(--font-display);color:#fff;font-size:1rem;margin-bottom:.5rem;letter-spacing:1px">PatchPilot</h3>
+  <p style="font-size:.78rem;color:var(--text-dim);line-height:1.7;flex:1">Multi-agent AI cybersecurity platform — automated vuln detection & RAG-driven remediation across web apps and Android APKs.</p>
+  <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem"><span class="pill g">FASTAPI</span><span class="pill">RAG</span><span class="pill p">OLLAMA</span></div>
+</a>
+
+<!-- 03 AirGuard -->
+<a href="posts/airguard" class="card mag proj-card reveal" data-cat="ai" style="text-decoration:none;color:inherit;display:flex;flex-direction:column">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><span class="pill m">AI · DRONE</span><span style="font-size:.55rem;color:var(--yellow);letter-spacing:2px">● PROTOTYPE</span></div>
+  <svg viewBox="0 0 320 130" style="width:100%;height:auto;margin-bottom:1.2rem;border:1px solid var(--border);background:#02040c">
+    <!-- drone -->
+    <g transform="translate(160,40)">
+      <line x1="-22" y1="-12" x2="22" y2="12" stroke="#ff2d6e" stroke-width="1"/>
+      <line x1="-22" y1="12" x2="22" y2="-12" stroke="#ff2d6e" stroke-width="1"/>
+      <circle r="14" fill="none" stroke="#ff2d6e" stroke-width=".7"/>
+      <circle r="3" fill="#ff2d6e"/>
+      <circle cx="-22" cy="-12" r="5" fill="none" stroke="#00eeff"/><circle cx="22" cy="-12" r="5" fill="none" stroke="#00eeff"/>
+      <circle cx="-22" cy="12" r="5" fill="none" stroke="#00eeff"/><circle cx="22" cy="12" r="5" fill="none" stroke="#00eeff"/>
+    </g>
+    <!-- radar arc -->
+    <path d="M 100 80 Q 160 110 220 80" fill="none" stroke="#00ff88" stroke-width=".5" stroke-dasharray="2 3"/>
+    <path d="M 80 95 Q 160 130 240 95" fill="none" stroke="#00ff88" stroke-width=".5" stroke-dasharray="2 3" opacity=".5"/>
+    <!-- vehicles below -->
+    <rect x="60" y="100" width="20" height="10" fill="#4a6080"/><text x="70" y="124" fill="#4a6080" font-size="6" font-family="Share Tech Mono" text-anchor="middle">FUEL</text>
+    <rect x="150" y="100" width="20" height="10" fill="#4a6080"/><text x="160" y="124" fill="#00ff88" font-size="6" font-family="Share Tech Mono" text-anchor="middle">EV ✓</text>
+    <rect x="240" y="100" width="20" height="10" fill="#4a6080"/><text x="250" y="124" fill="#4a6080" font-size="6" font-family="Share Tech Mono" text-anchor="middle">FUEL</text>
+    <text x="160" y="14" fill="#ff2d6e" font-size="6" font-family="Share Tech Mono" text-anchor="middle">AIRGUARD · CO/AQI · MQTT TELEMETRY</text>
+  </svg>
+  <h3 style="font-family:var(--font-display);color:#fff;font-size:1rem;margin-bottom:.5rem;letter-spacing:1px">Project AirGuard</h3>
+  <p style="font-size:.78rem;color:var(--text-dim);line-height:1.7;flex:1">Drone-based pollution monitoring — vehicle classification (fuel vs EV), real-time CO/AQI sensors, MQTT data pipeline.</p>
+  <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem"><span class="pill m">PI ZERO</span><span class="pill">MQTT</span><span class="pill g">YOLO</span></div>
+</a>
+
+<!-- 04 OpenWRT Travel Router -->
+<a href="posts/openwrt-travel-router" class="card purple proj-card reveal" data-cat="hw" style="text-decoration:none;color:inherit;display:flex;flex-direction:column">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><span class="pill p">HARDWARE</span><span style="font-size:.55rem;color:var(--green);letter-spacing:2px">● DAILY USE</span></div>
+  <svg viewBox="0 0 320 130" style="width:100%;height:auto;margin-bottom:1.2rem;border:1px solid var(--border);background:#02040c">
+    <!-- Pi router central -->
+    <rect x="130" y="50" width="60" height="40" fill="none" stroke="#a04dff" stroke-width="1" rx="2"/>
+    <text x="160" y="68" fill="#a04dff" font-size="8" font-family="Orbitron" text-anchor="middle" font-weight="700">PI 4</text>
+    <text x="160" y="80" fill="#4a6080" font-size="6" font-family="Share Tech Mono" text-anchor="middle">OpenWRT</text>
+    <!-- WAN -->
+    <text x="40" y="48" fill="#4a6080" font-size="6" font-family="Share Tech Mono">HOTEL WIFI</text>
+    <line x1="40" y1="55" x2="130" y2="68" stroke="#ff2d6e" stroke-width=".7" stroke-dasharray="2 2"/>
+    <text x="80" y="65" fill="#ff2d6e" font-size="5" font-family="Share Tech Mono">untrusted</text>
+    <!-- VPN -->
+    <rect x="220" y="22" width="80" height="20" fill="none" stroke="#00ff88" stroke-width=".7"/><text x="260" y="35" fill="#00ff88" font-size="6" font-family="Share Tech Mono" text-anchor="middle">WireGuard</text>
+    <line x1="190" y1="60" x2="220" y2="40" stroke="#00ff88" stroke-width=".7"/>
+    <!-- LAN clients -->
+    <rect x="220" y="60" width="22" height="14" fill="none" stroke="#00eeff"/><text x="231" y="70" fill="#00eeff" font-size="5" font-family="Share Tech Mono" text-anchor="middle">phone</text>
+    <rect x="248" y="60" width="22" height="14" fill="none" stroke="#00eeff"/><text x="259" y="70" fill="#00eeff" font-size="5" font-family="Share Tech Mono" text-anchor="middle">laptop</text>
+    <rect x="276" y="60" width="22" height="14" fill="none" stroke="#00eeff"/><text x="287" y="70" fill="#00eeff" font-size="5" font-family="Share Tech Mono" text-anchor="middle">esp32</text>
+    <line x1="190" y1="72" x2="220" y2="72" stroke="#00eeff" stroke-width=".7"/>
+    <line x1="220" y1="80" x2="220" y2="74"/><line x1="248" y1="80" x2="248" y2="74"/><line x1="276" y1="80" x2="276" y2="74"/>
+    <!-- ad block -->
+    <rect x="100" y="100" width="120" height="16" fill="none" stroke="#ffe600" stroke-width=".5"/><text x="160" y="111" fill="#ffe600" font-size="6" font-family="Share Tech Mono" text-anchor="middle">AdGuard DNS · firewall · NAT</text>
+  </svg>
+  <h3 style="font-family:var(--font-display);color:#fff;font-size:1rem;margin-bottom:.5rem;letter-spacing:1px">OpenWRT Travel Router</h3>
+  <p style="font-size:.78rem;color:var(--text-dim);line-height:1.7;flex:1">Pi-based portable router — traffic redirection, ad-blocking, and VPN tunneling for hostile networks I don't trust.</p>
+  <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem"><span class="pill p">RPI 4</span><span class="pill g">OPENWRT</span><span class="pill">WIREGUARD</span></div>
+</a>
+
+<!-- 05 ESP32 Marauder + GPS -->
+<a href="posts/esp32-marauder" class="card purple proj-card reveal" data-cat="hw" style="text-decoration:none;color:inherit;display:flex;flex-direction:column">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><span class="pill p">HARDWARE</span><span style="font-size:.55rem;color:var(--green);letter-spacing:2px">● BUILT</span></div>
+  <svg viewBox="0 0 320 130" style="width:100%;height:auto;margin-bottom:1.2rem;border:1px solid var(--border);background:#02040c">
+    <!-- ESP32 -->
+    <rect x="60" y="35" width="100" height="60" fill="none" stroke="#a04dff" stroke-width="1"/>
+    <text x="110" y="55" fill="#a04dff" font-size="9" font-family="Orbitron" text-anchor="middle" font-weight="700">ESP32</text>
+    <text x="110" y="68" fill="#4a6080" font-size="6" font-family="Share Tech Mono" text-anchor="middle">Marauder fw</text>
+    <text x="110" y="80" fill="#00eeff" font-size="6" font-family="Share Tech Mono" text-anchor="middle">2.4GHz · BLE</text>
+    <!-- pins -->
+    <g stroke="#4a6080" stroke-width=".5">
+      <line x1="55" y1="45" x2="60" y2="45"/><line x1="55" y1="55" x2="60" y2="55"/><line x1="55" y1="65" x2="60" y2="65"/><line x1="55" y1="75" x2="60" y2="75"/><line x1="55" y1="85" x2="60" y2="85"/>
+      <line x1="160" y1="45" x2="165" y2="45"/><line x1="160" y1="55" x2="165" y2="55"/><line x1="160" y1="65" x2="165" y2="65"/><line x1="160" y1="75" x2="165" y2="75"/><line x1="160" y1="85" x2="165" y2="85"/>
+    </g>
+    <!-- GPS -->
+    <rect x="200" y="20" width="80" height="32" fill="none" stroke="#00ff88" stroke-width=".7"/>
+    <text x="240" y="34" fill="#00ff88" font-size="7" font-family="Share Tech Mono" text-anchor="middle">GY-GPS6MV2</text>
+    <text x="240" y="46" fill="#4a6080" font-size="6" font-family="Share Tech Mono" text-anchor="middle">UART · 9600</text>
+    <line x1="200" y1="30" x2="165" y2="50" stroke="#00ff88" stroke-width=".5"/><text x="180" y="44" fill="#00ff88" font-size="5" font-family="Share Tech Mono">TX→RX</text>
+    <!-- Display -->
+    <rect x="200" y="70" width="80" height="40" fill="none" stroke="#00eeff" stroke-width=".7"/>
+    <text x="240" y="86" fill="#00eeff" font-size="7" font-family="Share Tech Mono" text-anchor="middle">TFT 1.3"</text>
+    <text x="240" y="100" fill="#4a6080" font-size="6" font-family="Share Tech Mono" text-anchor="middle">SPI · 240×240</text>
+    <line x1="200" y1="80" x2="165" y2="70" stroke="#00eeff" stroke-width=".5"/>
+    <text x="160" y="124" fill="#4a6080" font-size="5" font-family="Share Tech Mono" text-anchor="middle">CUSTOM FIRMWARE · WAR-DRIVING · KISMET-COMPAT</text>
+  </svg>
+  <h3 style="font-family:var(--font-display);color:#fff;font-size:1rem;margin-bottom:.5rem;letter-spacing:1px">ESP32 Marauder + GPS</h3>
+  <p style="font-size:.78rem;color:var(--text-dim);line-height:1.7;flex:1">Wi-Fi/BLE recon tool with GPS module, modified firmware, and display tweaks. Pocket-sized RF intelligence kit.</p>
+  <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem"><span class="pill p">ESP32</span><span class="pill g">GPS</span><span class="pill m">FIRMWARE</span></div>
+</a>
+
+<!-- 06 Hacker's Backpack -->
+<a href="posts/hackers-backpack" class="card mag proj-card reveal" data-cat="hw" style="text-decoration:none;color:inherit;display:flex;flex-direction:column">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><span class="pill m">HARDWARE</span><span style="font-size:.55rem;color:var(--green);letter-spacing:2px">● PORTABLE</span></div>
+  <svg viewBox="0 0 320 130" style="width:100%;height:auto;margin-bottom:1.2rem;border:1px solid var(--border);background:#02040c">
+    <!-- backpack outline -->
+    <path d="M 130 25 Q 130 15 145 15 L 175 15 Q 190 15 190 25 L 200 35 L 200 110 L 120 110 L 120 35 Z" fill="none" stroke="#ff2d6e" stroke-width=".5" stroke-dasharray="2 2"/>
+    <!-- 3 tiers stacked -->
+    <rect x="130" y="40" width="60" height="14" fill="none" stroke="#00eeff"/><text x="160" y="50" fill="#00eeff" font-size="6" font-family="Share Tech Mono" text-anchor="middle">RPI 4 · KALI</text>
+    <rect x="130" y="60" width="60" height="14" fill="none" stroke="#00ff88"/><text x="160" y="70" fill="#00ff88" font-size="6" font-family="Share Tech Mono" text-anchor="middle">PI ZERO 2 W</text>
+    <rect x="130" y="80" width="60" height="14" fill="none" stroke="#a04dff"/><text x="160" y="90" fill="#a04dff" font-size="6" font-family="Share Tech Mono" text-anchor="middle">ESP32 · NRF · NFC</text>
+    <!-- side antennas -->
+    <line x1="220" y1="40" x2="280" y2="20" stroke="#ffe600" stroke-width=".7"/><circle cx="280" cy="20" r="3" fill="#ffe600"/>
+    <text x="290" y="22" fill="#ffe600" font-size="6" font-family="Share Tech Mono">TP-LINK</text>
+    <line x1="220" y1="60" x2="280" y2="55" stroke="#ff2d6e" stroke-width=".7"/><circle cx="280" cy="55" r="3" fill="#ff2d6e"/>
+    <text x="290" y="58" fill="#ff2d6e" font-size="6" font-family="Share Tech Mono">NRF24L</text>
+    <line x1="220" y1="80" x2="280" y2="90" stroke="#00ff88" stroke-width=".7"/><circle cx="280" cy="90" r="3" fill="#00ff88"/>
+    <text x="290" y="93" fill="#00ff88" font-size="6" font-family="Share Tech Mono">PN532</text>
+    <!-- battery left -->
+    <rect x="40" y="60" width="60" height="22" fill="none" stroke="#ff8a00" stroke-width=".7"/><text x="70" y="74" fill="#ff8a00" font-size="6" font-family="Share Tech Mono" text-anchor="middle">26800mAh</text>
+    <text x="70" y="92" fill="#4a6080" font-size="5" font-family="Share Tech Mono" text-anchor="middle">8h endurance</text>
+    <line x1="100" y1="71" x2="120" y2="71" stroke="#ff8a00" stroke-width=".7"/>
+  </svg>
+  <h3 style="font-family:var(--font-display);color:#fff;font-size:1rem;margin-bottom:.5rem;letter-spacing:1px">Hacker's Backpack Kit</h3>
+  <p style="font-size:.78rem;color:var(--text-dim);line-height:1.7;flex:1">Three-tier portable kit — Pi 4 + Pi Zero 2 W + ESP32 + NRF + PN532 NFC + TP-Link adapter, runs 8 hours.</p>
+  <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem"><span class="pill m">RPI</span><span class="pill p">ESP32</span><span class="pill g">NFC</span></div>
+</a>
+
+<!-- 07 Pi Mini Projects -->
+<a href="posts/pi-mini-projects" class="card purple proj-card reveal" data-cat="hw" style="text-decoration:none;color:inherit;display:flex;flex-direction:column">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><span class="pill p">HARDWARE</span><span style="font-size:.55rem;color:var(--green);letter-spacing:2px">● 3 BUILDS</span></div>
+  <svg viewBox="0 0 320 130" style="width:100%;height:auto;margin-bottom:1.2rem;border:1px solid var(--border);background:#02040c">
+    <g font-family="Share Tech Mono" font-size="6.5">
+      <rect x="14" y="20" width="90" height="80" fill="none" stroke="#00eeff" stroke-width=".7"/>
+      <text x="59" y="36" fill="#00eeff" font-size="7" text-anchor="middle" font-weight="700">WIFI SCAN</text>
+      <text x="59" y="60" fill="#4a6080" text-anchor="middle">aircrack-ng</text>
+      <text x="59" y="74" fill="#4a6080" text-anchor="middle">airodump-ng</text>
+      <text x="59" y="90" fill="#00eeff" text-anchor="middle">·  802.11  ·</text>
+      <rect x="115" y="20" width="90" height="80" fill="none" stroke="#a04dff" stroke-width=".7"/>
+      <text x="160" y="36" fill="#a04dff" font-size="7" text-anchor="middle" font-weight="700">BLE SNIFF</text>
+      <text x="160" y="60" fill="#4a6080" text-anchor="middle">bluetoothctl</text>
+      <text x="160" y="74" fill="#4a6080" text-anchor="middle">btlejack</text>
+      <text x="160" y="90" fill="#a04dff" text-anchor="middle">·  BLE 5.0  ·</text>
+      <rect x="216" y="20" width="90" height="80" fill="none" stroke="#00ff88" stroke-width=".7"/>
+      <text x="261" y="36" fill="#00ff88" font-size="7" text-anchor="middle" font-weight="700">NFC/RFID</text>
+      <text x="261" y="60" fill="#4a6080" text-anchor="middle">PN532</text>
+      <text x="261" y="74" fill="#4a6080" text-anchor="middle">libnfc</text>
+      <text x="261" y="90" fill="#00ff88" text-anchor="middle">·  13.56MHz  ·</text>
+      <text x="160" y="118" fill="#4a6080" font-size="6" text-anchor="middle">THREE STANDALONE PI BUILDS · ONE TOOLBOX</text>
+    </g>
+  </svg>
+  <h3 style="font-family:var(--font-display);color:#fff;font-size:1rem;margin-bottom:.5rem;letter-spacing:1px">Pi Mini Projects</h3>
+  <p style="font-size:.78rem;color:var(--text-dim);line-height:1.7;flex:1">Three single-purpose Pi builds: Wi-Fi scanner, BLE sniffer, and NFC/RFID toolkit (PN532). One Pi each. No bloat.</p>
+  <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem"><span class="pill">WIFI</span><span class="pill p">BLE</span><span class="pill g">NFC</span></div>
+</a>
+
+<!-- 08 SFTP Server -->
+<a href="posts/sftp-server" class="card proj-card reveal" data-cat="net" style="text-decoration:none;color:inherit;display:flex;flex-direction:column">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><span class="pill">NETWORK</span><span style="font-size:.55rem;color:var(--green);letter-spacing:2px">● UPTIME 99.9%</span></div>
+  <svg viewBox="0 0 320 130" style="width:100%;height:auto;margin-bottom:1.2rem;border:1px solid var(--border);background:#02040c">
+    <!-- Pi server box -->
+    <rect x="130" y="50" width="60" height="36" fill="none" stroke="#00eeff" stroke-width="1"/>
+    <text x="160" y="65" fill="#00eeff" font-size="7" font-family="Orbitron" text-anchor="middle" font-weight="700">PI · SFTP</text>
+    <text x="160" y="78" fill="#4a6080" font-size="6" font-family="Share Tech Mono" text-anchor="middle">samba+sshd</text>
+    <!-- ZeroTier mesh circle -->
+    <circle cx="160" cy="68" r="48" fill="none" stroke="#a04dff" stroke-width=".4" stroke-dasharray="2 3"/>
+    <text x="160" y="118" fill="#a04dff" font-size="6" font-family="Share Tech Mono" text-anchor="middle">ZEROTIER MESH · NO PUBLIC PORTS</text>
+    <!-- nodes -->
+    <circle cx="60" cy="40" r="10" fill="none" stroke="#00ff88" stroke-width=".7"/><text x="60" y="44" fill="#00ff88" font-size="6" font-family="Share Tech Mono" text-anchor="middle">PC</text>
+    <circle cx="50" cy="90" r="10" fill="none" stroke="#00ff88" stroke-width=".7"/><text x="50" y="94" fill="#00ff88" font-size="6" font-family="Share Tech Mono" text-anchor="middle">📱</text>
+    <circle cx="270" cy="40" r="10" fill="none" stroke="#00ff88" stroke-width=".7"/><text x="270" y="44" fill="#00ff88" font-size="6" font-family="Share Tech Mono" text-anchor="middle">LAP</text>
+    <circle cx="280" cy="90" r="10" fill="none" stroke="#00ff88" stroke-width=".7"/><text x="280" y="94" fill="#00ff88" font-size="6" font-family="Share Tech Mono" text-anchor="middle">VPS</text>
+    <line x1="68" y1="44" x2="130" y2="60" stroke="#00ff88" stroke-width=".4" stroke-dasharray="1 2"/>
+    <line x1="58" y1="86" x2="130" y2="76" stroke="#00ff88" stroke-width=".4" stroke-dasharray="1 2"/>
+    <line x1="262" y1="44" x2="190" y2="60" stroke="#00ff88" stroke-width=".4" stroke-dasharray="1 2"/>
+    <line x1="272" y1="86" x2="190" y2="76" stroke="#00ff88" stroke-width=".4" stroke-dasharray="1 2"/>
+    <text x="160" y="14" fill="#4a6080" font-size="6" font-family="Share Tech Mono" text-anchor="middle">ENCRYPTED MESH · LAYERED AUTH</text>
+  </svg>
+  <h3 style="font-family:var(--font-display);color:#fff;font-size:1rem;margin-bottom:.5rem;letter-spacing:1px">Secure SFTP Server</h3>
+  <p style="font-size:.78rem;color:var(--text-dim);line-height:1.7;flex:1">Samba + Pi + ZeroTier mesh — layered authentication, no exposed public ports, encrypted across every hop.</p>
+  <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem"><span class="pill">SAMBA</span><span class="pill p">ZEROTIER</span><span class="pill g">SSH</span></div>
+</a>
+
+<!-- 09 AdGuard -->
+<a href="posts/adguard" class="card green proj-card reveal" data-cat="net" style="text-decoration:none;color:inherit;display:flex;flex-direction:column">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><span class="pill g">NETWORK</span><span style="font-size:.55rem;color:var(--green);letter-spacing:2px">● 24/7</span></div>
+  <svg viewBox="0 0 320 130" style="width:100%;height:auto;margin-bottom:1.2rem;border:1px solid var(--border);background:#02040c">
+    <!-- pi center -->
+    <rect x="130" y="50" width="60" height="30" fill="none" stroke="#00ff88" stroke-width="1"/>
+    <text x="160" y="63" fill="#00ff88" font-size="7" font-family="Orbitron" text-anchor="middle" font-weight="700">ADGUARD</text>
+    <text x="160" y="74" fill="#4a6080" font-size="6" font-family="Share Tech Mono" text-anchor="middle">DNS :53</text>
+    <!-- clients left -->
+    <text x="20" y="40" fill="#00eeff" font-size="6" font-family="Share Tech Mono">[ all devices ]</text>
+    <line x1="80" y1="35" x2="130" y2="60" stroke="#00eeff" stroke-width=".5"/>
+    <line x1="80" y1="65" x2="130" y2="65" stroke="#00eeff" stroke-width=".5"/>
+    <line x1="80" y1="95" x2="130" y2="70" stroke="#00eeff" stroke-width=".5"/>
+    <text x="50" y="65" fill="#00eeff" font-size="6" font-family="Share Tech Mono">→</text>
+    <!-- right: blocked / allowed -->
+    <text x="220" y="40" fill="#ff2d6e" font-size="6" font-family="Share Tech Mono">✗ ads.tracker.com</text>
+    <text x="220" y="55" fill="#ff2d6e" font-size="6" font-family="Share Tech Mono">✗ telemetry.fb</text>
+    <text x="220" y="70" fill="#00ff88" font-size="6" font-family="Share Tech Mono">✓ wikipedia.org</text>
+    <text x="220" y="85" fill="#00ff88" font-size="6" font-family="Share Tech Mono">✓ github.com</text>
+    <line x1="190" y1="58" x2="215" y2="40" stroke="#ff2d6e" stroke-width=".4"/>
+    <line x1="190" y1="62" x2="215" y2="55" stroke="#ff2d6e" stroke-width=".4"/>
+    <line x1="190" y1="68" x2="215" y2="70" stroke="#00ff88" stroke-width=".4"/>
+    <line x1="190" y1="72" x2="215" y2="85" stroke="#00ff88" stroke-width=".4"/>
+    <!-- stats -->
+    <rect x="60" y="105" width="200" height="14" fill="none" stroke="#ffe600" stroke-width=".4"/>
+    <text x="160" y="116" fill="#ffe600" font-size="6" font-family="Share Tech Mono" text-anchor="middle">37% queries blocked · 2.4M DNS/month</text>
+  </svg>
+  <h3 style="font-family:var(--font-display);color:#fff;font-size:1rem;margin-bottom:.5rem;letter-spacing:1px">AdGuard DNS</h3>
+  <p style="font-size:.78rem;color:var(--text-dim);line-height:1.7;flex:1">Network-wide DNS filtering on a Pi — kills ads, trackers, and known malware domains across every device on the LAN.</p>
+  <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem"><span class="pill g">DNS</span><span class="pill">PI ZERO</span><span class="pill y">DOH</span></div>
+</a>
+
+<!-- 10 PiVPN -->
+<a href="posts/pivpn" class="card proj-card reveal" data-cat="net" style="text-decoration:none;color:inherit;display:flex;flex-direction:column">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><span class="pill">NETWORK</span><span style="font-size:.55rem;color:var(--green);letter-spacing:2px">● ENCRYPTED</span></div>
+  <svg viewBox="0 0 320 130" style="width:100%;height:auto;margin-bottom:1.2rem;border:1px solid var(--border);background:#02040c">
+    <!-- client -->
+    <rect x="20" y="50" width="50" height="30" fill="none" stroke="#00eeff" stroke-width=".7"/>
+    <text x="45" y="65" fill="#00eeff" font-size="7" font-family="Share Tech Mono" text-anchor="middle">CLIENT</text>
+    <text x="45" y="76" fill="#4a6080" font-size="5" font-family="Share Tech Mono" text-anchor="middle">phone</text>
+    <!-- tunnel -->
+    <path d="M 70 60 Q 160 30 250 60" fill="none" stroke="#00ff88" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <path d="M 70 70 Q 160 100 250 70" fill="none" stroke="#00ff88" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <text x="160" y="40" fill="#00ff88" font-size="7" font-family="Share Tech Mono" text-anchor="middle" font-weight="700">WIREGUARD</text>
+    <text x="160" y="50" fill="#4a6080" font-size="5" font-family="Share Tech Mono" text-anchor="middle">UDP :51820 · ChaCha20</text>
+    <!-- pi server -->
+    <rect x="250" y="50" width="50" height="30" fill="none" stroke="#a04dff" stroke-width=".7"/>
+    <text x="275" y="65" fill="#a04dff" font-size="7" font-family="Share Tech Mono" text-anchor="middle">PI VPN</text>
+    <text x="275" y="76" fill="#4a6080" font-size="5" font-family="Share Tech Mono" text-anchor="middle">home</text>
+    <!-- stats below -->
+    <text x="160" y="100" fill="#00ff88" font-size="6" font-family="Share Tech Mono" text-anchor="middle">4-MICROSECOND HANDSHAKE · ZERO LOGS</text>
+    <line x1="40" y1="120" x2="280" y2="120" stroke="#00ff88" stroke-width=".3" stroke-dasharray="1 2"/>
+  </svg>
+  <h3 style="font-family:var(--font-display);color:#fff;font-size:1rem;margin-bottom:.5rem;letter-spacing:1px">PiVPN</h3>
+  <p style="font-size:.78rem;color:var(--text-dim);line-height:1.7;flex:1">Self-hosted WireGuard endpoint at home — every device tunnels back through a Pi. No third-party VPN required.</p>
+  <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem"><span class="pill g">WIREGUARD</span><span class="pill p">PI</span><span class="pill">SELF-HOST</span></div>
+</a>
+
+<!-- 11 Wi-Fi Pen-Test Lab -->
+<a href="posts/wifi-lab" class="card mag proj-card reveal" data-cat="lab" style="text-decoration:none;color:inherit;display:flex;flex-direction:column">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><span class="pill m">LAB · LEGAL</span><span style="font-size:.55rem;color:var(--yellow);letter-spacing:2px">● OWN GEAR</span></div>
+  <svg viewBox="0 0 320 130" style="width:100%;height:auto;margin-bottom:1.2rem;border:1px solid var(--border);background:#02040c">
+    <text x="160" y="14" fill="#ff2d6e" font-size="6" font-family="Share Tech Mono" text-anchor="middle">ATTACK MATRIX · SANDBOXED · SELF-OWNED HARDWARE</text>
+    <g font-family="Share Tech Mono" font-size="6.5" text-anchor="middle">
+      <rect x="20" y="30" width="80" height="30" fill="none" stroke="#ff2d6e"/><text x="60" y="44" fill="#ff2d6e" font-size="7">AIRCRACK-NG</text><text x="60" y="55" fill="#4a6080">WPA2 handshake</text>
+      <rect x="120" y="30" width="80" height="30" fill="none" stroke="#ffe600"/><text x="160" y="44" fill="#ffe600" font-size="7">REAVER</text><text x="160" y="55" fill="#4a6080">WPS pin</text>
+      <rect x="220" y="30" width="80" height="30" fill="none" stroke="#a04dff"/><text x="260" y="44" fill="#a04dff" font-size="7">FLUXION</text><text x="260" y="55" fill="#4a6080">evil twin</text>
+      <rect x="20" y="70" width="80" height="30" fill="none" stroke="#00eeff"/><text x="60" y="84" fill="#00eeff" font-size="7">KISMET</text><text x="60" y="95" fill="#4a6080">recon</text>
+      <rect x="120" y="70" width="80" height="30" fill="none" stroke="#00ff88"/><text x="160" y="84" fill="#00ff88" font-size="7">HASHCAT</text><text x="160" y="95" fill="#4a6080">dictionary</text>
+      <rect x="220" y="70" width="80" height="30" fill="none" stroke="#ff8a00"/><text x="260" y="84" fill="#ff8a00" font-size="7">WIFITE2</text><text x="260" y="95" fill="#4a6080">automated</text>
+    </g>
+    <text x="160" y="120" fill="#4a6080" font-size="6" font-family="Share Tech Mono" text-anchor="middle">⚠ ONLY ON HARDWARE I OWN · DOCUMENTED METHODOLOGY</text>
+  </svg>
+  <h3 style="font-family:var(--font-display);color:#fff;font-size:1rem;margin-bottom:.5rem;letter-spacing:1px">Wi-Fi Pen-Test Lab</h3>
+  <p style="font-size:.78rem;color:var(--text-dim);line-height:1.7;flex:1">Aircrack-ng / Reaver / Fluxion methodology against a router I own. Documented attack matrix, no real-world targets.</p>
+  <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem"><span class="pill m">AIRCRACK</span><span class="pill y">REAVER</span><span class="pill p">FLUXION</span></div>
+</a>
+
+<!-- 12 Docker Lab -->
+<a href="posts/docker-lab" class="card green proj-card reveal" data-cat="lab" style="text-decoration:none;color:inherit;display:flex;flex-direction:column">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><span class="pill g">LAB · DOCKER</span><span style="font-size:.55rem;color:var(--green);letter-spacing:2px">● 4 CONTAINERS</span></div>
+  <svg viewBox="0 0 320 130" style="width:100%;height:auto;margin-bottom:1.2rem;border:1px solid var(--border);background:#02040c">
+    <text x="160" y="14" fill="#4a6080" font-size="6" font-family="Share Tech Mono" text-anchor="middle">DOCKER NETWORK · ISOLATED CYBERSEC LAB</text>
+    <!-- bridge network outline -->
+    <rect x="14" y="22" width="292" height="80" fill="none" stroke="#00ff88" stroke-width=".4" stroke-dasharray="3 3"/>
+    <text x="20" y="32" fill="#00ff88" font-size="5" font-family="Share Tech Mono">cyber_net 172.20.0.0/24</text>
+    <g font-family="Share Tech Mono" font-size="6.5" text-anchor="middle">
+      <rect x="22" y="40" width="60" height="50" fill="none" stroke="#00eeff"/><text x="52" y="56" fill="#00eeff" font-size="8" font-weight="700">KALI</text><text x="52" y="70" fill="#4a6080">attacker</text><text x="52" y="82" fill="#4a6080">.10</text>
+      <rect x="92" y="40" width="60" height="50" fill="none" stroke="#ff2d6e"/><text x="122" y="56" fill="#ff2d6e" font-size="8" font-weight="700">DVWA</text><text x="122" y="70" fill="#4a6080">target 1</text><text x="122" y="82" fill="#4a6080">.20</text>
+      <rect x="162" y="40" width="60" height="50" fill="none" stroke="#ffe600"/><text x="192" y="56" fill="#ffe600" font-size="8" font-weight="700">JUICE</text><text x="192" y="70" fill="#4a6080">target 2</text><text x="192" y="82" fill="#4a6080">.30</text>
+      <rect x="232" y="40" width="60" height="50" fill="none" stroke="#a04dff"/><text x="262" y="56" fill="#a04dff" font-size="8" font-weight="700">PI-HOLE</text><text x="262" y="70" fill="#4a6080">DNS</text><text x="262" y="82" fill="#4a6080">.40</text>
+    </g>
+    <text x="160" y="118" fill="#00ff88" font-size="6" font-family="Share Tech Mono" text-anchor="middle">docker compose up · spin up · pwn · spin down</text>
+  </svg>
+  <h3 style="font-family:var(--font-display);color:#fff;font-size:1rem;margin-bottom:.5rem;letter-spacing:1px">Docker Cyber Lab</h3>
+  <p style="font-size:.78rem;color:var(--text-dim);line-height:1.7;flex:1">Kali + DVWA + Juice Shop + Pi-hole containerised. Spin up a complete vulnerable lab in 30 seconds.</p>
+  <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem"><span class="pill g">DOCKER</span><span class="pill m">DVWA</span><span class="pill y">JUICE</span></div>
+</a>
+
+</div>
+</section>
+
+</main>
+<footer>
+  <a href="index" class="footer-logo">SUJIT.CLOUD</a>
+  <ul class="footer-links">
+    <li><a href="mailto:rayaprolusujit10@gmail.com"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg><span>EMAIL</span></a></li>
+    <li><a href="https://github.com/HardwareArchitect" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.34-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.97 10.97 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56C20.21 21.39 23.5 17.07 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg><span>GITHUB</span></a></li>
+    <li><a href="https://www.instagram.com/sujit.sharma_10/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>INSTAGRAM</span></a></li>
+    <li><a href="http://www.youtube.com/@Thenightowl1107" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M23 7.6c-.27-1-1.07-1.8-2.07-2.07C19.1 5 12 5 12 5s-7.1 0-8.93.53C2.07 5.8 1.27 6.6 1 7.6.5 9.43.5 12 .5 12s0 2.57.5 4.4c.27 1 1.07 1.8 2.07 2.07C4.9 19 12 19 12 19s7.1 0 8.93-.53c1-.27 1.8-1.07 2.07-2.07.5-1.83.5-4.4.5-4.4s0-2.57-.5-4.4zM9.5 15.5v-7l6 3.5-6 3.5z"/></svg><span>YOUTUBE</span></a></li>
+  </ul>
+  <div class="footer-copy">© SUJIT.CLOUD · BUILT WITH NO FRAMEWORKS</div>
+</footer>
+<script src="main.js"></script>
+<script>
+document.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', e => {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const f = btn.dataset.filter;
+  document.querySelectorAll('.proj-card').forEach(c => {
+    c.style.display = (f === 'all' || c.dataset.cat === f) ? 'flex' : 'none';
+  });
+}));
+</script>
+</body>
+</html>

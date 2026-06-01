@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RealTimeDefender · Hybrid AI Cyberattack Detection — SUJIT.CLOUD</title>
+<meta name="description" content="Building a hybrid Random Forest + bidirectional LSTM cyberattack detection framework that runs at the network edge.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div id="cursor"></div><div id="cursor-dot"></div>
+<canvas id="matrix-canvas"></canvas>
+<nav>
+  <a href="../index" class="nav-logo">SUJIT<span>.CLOUD</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="../index">HOME</a></li>
+    <li><a href="../about">ABOUT</a></li>
+    <li><a href="../projects">PROJECTS</a></li>
+    <li><a href="../skills">SKILLS</a></li>
+    <li><a href="../labs">LABS</a></li>
+    <li><a href="../live">LIVE</a></li>
+    <li><a href="../blog" class="active">BLOG</a></li>
+    <li><a href="../creative">CREATIVE</a></li>
+    <li><a href="../contact">CONTACT</a></li>
+  </ul>
+  <button class="nav-mobile-btn" id="nav-mobile-btn">[ MENU ]</button>
+</nav>
+
+<article class="article-page">
+  <a href="../blog" class="article-back">← // BACK TO LOGS</a>
+  <div class="article-meta">
+    <span class="am-cat">AI · RESEARCH</span>
+    <span class="am-date">2025 · Q3</span>
+    <span class="am-read">12 MIN READ</span>
+    <span class="am-author">// SUJIT</span>
+  </div>
+  <h1 class="article-title">RealTimeDefender: Catching Attacks at 10,000 Packets per Second</h1>
+  <p class="article-lede">A hybrid Random Forest + bidirectional LSTM detection framework that runs at the network edge — small enough for a Raspberry Pi, fast enough to actually keep up with traffic.</p>
+
+  <!-- HERO SVG -->
+  <svg viewBox="0 0 760 280" style="width:100%;height:auto;border:1px solid var(--border);background:#02040c;margin-bottom:3rem">
+    <defs><linearGradient id="hg1" x1="0" x2="1"><stop offset="0" stop-color="#00eeff"/><stop offset=".5" stop-color="#00ff88"/><stop offset="1" stop-color="#a04dff"/></linearGradient></defs>
+    <text x="380" y="30" fill="url(#hg1)" font-size="22" font-family="Orbitron" font-weight="900" text-anchor="middle" letter-spacing="3">REAL · TIME · DEFENDER</text>
+    <text x="380" y="50" fill="#4a6080" font-size="9" font-family="Share Tech Mono" text-anchor="middle" letter-spacing="2">HYBRID DETECTION ENGINE · v1.4</text>
+    <!-- traffic flow waveform -->
+    <path d="M 40 130 Q 100 100 160 130 T 280 130 T 400 130 T 520 130 T 640 130 T 720 130" fill="none" stroke="#00eeff" stroke-width="1" opacity=".5"/>
+    <path d="M 40 150 Q 100 180 160 150 T 280 150 T 400 150 T 520 150 T 640 150 T 720 150" fill="none" stroke="#00ff88" stroke-width="1" opacity=".5"/>
+    <!-- center boxes -->
+    <g font-family="Share Tech Mono" font-size="9" text-anchor="middle">
+      <rect x="60" y="100" width="100" height="80" fill="rgba(0,238,255,0.04)" stroke="#00eeff"/><text x="110" y="125" fill="#00eeff" font-weight="700">CAPTURE</text><text x="110" y="145" fill="#4a6080" font-size="8">scapy / pcap</text><text x="110" y="160" fill="#4a6080" font-size="8">10k pps</text>
+      <rect x="200" y="100" width="100" height="80" fill="rgba(0,255,136,0.04)" stroke="#00ff88"/><text x="250" y="125" fill="#00ff88" font-weight="700">FEATURES</text><text x="250" y="145" fill="#4a6080" font-size="8">41 dims</text><text x="250" y="160" fill="#4a6080" font-size="8">flow stats</text>
+      <rect x="340" y="80" width="100" height="40" fill="rgba(255,230,0,0.04)" stroke="#ffe600"/><text x="390" y="100" fill="#ffe600" font-weight="700">RF MODEL</text><text x="390" y="113" fill="#4a6080" font-size="7">fast path · 0.4ms</text>
+      <rect x="340" y="160" width="100" height="40" fill="rgba(160,77,255,0.04)" stroke="#a04dff"/><text x="390" y="180" fill="#a04dff" font-weight="700">LSTM ATTN</text><text x="390" y="193" fill="#4a6080" font-size="7">deep path · 8ms</text>
+      <rect x="480" y="100" width="100" height="80" fill="rgba(255,138,0,0.04)" stroke="#ff8a00"/><text x="530" y="125" fill="#ff8a00" font-weight="700">FUSION</text><text x="530" y="145" fill="#4a6080" font-size="8">weighted</text><text x="530" y="160" fill="#4a6080" font-size="8">ensemble</text>
+      <rect x="620" y="100" width="100" height="80" fill="rgba(255,45,110,0.04)" stroke="#ff2d6e"/><text x="670" y="125" fill="#ff2d6e" font-weight="700">VERDICT</text><text x="670" y="145" fill="#4a6080" font-size="8">benign | mal</text><text x="670" y="160" fill="#4a6080" font-size="8">+ confidence</text>
+    </g>
+    <g stroke="#00eeff" stroke-width=".7" fill="none">
+      <line x1="160" y1="140" x2="200" y2="140"/>
+      <line x1="300" y1="130" x2="340" y2="100"/>
+      <line x1="300" y1="150" x2="340" y2="180"/>
+      <line x1="440" y1="100" x2="480" y2="130"/>
+      <line x1="440" y1="180" x2="480" y2="150"/>
+      <line x1="580" y1="140" x2="620" y2="140"/>
+    </g>
+    <text x="380" y="240" fill="#4a6080" font-size="9" font-family="Share Tech Mono" text-anchor="middle">2-PATH HYBRID · OPTIMIZED FOR EDGE INFERENCE · DEPLOYABLE ON RPI 4</text>
+    <line x1="40" y1="260" x2="720" y2="260" stroke="#00eeff" stroke-width=".3" stroke-dasharray="2 4"/>
+  </svg>
+
+  <div class="article-body">
+
+  <p>The premise was simple: most intrusion detection systems are too slow, too cloud-bound, or too expensive for the kind of small-edge networks I actually care about — homelabs, drones, mesh routers. I wanted something that could sit on a Raspberry Pi at the edge and make a verdict on every packet flow before it became a problem.</p>
+
+  <p>What I ended up with was <strong>RealTimeDefender</strong> — a two-path hybrid model that combines the speed of Random Forest with the temporal awareness of a bidirectional LSTM. Here's how it works, what broke along the way, and why I think this architecture is the right shape for edge defense.</p>
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-num">10k</div><div class="stat-label">PACKETS / SEC</div></div>
+    <div class="stat-card g"><div class="stat-num">96.4%</div><div class="stat-label">F1 SCORE</div></div>
+    <div class="stat-card m"><div class="stat-num">8ms</div><div class="stat-label">P99 LATENCY</div></div>
+    <div class="stat-card p"><div class="stat-num">RPI 4</div><div class="stat-label">EDGE TARGET</div></div>
+  </div>
+
+  <h2>The two-path architecture</h2>
+
+  <p>Most ML-based IDS architectures pick one model and ride it to the bottom. Random Forest is fast but stateless — it sees a flow as a vector of statistics and has no idea whether the packet before it was a SYN or an ACK. LSTM is the opposite — beautiful at sequence modeling, but at 8ms per inference on a Pi it falls behind real traffic almost immediately.</p>
+
+  <p>So I built both paths and let them argue.</p>
+
+  <pre class="ascii-header g">
+┌─────────┐    ┌──────────┐    ┌─────────────┐    ┌────────┐
+│ CAPTURE │ →  │ FEATURES │ →  │  RF (fast)  │ →  │ FUSION │
+└─────────┘    └──────────┘    └─────────────┘ ↗  └────────┘
+                    │           ┌─────────────┐  ↗
+                    └─────────→ │ LSTM (deep) │ ↗
+                                └─────────────┘
+  </pre>
+
+  <p>The RF model does the first pass — 0.4ms per flow, looking at 41 statistical features (packet count, byte count, inter-arrival times, TCP flag distributions). It's right ~93% of the time on its own. The LSTM picks up the remaining ambiguous flows and reads them as sequences with attention — the way a security analyst would mentally replay the conversation.</p>
+
+  <div class="callout">
+    <strong>// design note —</strong> The fusion step is weighted by RF's confidence. If RF returns a verdict at &gt;0.92 confidence, we trust it and skip the LSTM. Below that threshold, the LSTM gets to weigh in. This <em>halves</em> the average inference cost without measurably hurting accuracy.
+  </div>
+
+  <h2>Feature extraction — what actually mattered</h2>
+
+  <p>I started with the full CICIDS2017 feature set (78 columns) and trimmed aggressively. Anything with high collinearity got cut. Anything that needed the entire flow to compute (and therefore couldn't run incrementally) got cut. What was left:</p>
+
+  <table class="spec-table">
+    <tr><td>Flow duration</td><td>microseconds, log-scaled</td></tr>
+    <tr><td>Packet count fwd/bwd</td><td>asymmetry signals scans</td></tr>
+    <tr><td>Mean / std / min / max IAT</td><td>inter-arrival times</td></tr>
+    <tr><td>TCP flag counts</td><td>SYN/ACK/RST/PSH/URG/FIN</td></tr>
+    <tr><td>Payload entropy</td><td>encrypted vs plaintext signal</td></tr>
+    <tr><td>Pkt size mean/std</td><td>bursts vs steady streams</td></tr>
+  </table>
+
+  <p>Entropy was the one that surprised me. It correlated more strongly with malicious traffic than I expected — partly because exfiltration tools love to use TLS over non-standard ports, but also because some C2 channels deliberately pad payloads with random data and the entropy ends up looking <em>too</em> random.</p>
+
+  <h2>The LSTM: why bidirectional, and why attention</h2>
+
+  <p>A unidirectional LSTM sees the past but not the future. For a real-time IDS that's actually fine — we don't <em>have</em> the future yet. But during training, we have entire flows captured, and a bidirectional pass during training lets the model learn richer representations of what malicious flows actually look like. At inference time we run only the forward pass.</p>
+
+  <pre><code><span class="k">class</span> <span class="c">DefenderLSTM</span>(nn.Module):
+    <span class="k">def</span> <span class="n">__init__</span>(self, input_dim=41, hidden=64):
+        super().__init__()
+        self.bilstm = nn.LSTM(input_dim, hidden, batch_first=<span class="v">True</span>, bidirectional=<span class="v">True</span>)
+        self.attn   = nn.MultiheadAttention(hidden*<span class="v">2</span>, num_heads=<span class="v">4</span>, batch_first=<span class="v">True</span>)
+        self.fc     = nn.Linear(hidden*<span class="v">2</span>, <span class="v">2</span>)
+
+    <span class="k">def</span> <span class="n">forward</span>(self, x):
+        h, _    = self.bilstm(x)            <span class="s"># [B, T, 2H]</span>
+        a, _    = self.attn(h, h, h)        <span class="s"># self-attention over time</span>
+        pooled  = a.mean(dim=<span class="v">1</span>)
+        <span class="k">return</span> self.fc(pooled)
+</code></pre>
+
+  <p>Attention was the difference between a model that worked on the dataset and a model that worked in production. Without it, the LSTM was equally weighted across every timestep — which meant a 200-packet flow with one suspicious packet at position 47 got drowned out. Self-attention let the model focus on the few critical timesteps that actually carried the signal.</p>
+
+  <blockquote>The whole project pivoted the day I added attention. F1 went from 0.84 to 0.96 on the same data. That's not a tuning improvement — that's the model finally seeing what was always there.</blockquote>
+
+  <h2>Edge deployment: making it fit</h2>
+
+  <p>The trained PyTorch model was 38 MB. The Pi 4 has 4GB of RAM, but the rest of the stack — packet capture, feature extraction, fusion, the FastAPI server I expose verdicts on — needed room too. So I quantized.</p>
+
+  <svg viewBox="0 0 720 200" class="diagram" style="width:100%;height:auto;border:1px solid var(--border);background:#02040c;margin:2rem 0">
+    <text x="360" y="22" fill="#00eeff" font-size="11" font-family="Orbitron" text-anchor="middle" letter-spacing="2" font-weight="700">QUANTIZATION PASS</text>
+    <g font-family="Share Tech Mono" font-size="10" text-anchor="middle">
+      <rect x="40" y="50" width="120" height="60" fill="rgba(255,45,110,0.06)" stroke="#ff2d6e"/><text x="100" y="75" fill="#ff2d6e">FP32 BASELINE</text><text x="100" y="92" fill="#4a6080" font-size="9">38 MB · 8.0ms</text>
+      <rect x="200" y="50" width="120" height="60" fill="rgba(255,138,0,0.06)" stroke="#ff8a00"/><text x="260" y="75" fill="#ff8a00">FP16</text><text x="260" y="92" fill="#4a6080" font-size="9">19 MB · 5.2ms</text>
+      <rect x="360" y="50" width="120" height="60" fill="rgba(255,230,0,0.06)" stroke="#ffe600"/><text x="420" y="75" fill="#ffe600">INT8 DYNAMIC</text><text x="420" y="92" fill="#4a6080" font-size="9">10 MB · 2.8ms</text>
+      <rect x="520" y="50" width="120" height="60" fill="rgba(0,255,136,0.06)" stroke="#00ff88"/><text x="580" y="75" fill="#00ff88">INT8 STATIC</text><text x="580" y="92" fill="#4a6080" font-size="9">9 MB · 1.9ms</text>
+    </g>
+    <g stroke="#00eeff" stroke-width=".7" fill="none" marker-end="url(#a)">
+      <line x1="160" y1="80" x2="200" y2="80"/>
+      <line x1="320" y1="80" x2="360" y2="80"/>
+      <line x1="480" y1="80" x2="520" y2="80"/>
+    </g>
+    <text x="360" y="150" fill="#00ff88" font-size="10" font-family="Share Tech Mono" text-anchor="middle">FINAL: INT8 STATIC · 76% SIZE REDUCTION · 4× FASTER · -0.3% F1</text>
+    <line x1="40" y1="170" x2="680" y2="170" stroke="#00ff88" stroke-width=".3" stroke-dasharray="2 4"/>
+    <text x="360" y="187" fill="#4a6080" font-size="9" font-family="Share Tech Mono" text-anchor="middle">PyTorch · torch.quantization · calibration on holdout set</text>
+  </svg>
+
+  <div class="callout tip">
+    <strong>// what worked —</strong> Static INT8 quantization with calibration on a holdout set lost only 0.3% F1 and made the model 4× faster. Dynamic INT8 was easier to deploy but cost twice as much latency. If you have a representative dataset, always calibrate.
+  </div>
+
+  <h2>Where it falls down</h2>
+
+  <p>I want to be honest about this. RealTimeDefender is good at flooding-style attacks, scans, brute force, and most botnet patterns it's been trained on. It's <em>not</em> good at zero-days that look statistically benign — slow data exfiltration, low-and-slow C2 beacons, anything that hides inside legitimate traffic timing distributions. That's a fundamentally hard problem for any model trained on labeled data.</p>
+
+  <p>The next iteration is going to layer an unsupervised autoencoder on top, looking for flows that don't match <em>any</em> of the learned patterns. The hybrid model handles known threats; the autoencoder catches the things we've never seen.</p>
+
+  <h2>Repo & next steps</h2>
+
+  <p>The training pipeline, the deployment scripts for Pi, and the FastAPI inference service all live in the same monorepo. Some immediate plans:</p>
+
+  <ul style="padding-left:1.5rem;color:var(--text);font-family:var(--font-body);font-size:1.05rem;line-height:1.85">
+    <li>Drop in the autoencoder for unknown-pattern detection</li>
+    <li>Move feature extraction to AF_PACKET for kernel-level capture</li>
+    <li>Test against my <a href="wifi-lab">Wi-Fi pen-test lab</a> traffic for end-to-end validation</li>
+    <li>Pair it with <a href="patchpilot">PatchPilot</a> for detect-and-patch automation</li>
+  </ul>
+
+  </div>
+
+  <hr class="hr">
+  <h3 style="font-family:var(--font-display);font-size:.8rem;letter-spacing:3px;color:var(--cyan);margin-bottom:1rem">// RELATED LOGS</h3>
+  <div class="related-grid">
+    <a href="patchpilot" class="related-card"><div class="rc-cat">AI · AGENTS</div><div class="rc-title">PatchPilot: Multi-Agent AI for Vuln Remediation</div></a>
+    <a href="airguard" class="related-card"><div class="rc-cat">AI · DRONE</div><div class="rc-title">AirGuard: Vehicle Classification From the Sky</div></a>
+    <a href="docker-lab" class="related-card"><div class="rc-cat">LAB</div><div class="rc-title">Docker Cybersec Lab in 30 Seconds</div></a>
+  </div>
+</article>
+
+<footer>
+  <a href="../index" class="footer-logo">SUJIT.CLOUD</a>
+  <ul class="footer-links">
+    <li><a href="mailto:rayaprolusujit10@gmail.com"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg><span>EMAIL</span></a></li>
+    <li><a href="https://github.com/HardwareArchitect" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.34-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.97 10.97 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56C20.21 21.39 23.5 17.07 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg><span>GITHUB</span></a></li>
+    <li><a href="https://www.instagram.com/sujit.sharma_10/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>INSTAGRAM</span></a></li>
+    <li><a href="http://www.youtube.com/@Thenightowl1107" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M23 7.6c-.27-1-1.07-1.8-2.07-2.07C19.1 5 12 5 12 5s-7.1 0-8.93.53C2.07 5.8 1.27 6.6 1 7.6.5 9.43.5 12 .5 12s0 2.57.5 4.4c.27 1 1.07 1.8 2.07 2.07C4.9 19 12 19 12 19s7.1 0 8.93-.53c1-.27 1.8-1.07 2.07-2.07.5-1.83.5-4.4.5-4.4s0-2.57-.5-4.4zM9.5 15.5v-7l6 3.5-6 3.5z"/></svg><span>YOUTUBE</span></a></li>
+  </ul>
+  <div class="footer-copy">© SUJIT.CLOUD · BUILT WITH NO FRAMEWORKS</div>
+</footer>
+<script src="../main.js"></script>
+</body>
+</html>

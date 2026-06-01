@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure SFTP Server · Pi + Samba + ZeroTier — SUJIT.CLOUD</title>
+<meta name="description" content="A self-hosted SFTP/Samba file server on a Raspberry Pi with zero public ports, accessible only through a ZeroTier mesh.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div id="cursor"></div><div id="cursor-dot"></div>
+<canvas id="matrix-canvas"></canvas>
+<nav>
+  <a href="../index" class="nav-logo">SUJIT<span>.CLOUD</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="../index">HOME</a></li>
+    <li><a href="../about">ABOUT</a></li>
+    <li><a href="../projects">PROJECTS</a></li>
+    <li><a href="../skills">SKILLS</a></li>
+    <li><a href="../labs">LABS</a></li>
+    <li><a href="../live">LIVE</a></li>
+    <li><a href="../blog" class="active">BLOG</a></li>
+    <li><a href="../creative">CREATIVE</a></li>
+    <li><a href="../contact">CONTACT</a></li>
+  </ul>
+  <button class="nav-mobile-btn" id="nav-mobile-btn">[ MENU ]</button>
+</nav>
+
+<article class="article-page">
+  <a href="../blog" class="article-back">← // BACK TO LOGS</a>
+  <div class="article-meta">
+    <span class="am-cat g">NETWORK</span>
+    <span class="am-date">2025 · Q3</span>
+    <span class="am-read">9 MIN READ</span>
+    <span class="am-author">// SUJIT</span>
+  </div>
+  <h1 class="article-title">A File Server With Zero Public Ports</h1>
+  <p class="article-lede">Pi + Samba + SFTP, exposed only through a ZeroTier mesh. No port forwarding, no internet-facing services, layered auth at every step.</p>
+    <svg viewBox="0 0 760 280" style="width:100%;height:auto;border:1px solid var(--border);background:#02040c;margin-bottom:3rem">
+    <defs><linearGradient id="hgs1" x1="0" x2="1"><stop offset="0" stop-color="#00ff88"/><stop offset="1" stop-color="#00eeff"/></linearGradient></defs>
+    <text x="380" y="32" fill="url(#hgs1)" font-size="22" font-family="Orbitron" font-weight="900" text-anchor="middle" letter-spacing="3">SECURE · SFTP · SERVER</text>
+    <text x="380" y="52" fill="#4a6080" font-size="9" font-family="Share Tech Mono" text-anchor="middle" letter-spacing="2">PI · SAMBA · ZEROTIER · NO PUBLIC PORTS</text>
+    <g font-family="Share Tech Mono" font-size="9" text-anchor="middle">
+      <rect x="40" y="100" width="140" height="100" fill="rgba(0,238,255,0.05)" stroke="#00eeff"/>
+      <text x="110" y="125" fill="#00eeff" font-weight="700">CLIENT (LAPTOP)</text>
+      <text x="110" y="148" fill="#b8ccec" font-size="8">ZeroTier 1.x</text>
+      <text x="110" y="162" fill="#b8ccec" font-size="8">key-only auth</text>
+      <text x="110" y="178" fill="#b8ccec" font-size="8">no shared net</text>
+      <rect x="220" y="80" width="160" height="60" fill="rgba(160,77,255,0.06)" stroke="#a04dff"/>
+      <text x="300" y="103" fill="#a04dff" font-weight="700">ZEROTIER MESH</text>
+      <text x="300" y="120" fill="#4a6080" font-size="8">P2P · UDP/9993</text>
+      <text x="300" y="132" fill="#4a6080" font-size="7">10.144.0.0/24</text>
+      <rect x="220" y="160" width="160" height="60" fill="rgba(255,230,0,0.06)" stroke="#ffe600"/>
+      <text x="300" y="185" fill="#ffe600" font-weight="700">FAIL2BAN · UFW</text>
+      <text x="300" y="202" fill="#4a6080" font-size="8">layered auth gate</text>
+      <rect x="430" y="100" width="160" height="100" fill="rgba(0,255,136,0.05)" stroke="#00ff88"/>
+      <text x="510" y="125" fill="#00ff88" font-weight="700">PI · SAMBA + SFTP</text>
+      <text x="510" y="148" fill="#b8ccec" font-size="8">private LAN only</text>
+      <text x="510" y="162" fill="#b8ccec" font-size="8">no internet ports</text>
+      <text x="510" y="178" fill="#b8ccec" font-size="8">chrooted shares</text>
+      <rect x="630" y="120" width="90" height="60" fill="rgba(255,138,0,0.05)" stroke="#ff8a00"/>
+      <text x="675" y="143" fill="#ff8a00" font-weight="700">USB DRIVE</text>
+      <text x="675" y="160" fill="#4a6080" font-size="8">2TB · ext4</text>
+    </g>
+    <g stroke="#00eeff" stroke-width=".7" fill="none">
+      <line x1="180" y1="150" x2="220" y2="110"/>
+      <line x1="380" y1="110" x2="430" y2="150"/>
+      <line x1="380" y1="190" x2="430" y2="150" stroke="#ffe600"/>
+      <line x1="590" y1="150" x2="630" y2="150"/>
+    </g>
+    <text x="380" y="265" fill="#4a6080" font-size="9" font-family="Share Tech Mono" text-anchor="middle">ZERO PORTS EXPOSED · MESH-ONLY ACCESS · KEY-ONLY AUTH · FAIL2BAN BACKSTOP</text>
+  </svg>
+  <div class="article-body">
+  <p>The most boring threat model wins. I needed a place to drop large files between machines, sometimes between countries, without trusting Google Drive, Dropbox, or whatever else routes my data through someone else's server first. The whole project is built around a single idea: <strong>nothing on the internet can talk to this machine.</strong></p>
+
+  <div class="stats-grid">
+    <div class="stat-card g"><div class="stat-num">0</div><div class="stat-label">PUBLIC PORTS</div></div>
+    <div class="stat-card"><div class="stat-num">SFTP</div><div class="stat-label">+ SAMBA SHARES</div></div>
+    <div class="stat-card p"><div class="stat-num">ZT</div><div class="stat-label">ZEROTIER MESH</div></div>
+    <div class="stat-card y"><div class="stat-num">2 TB</div><div class="stat-label">USB STORAGE</div></div>
+  </div>
+
+  <h2>Why ZeroTier instead of port-forwarding</h2>
+
+  <p>The classic approach is "open port 22 on the router, change the default port, fail2ban for brute force." It works, technically. It also leaves you exposed to every internet-wide scanner that has ever existed, and the ssh CVE drumbeat means there's always a chance the next zero-day will land before your patch does.</p>
+
+  <p>ZeroTier flips this. The Pi joins a private mesh network. The mesh has its own private subnet (10.144.0.0/24). The Pi has no incoming firewall rules from the public internet at all. The only way to reach it is to first authenticate to the ZeroTier mesh — which itself uses elliptic-curve keys, not passwords.</p>
+
+  <pre class="ascii-header g">
+[ AUTH LAYERS ]
+  layer 1 → ZeroTier mesh    (curve25519 device key)
+  layer 2 → ZT network ACL   (admin must approve device)
+  layer 3 → UFW              (only allow ZT subnet to 22/445)
+  layer 4 → SSH key auth     (no passwords, ed25519)
+  layer 5 → fail2ban         (catch anything weird anyway)
+  </pre>
+
+  <h2>Samba + SFTP, both behind the mesh</h2>
+
+  <p>SFTP is what I use from Linux/macOS — fast, scriptable, works with rsync. Samba is what I use from a Windows machine when I want to drag-and-drop. Both run on the same Pi, both are bound to the ZeroTier interface only, both refuse to accept connections from the LAN or the internet.</p>
+
+  <pre><code><span class="c"># /etc/samba/smb.conf — bind to ZT interface only</span>
+[global]
+   interfaces      = lo zt+
+   bind interfaces only = yes
+   server min protocol = SMB3
+   client min protocol = SMB3
+   <span class="c"># SMB3 is the floor — no SMB1/2 ever</span>
+</code></pre>
+
+  <div class="callout">
+    <div class="callout-label">why bind to ZT only</div>
+    <p>If I was ever to plug the Pi into a coffee shop network or a relative's router, I do not want it to start serving SMB to that LAN. Binding to the ZeroTier interface only means the moment the Pi is off the mesh, it serves nothing. Defense in depth.</p>
+  </div>
+
+  <h2>Chrooted SFTP shares</h2>
+
+  <p>Each user has an account. Each account is jailed to a directory. They can't see other users' files. They can't escape the share into the rest of the filesystem. Standard <code>Match User</code> and <code>ChrootDirectory</code> from sshd_config — nothing exotic, just enforced.</p>
+
+  <pre><code><span class="c"># /etc/ssh/sshd_config</span>
+<span class="k">Match</span> User sujit
+    <span class="k">ChrootDirectory</span>     /srv/shares/sujit
+    <span class="k">ForceCommand</span>        internal-sftp
+    <span class="k">AllowTcpForwarding</span>  no
+    <span class="k">X11Forwarding</span>       no
+    <span class="k">PasswordAuthentication</span> no
+</code></pre>
+
+  <h2>The 2TB USB drive trick</h2>
+
+  <p>The Pi has a 32GB SD card. Not enough. The 2TB external USB drive is mounted at <code>/srv/shares</code> with <code>noexec</code>, <code>nosuid</code>, and <code>nodev</code> — meaning even if a user uploads a malicious binary it can't execute from the share. The drive is encrypted with LUKS so if it ever walks away physically, it's a brick.</p>
+
+  <blockquote>Most "self-hosted file servers" you see online are basically NextCloud with port 443 open to the world. That works until it doesn't — and when it doesn't, the failure mode is everything you have. ZeroTier turns "everything I have" into "everything I have, behind two layers of crypto and an admin-approved device list."</blockquote>
+
+  <h2>Reality check</h2>
+
+  <p>This setup is not zero-trust. ZeroTier itself is a third-party service and if their root infrastructure was compromised, mesh members could in theory be impersonated. For the threat model I'm operating under (keep my files off cloud providers, prevent random internet scans from being able to even <em>try</em> to break in), it's the right balance.</p>
+  </div>
+  <hr class="hr">
+  <h3 style="font-family:var(--font-display);font-size:.8rem;letter-spacing:3px;color:var(--cyan);margin-bottom:1rem">// RELATED LOGS</h3>
+  <div class="related-grid">
+    <a href="pivpn" class="related-card"><div class="rc-cat">NETWORK</div><div class="rc-title">PiVPN: WireGuard on a Pi</div></a>
+    <a href="adguard" class="related-card"><div class="rc-cat">NETWORK</div><div class="rc-title">AdGuard Network-Wide DNS Filter</div></a>
+    <a href="openwrt-travel-router" class="related-card"><div class="rc-cat">HARDWARE</div><div class="rc-title">OpenWRT Pi Travel Router</div></a>
+  </div>
+</article>
+
+<footer>
+  <a href="../index" class="footer-logo">SUJIT.CLOUD</a>
+  <ul class="footer-links">
+    <li><a href="mailto:rayaprolusujit10@gmail.com"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg><span>EMAIL</span></a></li>
+    <li><a href="https://github.com/HardwareArchitect" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.34-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.97 10.97 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56C20.21 21.39 23.5 17.07 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg><span>GITHUB</span></a></li>
+    <li><a href="https://www.instagram.com/sujit.sharma_10/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>INSTAGRAM</span></a></li>
+    <li><a href="http://www.youtube.com/@Thenightowl1107" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M23 7.6c-.27-1-1.07-1.8-2.07-2.07C19.1 5 12 5 12 5s-7.1 0-8.93.53C2.07 5.8 1.27 6.6 1 7.6.5 9.43.5 12 .5 12s0 2.57.5 4.4c.27 1 1.07 1.8 2.07 2.07C4.9 19 12 19 12 19s7.1 0 8.93-.53c1-.27 1.8-1.07 2.07-2.07.5-1.83.5-4.4.5-4.4s0-2.57-.5-4.4zM9.5 15.5v-7l6 3.5-6 3.5z"/></svg><span>YOUTUBE</span></a></li>
+  </ul>
+  <div class="footer-copy">© SUJIT.CLOUD · BUILT WITH NO FRAMEWORKS</div>
+</footer>
+<script src="../main.js"></script>
+</body>
+</html>

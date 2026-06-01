@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AdGuard Home · Network-Wide DNS Filtering — SUJIT.CLOUD</title>
+<meta name="description" content="A Pi-based AdGuard Home setup that blocks ads, trackers, and malware for every device on the network — without per-device configuration.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div id="cursor"></div><div id="cursor-dot"></div>
+<canvas id="matrix-canvas"></canvas>
+<nav>
+  <a href="../index" class="nav-logo">SUJIT<span>.CLOUD</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="../index">HOME</a></li>
+    <li><a href="../about">ABOUT</a></li>
+    <li><a href="../projects">PROJECTS</a></li>
+    <li><a href="../skills">SKILLS</a></li>
+    <li><a href="../labs">LABS</a></li>
+    <li><a href="../live">LIVE</a></li>
+    <li><a href="../blog" class="active">BLOG</a></li>
+    <li><a href="../creative">CREATIVE</a></li>
+    <li><a href="../contact">CONTACT</a></li>
+  </ul>
+  <button class="nav-mobile-btn" id="nav-mobile-btn">[ MENU ]</button>
+</nav>
+
+<article class="article-page">
+  <a href="../blog" class="article-back">← // BACK TO LOGS</a>
+  <div class="article-meta">
+    <span class="am-cat m">NETWORK</span>
+    <span class="am-date">2025 · Q1</span>
+    <span class="am-read">8 MIN READ</span>
+    <span class="am-author">// SUJIT</span>
+  </div>
+  <h1 class="article-title">AdGuard Home, or: Watching My TV Phone Home</h1>
+  <p class="article-lede">Network-wide DNS filtering on a Pi 4. Blocking 28% of all queries, encrypted upstream, accidentally turned into a free intrusion detector.</p>
+    <svg viewBox="0 0 760 280" style="width:100%;height:auto;border:1px solid var(--border);background:#02040c;margin-bottom:3rem">
+    <defs><linearGradient id="hga1" x1="0" x2="1"><stop offset="0" stop-color="#ff2d6e"/><stop offset="1" stop-color="#ff8a00"/></linearGradient></defs>
+    <text x="380" y="32" fill="url(#hga1)" font-size="22" font-family="Orbitron" font-weight="900" text-anchor="middle" letter-spacing="3">AD · GUARD · NETWORK</text>
+    <text x="380" y="52" fill="#4a6080" font-size="9" font-family="Share Tech Mono" text-anchor="middle" letter-spacing="2">DNS-LEVEL FILTERING · MALWARE PROTECTION</text>
+    <g font-family="Share Tech Mono" font-size="9" text-anchor="middle">
+      <rect x="40" y="100" width="120" height="120" fill="rgba(0,238,255,0.04)" stroke="#00eeff"/>
+      <text x="100" y="125" fill="#00eeff" font-weight="700">DEVICES</text>
+      <text x="100" y="148" fill="#b8ccec" font-size="8">phones · laptops</text>
+      <text x="100" y="162" fill="#b8ccec" font-size="8">tv · iot</text>
+      <text x="100" y="178" fill="#b8ccec" font-size="8">no apps needed</text>
+      <text x="100" y="200" fill="#4a6080" font-size="7">DNS → router</text>
+      <rect x="200" y="100" width="160" height="120" fill="rgba(255,230,0,0.05)" stroke="#ffe600"/>
+      <text x="280" y="125" fill="#ffe600" font-weight="700">ROUTER</text>
+      <text x="280" y="148" fill="#b8ccec" font-size="8">dhcp · advertises</text>
+      <text x="280" y="162" fill="#b8ccec" font-size="8">AdGuard as DNS</text>
+      <text x="280" y="178" fill="#b8ccec" font-size="8">192.168.1.2</text>
+      <rect x="400" y="100" width="160" height="120" fill="rgba(255,45,110,0.06)" stroke="#ff2d6e"/>
+      <text x="480" y="125" fill="#ff2d6e" font-weight="700">ADGUARD HOME</text>
+      <text x="480" y="148" fill="#b8ccec" font-size="8">on Pi · :53 :3000</text>
+      <text x="480" y="162" fill="#b8ccec" font-size="8">block · log · stats</text>
+      <text x="480" y="178" fill="#b8ccec" font-size="8">DoH upstream</text>
+      <rect x="600" y="100" width="120" height="120" fill="rgba(0,255,136,0.05)" stroke="#00ff88"/>
+      <text x="660" y="125" fill="#00ff88" font-weight="700">UPSTREAM</text>
+      <text x="660" y="148" fill="#b8ccec" font-size="8">cloudflare</text>
+      <text x="660" y="162" fill="#b8ccec" font-size="8">over HTTPS</text>
+      <text x="660" y="178" fill="#b8ccec" font-size="8">no isp logging</text>
+    </g>
+    <g stroke="#00eeff" stroke-width=".7" fill="none">
+      <line x1="160" y1="160" x2="200" y2="160"/>
+      <line x1="360" y1="160" x2="400" y2="160"/>
+      <line x1="560" y1="160" x2="600" y2="160" stroke="#00ff88"/>
+    </g>
+    <text x="380" y="265" fill="#4a6080" font-size="9" font-family="Share Tech Mono" text-anchor="middle">EVERY DNS QUERY ON THE NETWORK PASSES HERE · BLOCKLISTS APPLIED IN MICROSECONDS</text>
+  </svg>
+  <div class="article-body">
+  <p>The thing nobody tells you when you set up a Pi-hole or AdGuard for the first time is how much of the internet is just <em>tracking</em>. Run it for 24 hours, look at the logs. The number of DNS queries from your "smart" TV to telemetry endpoints is genuinely insulting.</p>
+
+  <div class="stats-grid">
+    <div class="stat-card m"><div class="stat-num">28%</div><div class="stat-label">QUERIES BLOCKED</div></div>
+    <div class="stat-card y"><div class="stat-num">~2 M</div><div class="stat-label">BLOCKLIST SIZE</div></div>
+    <div class="stat-card g"><div class="stat-num">DoH</div><div class="stat-label">UPSTREAM ENCRYPTED</div></div>
+    <div class="stat-card"><div class="stat-num">PI 4</div><div class="stat-label">~3% CPU IDLE</div></div>
+  </div>
+
+  <h2>Why DNS-level beats per-device blocking</h2>
+
+  <p>uBlock on a browser is great. It does nothing for the smart fridge that talks to four ad networks before breakfast. DNS-level blocking happens before any device makes a connection — at the resolver step. Block <code>graph.facebook.com</code> at the DNS layer and every app on every device on the network silently fails to phone home.</p>
+
+  <p>The other win: you don't have to install anything on the device itself. Phones, TVs, console, IoT — all of them just resolve through the same upstream and get the same blocklist applied. No per-device extension, no jailbreak required.</p>
+
+  <h2>The setup</h2>
+
+  <p>AdGuard Home runs in a Docker container on a Pi 4. Port 53 (DNS) bound to all interfaces; port 3000 (admin UI) bound to localhost only and exposed via SSH tunnel when I need it. The router's DHCP server hands out the Pi as the primary DNS for every connecting device.</p>
+
+  <pre><code><span class="c"># docker-compose.yml</span>
+services:
+  adguard:
+    image: adguard/adguardhome:latest
+    container_name: adguard
+    ports:
+      - <span class="s">"53:53/tcp"</span>
+      - <span class="s">"53:53/udp"</span>
+      - <span class="s">"127.0.0.1:3000:3000/tcp"</span>
+    volumes:
+      - ./conf:/opt/adguardhome/conf
+      - ./data:/opt/adguardhome/work
+    restart: unless-stopped
+</code></pre>
+
+  <h2>Blocklists I actually use</h2>
+
+  <table class="spec-table">
+    <tr><td>OISD Big</td><td>~1.4M domains · ad + tracker base layer</td></tr>
+    <tr><td>HaGeZi Pro++</td><td>aggressive · catches mobile telemetry</td></tr>
+    <tr><td>1Hosts (Pro)</td><td>cross-list dedup · maintained well</td></tr>
+    <tr><td>NoCoin</td><td>cryptojacking domains</td></tr>
+    <tr><td>StevenBlack Hosts</td><td>fakenews + gambling extensions</td></tr>
+    <tr><td>Custom local</td><td>my own additions, e.g. specific TV brand telemetry</td></tr>
+  </table>
+
+  <p>Combined deduplicated list ends up around 2 million domains. AdGuard handles this in a hash table; resolution latency is microseconds compared to the network round-trip to the upstream resolver. You will not feel it.</p>
+
+  <h2>DoH upstream</h2>
+
+  <p>Blocking ads at the DNS layer is half the win. The other half is making sure my ISP doesn't see the unblocked queries. AdGuard upstream is set to <code>https://cloudflare-dns.com/dns-query</code> over DNS-over-HTTPS. The ISP sees encrypted traffic to Cloudflare; nothing in the clear.</p>
+
+  <div class="callout tip">
+    <div class="callout-label">accidental tripwire</div>
+    <p>The query log is also a free intrusion detector. If a device on your LAN suddenly starts making DNS requests to <code>n7d8s9.ddns-something-suspicious.tk</code> at 3am, you have an answer to a question you didn't know to ask. I've caught one IoT device this way that turned out to be in a botnet.</p>
+  </div>
+
+  <h2>What breaks</h2>
+
+  <p>Be honest about this. AdGuard breaks things sometimes. App stores occasionally use the same CDN as ad networks. Some banking apps refuse to work without telemetry. The right answer is per-client overrides — my phone has a relaxed list, the TV has the strictest. AdGuard supports that natively via client identification by IP.</p>
+
+  <blockquote>Once you watch your own DNS logs for a week, you stop being able to use the internet without DNS filtering. The amount of background telemetry on a "normal" home network is staggering.</blockquote>
+
+  <h2>Stack with PiVPN</h2>
+
+  <p>I run AdGuard alongside <a href="pivpn">PiVPN</a> on the same Pi. When I'm off-network on my phone, I tunnel home and still resolve through AdGuard — so the blocklist follows me. It's a small thing that took ten minutes to set up and I'd miss it daily if it broke.</p>
+  </div>
+  <hr class="hr">
+  <h3 style="font-family:var(--font-display);font-size:.8rem;letter-spacing:3px;color:var(--cyan);margin-bottom:1rem">// RELATED LOGS</h3>
+  <div class="related-grid">
+    <a href="pivpn" class="related-card"><div class="rc-cat">NETWORK</div><div class="rc-title">PiVPN: WireGuard Self-Hosted</div></a>
+    <a href="sftp-server" class="related-card"><div class="rc-cat">NETWORK</div><div class="rc-title">SFTP Server With Zero Public Ports</div></a>
+    <a href="openwrt-travel-router" class="related-card"><div class="rc-cat">HARDWARE</div><div class="rc-title">OpenWRT Pi Travel Router</div></a>
+  </div>
+</article>
+
+<footer>
+  <a href="../index" class="footer-logo">SUJIT.CLOUD</a>
+  <ul class="footer-links">
+    <li><a href="mailto:rayaprolusujit10@gmail.com"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg><span>EMAIL</span></a></li>
+    <li><a href="https://github.com/HardwareArchitect" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.34-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.97 10.97 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56C20.21 21.39 23.5 17.07 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg><span>GITHUB</span></a></li>
+    <li><a href="https://www.instagram.com/sujit.sharma_10/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>INSTAGRAM</span></a></li>
+    <li><a href="http://www.youtube.com/@Thenightowl1107" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M23 7.6c-.27-1-1.07-1.8-2.07-2.07C19.1 5 12 5 12 5s-7.1 0-8.93.53C2.07 5.8 1.27 6.6 1 7.6.5 9.43.5 12 .5 12s0 2.57.5 4.4c.27 1 1.07 1.8 2.07 2.07C4.9 19 12 19 12 19s7.1 0 8.93-.53c1-.27 1.8-1.07 2.07-2.07.5-1.83.5-4.4.5-4.4s0-2.57-.5-4.4zM9.5 15.5v-7l6 3.5-6 3.5z"/></svg><span>YOUTUBE</span></a></li>
+  </ul>
+  <div class="footer-copy">© SUJIT.CLOUD · BUILT WITH NO FRAMEWORKS</div>
+</footer>
+<script src="../main.js"></script>
+</body>
+</html>

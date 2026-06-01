@@ -1,0 +1,24 @@
+# 301 redirects from .html URLs to clean URLs (matches old .htaccess behavior)
+/about.html /about 301
+/apps/files.html /apps/files 301
+/apps/linkguard.html /apps/linkguard 301
+/apps/patchpilot.html /apps/patchpilot 301
+/blog.html /blog 301
+/contact.html /contact 301
+/creative.html /creative 301
+/labs.html /labs 301
+/live.html /live 301
+/posts/adguard.html /posts/adguard 301
+/posts/airguard.html /posts/airguard 301
+/posts/docker-lab.html /posts/docker-lab 301
+/posts/esp32-marauder.html /posts/esp32-marauder 301
+/posts/hackers-backpack.html /posts/hackers-backpack 301
+/posts/openwrt-travel-router.html /posts/openwrt-travel-router 301
+/posts/patchpilot.html /posts/patchpilot 301
+/posts/pi-mini-projects.html /posts/pi-mini-projects 301
+/posts/pivpn.html /posts/pivpn 301
+/posts/realtimedefender.html /posts/realtimedefender 301
+/posts/sftp-server.html /posts/sftp-server 301
+/posts/wifi-lab.html /posts/wifi-lab 301
+/projects.html /projects 301
+/skills.html /skills 301

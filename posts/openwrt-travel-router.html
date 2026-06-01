@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenWRT Travel Router · Pi-Based — SUJIT.CLOUD</title>
+<meta name="description" content="A Raspberry Pi running OpenWRT as a portable travel router with WireGuard tunneling and DNS-level ad-blocking.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div id="cursor"></div><div id="cursor-dot"></div>
+<canvas id="matrix-canvas"></canvas>
+<nav>
+  <a href="../index" class="nav-logo">SUJIT<span>.CLOUD</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="../index">HOME</a></li>
+    <li><a href="../about">ABOUT</a></li>
+    <li><a href="../projects">PROJECTS</a></li>
+    <li><a href="../skills">SKILLS</a></li>
+    <li><a href="../labs">LABS</a></li>
+    <li><a href="../live">LIVE</a></li>
+    <li><a href="../blog" class="active">BLOG</a></li>
+    <li><a href="../creative">CREATIVE</a></li>
+    <li><a href="../contact">CONTACT</a></li>
+  </ul>
+  <button class="nav-mobile-btn" id="nav-mobile-btn">[ MENU ]</button>
+</nav>
+
+<article class="article-page">
+  <a href="../blog" class="article-back">← // BACK TO LOGS</a>
+  <div class="article-meta">
+    <span class="am-cat p">HARDWARE</span>
+    <span class="am-date">2025 · Q2</span>
+    <span class="am-read">9 MIN READ</span>
+    <span class="am-author">// SUJIT</span>
+  </div>
+  <h1 class="article-title">A Pi-Based Travel Router That Doesn't Trust Hotel Wi-Fi</h1>
+  <p class="article-lede">OpenWRT on a Raspberry Pi 4 with two radios, a WireGuard tunnel home, and AdGuard at the DNS layer. The only network I trust on the road.</p>
+    <svg viewBox="0 0 760 280" style="width:100%;height:auto;border:1px solid var(--border);background:#02040c;margin-bottom:3rem">
+    <defs><linearGradient id="hg4" x1="0" x2="1"><stop offset="0" stop-color="#a04dff"/><stop offset="1" stop-color="#00eeff"/></linearGradient></defs>
+    <text x="380" y="32" fill="url(#hg4)" font-size="22" font-family="Orbitron" font-weight="900" text-anchor="middle" letter-spacing="3">OPENWRT · TRAVEL · ROUTER</text>
+    <text x="380" y="52" fill="#4a6080" font-size="9" font-family="Share Tech Mono" text-anchor="middle" letter-spacing="2">PI · OPENWRT · WIREGUARD · ADBLOCK</text>
+    <g font-family="Share Tech Mono" font-size="9" text-anchor="middle">
+      <rect x="40" y="100" width="110" height="100" fill="rgba(255,45,110,0.05)" stroke="#ff2d6e"/><text x="95" y="125" fill="#ff2d6e" font-weight="700">HOTEL WIFI</text><text x="95" y="145" fill="#4a6080" font-size="8">untrusted</text><text x="95" y="160" fill="#4a6080" font-size="8">captive portal</text><text x="95" y="180" fill="#4a6080" font-size="8">traffic in clear</text>
+      <rect x="280" y="100" width="180" height="100" fill="rgba(160,77,255,0.06)" stroke="#a04dff"/><text x="370" y="125" fill="#a04dff" font-weight="700">PI · OPENWRT</text><text x="370" y="145" fill="#4a6080" font-size="8">wlan0 ← upstream</text><text x="370" y="160" fill="#4a6080" font-size="8">wlan1 ← my devices</text><text x="370" y="178" fill="#4a6080" font-size="8">wg0 → home server</text>
+      <rect x="590" y="100" width="130" height="100" fill="rgba(0,255,136,0.05)" stroke="#00ff88"/><text x="655" y="125" fill="#00ff88" font-weight="700">MY DEVICES</text><text x="655" y="145" fill="#4a6080" font-size="8">phone / laptop</text><text x="655" y="160" fill="#4a6080" font-size="8">tablet · kindle</text><text x="655" y="180" fill="#4a6080" font-size="8">always tunneled</text>
+    </g>
+    <g stroke="#00eeff" stroke-width=".8" fill="none">
+      <line x1="150" y1="150" x2="280" y2="150"/>
+      <line x1="460" y1="150" x2="590" y2="150"/>
+    </g>
+    <text x="215" y="142" fill="#00eeff" font-size="8" font-family="Share Tech Mono" text-anchor="middle">WAN</text>
+    <text x="525" y="142" fill="#00ff88" font-size="8" font-family="Share Tech Mono" text-anchor="middle">LAN (encrypted)</text>
+    <text x="380" y="240" fill="#4a6080" font-size="9" font-family="Share Tech Mono" text-anchor="middle">FITS IN A BACKPACK · POWERED BY A POWERBANK · ROUTES EVERYTHING THROUGH HOME</text>
+  </svg>
+  <div class="article-body">
+  <p>Hotel Wi-Fi is the worst category of network you'll voluntarily connect to. Captive portals that MITM your TLS, neighbours scanning the subnet, the inevitable router that hasn't been updated since 2017. I stopped trusting it years ago. The travel router is the answer: a tiny box that I trust, that talks to the hostile network on my behalf, and that all my devices live behind.</p>
+
+  <div class="stats-grid">
+    <div class="stat-card p"><div class="stat-num">PI 4</div><div class="stat-label">2GB · USB-C POWER</div></div>
+    <div class="stat-card"><div class="stat-num">2×</div><div class="stat-label">WIFI INTERFACES</div></div>
+    <div class="stat-card g"><div class="stat-num">WG</div><div class="stat-label">WIREGUARD VPN</div></div>
+    <div class="stat-card m"><div class="stat-num">ADBLOCK</div><div class="stat-label">DNS-LEVEL FILTER</div></div>
+  </div>
+
+  <h2>The build</h2>
+
+  <p>Pi 4 with a USB Wi-Fi dongle for a second radio. The internal Wi-Fi (<code>wlan0</code>) joins the hotel network. The dongle (<code>wlan1</code>) broadcasts my own SSID with WPA2. Everything that connects to my SSID gets shoved through a WireGuard tunnel back to my home server before it touches the internet.</p>
+
+  <pre class="ascii-header p">
+[ TRAFFIC FLOW ]
+  device → wlan1 (my AP) → wg0 → hotel wlan0 → internet
+                          ↓
+                   (encrypted to home)
+                          ↓
+                  exit at home server
+  </pre>
+
+  <h2>OpenWRT vs raw Debian — why I went OpenWRT</h2>
+
+  <p>I tried this on plain Raspberry Pi OS first. <code>hostapd</code>, <code>dnsmasq</code>, <code>iptables</code>, all hand-written. It worked. It was also a complete pain to debug when the hotel network did something weird and I needed to reconfigure on the fly from a phone in a hotel lobby. OpenWRT's LuCI web UI is the saviour here. Stuck behind a captive portal? Connect to the AP, browse to the router, change the upstream Wi-Fi credentials in three clicks.</p>
+
+  <pre><code><span class="c"># /etc/config/wireless</span>
+<span class="k">config</span> wifi-iface <span class="s">'wifinet1'</span>
+    option device     <span class="s">'radio1'</span>
+    option mode       <span class="s">'sta'</span>
+    option network    <span class="s">'wwan'</span>
+    option ssid       <span class="s">'HotelGuest'</span>
+    option encryption <span class="s">'none'</span>
+
+<span class="k">config</span> wifi-iface <span class="s">'wifinet0'</span>
+    option device     <span class="s">'radio0'</span>
+    option mode       <span class="s">'ap'</span>
+    option network    <span class="s">'lan'</span>
+    option ssid       <span class="s">'sujit-travel'</span>
+    option encryption <span class="s">'psk2'</span>
+    option key        <span class="s">'redacted'</span>
+</code></pre>
+
+  <h2>Captive portal handling</h2>
+
+  <p>The annoying reality of hotel Wi-Fi: half the captive portals refuse to load until you accept their TOS, and the WireGuard tunnel can't come up until the captive portal is satisfied. So the routing table has a chicken-and-egg problem on every new network.</p>
+
+  <div class="callout">
+    <div class="callout-label">workflow</div>
+    <p>Step one: connect a phone to the AP, hit the router's IP, kill the WG tunnel. Step two: open any HTTPS site, get redirected to the captive portal, accept TOS. Step three: bring WG back up. The whole dance takes maybe 90 seconds and I trust the hotel network for none of it.</p>
+  </div>
+
+  <h2>AdGuard at the DNS layer</h2>
+
+  <p>Why I added <a href="adguard">AdGuard</a> on top of OpenWRT's <code>dnsmasq</code>: every device behind the AP gets DNS-level ad and tracker blocking automatically. No per-device config, no app install, no broken HTTPS. It's also a decent trip-wire — anything weird suddenly making DNS requests for known C2 domains shows up immediately.</p>
+
+  <blockquote>The travel router started as a security project and turned into the most useful piece of hardware I own. It has paid for itself in flaky-conference-Wi-Fi rescues alone.</blockquote>
+
+  <h2>Battery life and form factor</h2>
+
+  <p>A 20,000mAh power bank runs the Pi 4 plus dongle for ~9 hours of moderate use. The whole thing fits in a hard pencil case with the cable. Total weight under 400g. It lives at the bottom of my backpack and gets unpacked first thing on arrival.</p>
+  </div>
+  <hr class="hr">
+  <h3 style="font-family:var(--font-display);font-size:.8rem;letter-spacing:3px;color:var(--cyan);margin-bottom:1rem">// RELATED LOGS</h3>
+  <div class="related-grid">
+    <a href="pivpn" class="related-card"><div class="rc-cat">NETWORK</div><div class="rc-title">PiVPN: WireGuard on a Pi</div></a>
+    <a href="adguard" class="related-card"><div class="rc-cat">NETWORK</div><div class="rc-title">AdGuard Network-Wide DNS Filter</div></a>
+    <a href="hackers-backpack" class="related-card"><div class="rc-cat">HARDWARE</div><div class="rc-title">The Hacker's Backpack Kit</div></a>
+  </div>
+</article>
+
+<footer>
+  <a href="../index" class="footer-logo">SUJIT.CLOUD</a>
+  <ul class="footer-links">
+    <li><a href="mailto:rayaprolusujit10@gmail.com"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg><span>EMAIL</span></a></li>
+    <li><a href="https://github.com/HardwareArchitect" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.34-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.97 10.97 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56C20.21 21.39 23.5 17.07 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg><span>GITHUB</span></a></li>
+    <li><a href="https://www.instagram.com/sujit.sharma_10/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>INSTAGRAM</span></a></li>
+    <li><a href="http://www.youtube.com/@Thenightowl1107" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M23 7.6c-.27-1-1.07-1.8-2.07-2.07C19.1 5 12 5 12 5s-7.1 0-8.93.53C2.07 5.8 1.27 6.6 1 7.6.5 9.43.5 12 .5 12s0 2.57.5 4.4c.27 1 1.07 1.8 2.07 2.07C4.9 19 12 19 12 19s7.1 0 8.93-.53c1-.27 1.8-1.07 2.07-2.07.5-1.83.5-4.4.5-4.4s0-2.57-.5-4.4zM9.5 15.5v-7l6 3.5-6 3.5z"/></svg><span>YOUTUBE</span></a></li>
+  </ul>
+  <div class="footer-copy">© SUJIT.CLOUD · BUILT WITH NO FRAMEWORKS</div>
+</footer>
+<script src="../main.js"></script>
+</body>
+</html>
